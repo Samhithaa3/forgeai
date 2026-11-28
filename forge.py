@@ -29,7 +29,7 @@ class Model:
         if key in self.cache:
             return self.cache[key]
         payload = {"model": self.name, "temperature": 0, "seed": 42,
-                   "max_tokens": 1600, "messages": [{"role": "system", "content": system},
+                   "max_tokens": 900, "messages": [{"role": "system", "content": system},
                                                     {"role": "user", "content": user}]}
         if "json" in system.lower():
             payload["response_format"] = {"type":"json_object"}
@@ -62,6 +62,18 @@ class Model:
         return reply
 
 
+def evaluate_run(brief, passages, requirements, definition, ask, out, stage):
+    stage("Generating cases, evaluating answers and repairing failures")
+    from evaluation import evaluate_factory
+    chosen = evaluate_factory(brief,requirements,definition,passages,ask,answer,out)
+    write_json(out / "definition.json", chosen)
+    stage("Checking unused evidence with the selected definition")
+    from blind import blind_check, write_blind
+    cases = json.loads((out / "evals.json").read_text())
+    write_blind(out, blind_check(brief, passages, chosen, cases, ask, answer))
+    write_json(out / "status.json", {"status":"complete","stage":"Report ready","model":ask.name,"calls":ask.calls})
+
+
 def run(brief, docs, out, interactive=False, notify=print):
     out.mkdir(parents=True, exist_ok=True)
     if any(out.iterdir()):
@@ -81,15 +93,7 @@ def run(brief, docs, out, interactive=False, notify=print):
         requirements, definition = build(brief, passages, ask, interactive=interactive)
         write_json(out / "requirements.json", requirements)
         write_json(out / "definition.initial.json", definition)
-        stage("Generating cases, evaluating answers and repairing failures")
-        from evaluation import evaluate_factory
-        chosen = evaluate_factory(brief,requirements,definition,passages,ask,answer,out)
-        write_json(out / "definition.json", chosen)
-        stage("Checking unused evidence with the selected definition")
-        from blind import blind_check, write_blind
-        cases = json.loads((out / "evals.json").read_text())
-        write_blind(out, blind_check(brief, passages, chosen, cases, ask, answer))
-        write_json(out / "status.json", {"status":"complete","stage":"Report ready","model":ask.name,"calls":ask.calls})
+        evaluate_run(brief, passages, requirements, definition, ask, out, stage)
         notify(f"Report ready in {out}")
     except Exception as exc:
         write_json(out / "status.json", {"status":"failed","stage":"Interrupted","error":str(exc)})

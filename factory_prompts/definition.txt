@@ -1,2 +1,8 @@
-Design a portable document agent for these requirements. Set its system_prompt to short instructions reflecting the audience, tone, scope, refusal boundaries, and evidence requirements. Choose top_k from 2 to 6 and min_score from 0.12 to 0.40 for weighted lexical retrieval. Prefer larger top_k for multi-source agents. Choose context_chars from 450 to 850 for maximum characters per passage shown to the answer model. Set query_expansion to a small mapping of request terms to relevant domain synonyms or {}. Avoid hard-coding sample questions or facts. Return only JSON:
-{"system_prompt":"...","top_k":3,"min_score":0.22,"context_chars":850,"query_expansion":{}}
+Design a portable document agent for the supplied requirements. Return a single JSON object containing:
+- system_prompt: short instructions for this agent's audience, tone, supported topics, refusal boundaries, and evidence handling.
+- top_k: integer from 2 to 6. Use larger values when questions require several sources.
+- min_score: number from 0.12 to 0.40 for lexical retrieval.
+- context_chars: integer from 450 to 850 limiting characters per passage shown to the answer model.
+- query_expansion: map from request terms to lists of domain synonyms. Use an empty object when no expansion is needed.
+
+Use the supplied requirements to write the prompt. Keep sample questions and source facts out of the prompt.

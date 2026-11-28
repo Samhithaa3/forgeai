@@ -29,12 +29,39 @@ class EvaluationTests(unittest.TestCase):
         self.assertEqual(len({case["question"] for case in cases}), 20)
         self.assertEqual(cases[0]["question_origin"], "model")
         self.assertEqual(cases[1]["question_origin"], "evidence template")
-        for category, count in CASE_COUNTS.items():
-            self.assertEqual(sum(case["category"] == category for case in cases), count)
+        self.assertEqual(sum(case["category"] == "answerable" for case in cases), 12)
+        self.assertEqual(sum(case["category"] == "ambiguous" for case in cases), 0)
+        self.assertEqual(sum(case["category"] == "must_refuse" for case in cases), 4)
+        self.assertEqual(sum(case["category"] == "multi_doc" for case in cases), 4)
         for case in cases:
             if case["category"] == "multi_doc":
                 self.assertEqual(set(case["expected_sources"]), {"fees.md", "policy.md"})
                 self.assertEqual(len(case["key_facts"]), 2)
+
+    def test_demo_generation_keeps_grounded_ambiguity_and_diversity(self):
+        from factory import ingest
+
+        for demo in ("equipment", "parts"):
+            with self.subTest(demo=demo):
+                docs = Path(__file__).parent / "demos" / demo / "docs"
+                corpus = ingest(docs)
+                cases, _ = generate_cases("brief", corpus, lambda *_: json.dumps({
+                    f"q{n:02}": "What is the description of the Food-line gasket?"
+                    for n in range(13, 17)
+                }))
+                factual = [case for case in cases if case["id"] <= "q08"]
+                self.assertGreaterEqual(len({source for case in factual for source in case["expected_sources"]}), 3)
+                fields = {a["field"] for case in factual for a in case["fact_checks"] if "field" in a}
+                self.assertGreaterEqual(len(fields), 2)
+                ambiguous = [case for case in cases if case["category"] == "ambiguous"]
+                self.assertEqual(len(ambiguous), 4)
+                for case in ambiguous:
+                    left, right = case["ambiguity_evidence"]["alternatives"]
+                    self.assertNotEqual(left["row"], right["row"])
+                    self.assertNotEqual(left["value"], right["value"])
+                    self.assertEqual(left["field"], right["field"])
+                    self.assertNotIn(left["row"], case["question"])
+                    self.assertNotIn(right["row"], case["question"])
 
     def test_grade_detects_distinct_failure_modes(self):
         cases, _ = generate_cases("brief", PASSAGES, lambda *_: "")
@@ -75,7 +102,7 @@ class EvaluationTests(unittest.TestCase):
         definition = {"system_prompt": "Answer the question.", "retrieval": {"top_k": 2, "min_score": 0.22}}
 
         def answer(candidate, passages, question, ask):
-            if " supplement ZZ-" in question:
+            if question.startswith(("Can you tell", "What date and time", "Who personally", "What payment")):
                 return {**RESPONSE, "answer": "The record is missing.", "citations": [], "refused": True}
             if candidate["retrieval"]["top_k"] > 2:
                 return {**RESPONSE, "answer": "Standard reservations expire after 30 minutes. "

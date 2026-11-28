@@ -34,6 +34,11 @@ TOOL_TRIGGERS = {
     "current_date": r"\b(current date|today.s date|date today|utc date|current day)\b",
     "weather": r"\b(weather|forecast|current temperature|wind speed)\b",
 }
+INTAKE_PLACEHOLDERS = {
+    "short name", "scope", "intended users", "response style", "specific topic",
+    "concrete question types requested", "topic outside the desired scope", "explicit restriction",
+    "question", "string", "null", "n/a",
+}
 STOP = set("""a an and are as at be can could did do does for from had has have how i if in into is it its
  me may might of on or our please should so than that the their them there these they this to us use was we
  were what when where which who why will with would you your tell need want provide explain ask answer
@@ -147,6 +152,19 @@ def _string(value, default):
     return value.strip()[:1200] if isinstance(value, str) and value.strip() else default
 
 
+def _intake_text(value, default=""):
+    text = _string(value, default)
+    return default if text.strip(" .").casefold() in INTAKE_PLACEHOLDERS else text
+
+
+def _brief_topics(brief, pattern):
+    matches = re.findall(pattern + r"\s+([^.!?;\n]+)", brief, re.IGNORECASE)
+    return list(dict.fromkeys(
+        part.strip(" ,") for match in matches
+        for part in re.split(r"\s*(?:,|\band\b|\bor\b)\s*", match)
+        if part.strip(" ,")))
+
+
 def _json(ask, prompt, payload):
     system = (PROMPTS / f"{prompt}.txt").read_text(encoding="utf-8")
     reply = ask(system, json.dumps(payload, ensure_ascii=False))
@@ -185,7 +203,7 @@ def _capabilities(value, brief):
     if isinstance(value, list):
         candidates = [(item.get("name"), item.get("description")) for item in value
                       if isinstance(item, dict)]
-        candidates = [(_string(name, ""), _string(desc, "")) for name, desc in candidates]
+        candidates = [(_intake_text(name), _intake_text(desc)) for name, desc in candidates]
         wanted = _words(brief)
         candidates = [(name, desc or name) for name, desc in candidates
                       if name and _words(f"{name} {desc}") & wanted]
@@ -246,7 +264,8 @@ def build(brief, passages, ask, interactive=False):
                                      "registry": TOOLS})
 
     proposal = intake(brief)
-    questions = _strings(proposal.get("clarification_questions"), 5)
+    questions = [item for item in _strings(proposal.get("clarification_questions"), 5)
+                 if _intake_text(item)]
     clarifications = {}
     if interactive:
         for question in questions:
@@ -259,31 +278,56 @@ def build(brief, passages, ask, interactive=False):
 
     tools = _brief_tools(brief, passages)
     topics = _capabilities(proposal.get("capabilities"), brief)
+    exclusions = _brief_topics(brief, r"\b(?:flag|refuse|decline|mark)\s+unsupported\s+"
+                                     r"(?:requests?|topics?)\s+(?:such as|like|including)")
+    for topic in _brief_topics(brief, r"\b(?:answer|respond to) questions about"):
+        terms = _words(topic)
+        if terms and not any(terms <= _words(name) for name, _ in topics):
+            topics.append((topic, topic))
+    excluded_terms = {_flat(topic) for topic in exclusions}
+    topics = [(name, desc) for name, desc in topics if _flat(name) not in excluded_terms]
     for tool in tools:
         if tool != "csv_lookup" or not any(
                 re.search(TOOL_TRIGGERS[tool], f"{n} {d}", re.IGNORECASE) for n, d in topics):
             topics.append((tool.replace("_", " ").capitalize(), TOOLS[tool]))
-    capabilities = [_ground(ask, name, description, passages, tools) for name, description in topics]
-    objective = _string(proposal.get("objective"), brief)
+    grounded_topics = topics[:12]
+    capabilities = [_ground(ask, name, description, passages, tools)
+                    for name, description in grounded_topics]
+    unverified = [(name, description, "Source review budget exhausted.") for name, description in topics[12:]]
+    unverified.extend((topic, topic, "The brief explicitly requires this topic to be treated as unsupported.")
+                      for topic in exclusions)
+    capabilities.extend({"name": name, "description": description, "status": "unsupported",
+                         "evidence": [], "evidence_quotes": [], "tools": [], "reason": reason}
+                        for name, description, reason in unverified)
+    refusal_topics = [item for item in _strings(proposal.get("must_refuse"), 10) if _intake_text(item)]
+    refusal_topics.extend(exclusions)
+    refusal_topics.extend(f"Unsupported portions of {item['name']}" for item in capabilities
+                          if item["status"] in {"unsupported", "partial"}
+                          and _flat(item["name"]) not in excluded_terms)
+    objective = _intake_text(proposal.get("objective"), brief)
     if len(_words(objective)) < 3:
         objective = brief
     requirements = {
-        "agent_name": _string(proposal.get("agent_name"), "Document Assistant")[:100],
+        "agent_name": _intake_text(proposal.get("agent_name"), "Document Assistant")[:100],
         "objective": objective,
-        "audience": _string(proposal.get("audience"), "Requester"),
-        "tone": _string(proposal.get("tone"), "Clear, concise and professional"),
+        "audience": _intake_text(proposal.get("audience"), "Audience not specified"),
+        "tone": _intake_text(proposal.get("tone"), "Clear, concise and professional"),
         "scope": [item["name"] for item in capabilities if item["status"] != "unsupported"],
         "capabilities": capabilities,
         "must_answer": [item["name"] for item in capabilities if item["status"] == "supported"],
-        "must_refuse": _strings(proposal.get("must_refuse"), 10) + [
-            f"Unsupported portions of {item['name']}" for item in capabilities
-            if item["status"] in {"unsupported", "partial"}],
-        "constraints": _strings(proposal.get("constraints"), 10),
+        "must_refuse": list(dict.fromkeys(refusal_topics)),
+        "constraints": [item for item in _strings(proposal.get("constraints"), 10)
+                        if _intake_text(item)],
         "clarification_questions": questions,
         "clarification_answers": clarifications,
         "tools": tools,
     }
-    draft = _json(ask, "definition", requirements)
+    draft_context = {
+        **requirements,
+        "capabilities": [{key: value for key, value in item.items() if key != "evidence_quotes"}
+                         for item in capabilities[:12]],
+    }
+    draft = _json(ask, "definition", draft_context)
     retrieval = dict(RETRIEVAL)
     for key, low, high in (("top_k", 2, 6), ("min_score", 0.12, 0.40),
                            ("context_chars", 450, CHUNKING["max_chars"])):
@@ -301,7 +345,7 @@ def build(brief, passages, ask, interactive=False):
         "audience": requirements["audience"],
         "capabilities": capabilities,
         "must_refuse": requirements["must_refuse"],
-        "system_prompt": _string(draft.get("system_prompt"), DEFAULT_SYSTEM),
+        "system_prompt": _intake_text(draft.get("system_prompt"), DEFAULT_SYSTEM),
         "chunking": dict(CHUNKING),
         "retrieval": retrieval,
         "tools": tools,

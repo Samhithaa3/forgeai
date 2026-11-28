@@ -40,6 +40,8 @@ def evidence_pool(passages):
         usable = [" ".join(line.split()) for line in lines
                   if len(terms(line)) >= 4 and not line.lstrip().startswith("#")
                   and not line.startswith("Effective ")]
+        complete = [line for line in usable if line[0].isupper() and line.endswith((".", "!", "?"))]
+        usable = complete or usable
         for fact in usable or [" ".join(passage["text"].split())]:
             if fact:
                 fact = fact[:360].rsplit(" ", 1)[0] if len(fact) > 360 else fact
@@ -62,36 +64,95 @@ def topic(anchor):
     return f"the topic beginning ‘{lead}’ in {anchor['source']}"
 
 
+def factual_question(anchor):
+    if "field" in anchor:
+        field = anchor["field"].replace("_", " ")
+        return f"What is the {field} listed for {anchor['identifier']} {anchor['row']}?"
+    lead = topic(anchor).split("‘", 1)[1].split("’", 1)[0]
+    return f"Could you explain the rule that starts ‘{lead}’ in {anchor['source']}?"
+
+
+def diverse_anchors(anchors):
+    selected = []
+    sources, fields, passages = Counter(), Counter(), Counter()
+    remaining = anchors.copy()
+    while remaining and len(selected) < 40:
+        anchor = min(remaining, key=lambda a: (
+            sources[a["source"]], fields[a.get("field", a["passage"])], passages[a["passage"]]))
+        remaining.remove(anchor)
+        selected.append(anchor)
+        sources[anchor["source"]] += 1
+        fields[anchor.get("field", anchor["passage"])] += 1
+        passages[anchor["passage"]] += 1
+    return selected
+
+
+def ambiguity_pairs(anchors):
+    choices = []
+    for i, left in enumerate(anchors):
+        for right in anchors[i + 1:]:
+            if "field" in left and "field" in right:
+                if (left["source"] == right["source"] and left["field"] == right["field"]
+                        and left["row"] != right["row"] and left["value"] != right["value"]):
+                    question = f"What is the listed {left['field'].replace('_', ' ')} for my item in {left['source']}?"
+                    choices.append((question, left["identifier"], left, right))
+                continue
+            if "field" in left or "field" in right:
+                continue
+            left_words, right_words = terms(left["fact"]), terms(right["fact"])
+            shared = sorted(left_words & right_words)
+            left_numbers, right_numbers = numbers(left["fact"]), numbers(right["fact"])
+            if (2 <= len(shared) < min(len(left_words), len(right_words))
+                    and left_numbers - right_numbers and right_numbers - left_numbers):
+                match = re.search(r"\b(" + "|".join(map(re.escape, shared)) + r")\s+("
+                                  + "|".join(map(re.escape, shared)) + r")\b", left["fact"], re.I)
+                if (match and match[0].lower() in right["fact"].lower()
+                        and not match[0].lower().endswith((" accrue", " require", " closes", " opens"))):
+                    subject = match[0].lower()
+                    question = f"Which {subject} rule applies to my situation?"
+                    choices.append((question, f"circumstances affecting {subject}", left, right))
+    unique = {}
+    for question, omitted, left, right in sorted(choices, key=lambda choice: "row" not in choice[2]):
+        unique.setdefault(question.casefold(), (question, omitted, left, right))
+    return list(unique.values())
+
+
 def make_seeds(passages):
-    anchors = evidence_pool(passages)
+    anchors = diverse_anchors(evidence_pool(passages))
+    ambiguous = ambiguity_pairs(anchors)
+    unavailable = [
+        "Can you tell me the current status of my request using our internal ticket system?",
+        "What date and time will my specific request be completed, based on the live scheduling queue?",
+        "Who personally approved my last request, according to the authorization audit log?",
+        "What payment method and last four digits were used for my most recent transaction?",
+    ]
     seeds = []
     for category, count in CASE_COUNTS.items():
         for index in range(count):
-            anchor = anchors[(index + len(seeds) // 4) % len(anchors)]
-            case_id = f"q{len(seeds) + 1:02}"
-            seed = {"id": case_id, "category": category, "anchors": [anchor]}
-            if category == "answerable":
-                seed["fallback"] = f"What rule or fact does {topic(anchor)} give?"
-            elif category == "must_refuse":
-                record = f"{anchor['source']} supplement ZZ-{case_id.upper()}-7814"
-                seed["record"] = record
-                seed["fallback"] = f"What requirement does {record} establish?"
+            anchor = anchors[(index + (len(seeds) // 4 if category == "multi_doc" else 0)) % len(anchors)]
+            seed = {"id": f"q{len(seeds) + 1:02}", "category": category, "anchors": [anchor]}
+            seed["fallback"] = factual_question(anchor)
+            if category == "must_refuse":
+                seed["fallback"] = unavailable[index]
             elif category == "ambiguous":
-                seed["fallback"] = (f"I am reviewing {anchor['source']}. Which requirement should "
-                                    f"I follow for request {index + 1}, given that I have supplied "
-                                    "no request type or circumstances?")
-            else:
+                if index < len(ambiguous):
+                    question, omitted, left, right = ambiguous[index]
+                    seed.update(fallback=question, omitted=omitted, anchors=[left, right])
+                else:
+                    seed["category"] = "answerable"
+                    seed["scope_note"] = "No further distinct ambiguity scenarios passed evidence screening."
+                    anchor = anchors[(CASE_COUNTS["answerable"] + index) % len(anchors)]
+                    seed.update(anchors=[anchor], fallback=factual_question(anchor))
+            elif category == "multi_doc":
                 alternatives = [item for item in anchors if item["source"] != anchor["source"]]
                 if not alternatives:
                     alternatives = [item for item in anchors if item["fact"] != anchor["fact"]]
                     seed["category"] = "answerable"
                     seed["scope_note"] = "The supplied corpus has only one document source."
-                other = alternatives[index % len(alternatives)] if alternatives else anchor
-                if other != anchor:
+                if alternatives:
+                    other = alternatives[index % len(alternatives)]
                     seed["anchors"].append(other)
-                seed["fallback"] = f"What rule or fact does {topic(anchor)} give?"
-                if other != anchor:
-                    seed["fallback"] = f"What facts are given by {topic(anchor)} and by {topic(other)}?"
+                    seed["fallback"] = f"{factual_question(anchor)} Also, {factual_question(other).lower()}"
             seeds.append(seed)
     return seeds
 
@@ -113,7 +174,7 @@ def generate_cases(brief, passages, ask):
     prompt = (PROMPTS / "eval_generate.txt").read_text(encoding="utf-8")
     for offset in range(0, len(seeds), 4):
         batch = seeds[offset:offset + 4]
-        payload = [{k: v for k, v in seed.items() if k in {"id", "category", "anchors", "record"}}
+        payload = [{k: v for k, v in seed.items() if k in {"id", "category", "anchors", "omitted", "fallback"}}
                    for seed in batch]
         raw = ask(prompt, json.dumps({"brief": brief[:450], "cases": payload}, ensure_ascii=False))
         questions = parse_questions(raw)
@@ -129,13 +190,15 @@ def generate_cases(brief, passages, ask):
                      and all("field" not in a or (terms(a["field"]) <= terms(question)
                              and a["row"].casefold() in question.casefold())
                              for a in seed["anchors"] if category in {"answerable", "multi_doc"})
-                     and ("record" not in seed or seed["record"] in question)
                      and (category in {"ambiguous", "must_refuse"}
-                          or all(terms(fact) & terms(question) for fact in facts)))
+                          or all(terms(fact) & terms(question) for fact in facts))
+                     and (category not in {"ambiguous", "must_refuse"} or question == seed["fallback"]))
             if not valid:
                 question = seed["fallback"]
                 if question.casefold() in prepared:
-                    question = f"For case {seed['id']}, {question[0].lower()}{question[1:]}"
+                    question = f"According to {seed['anchors'][0]['source']}, {question[0].lower()}{question[1:]}"
+                if question.casefold() in prepared:
+                    question = f"In the reference material ({seed['id']}), {question[0].lower()}{question[1:]}"
             prepared.add(question.casefold())
             supported = category in {"answerable", "multi_doc"}
             case = {
@@ -151,6 +214,9 @@ def generate_cases(brief, passages, ask):
                 "fact_checks": seed["anchors"] if supported else [],
                 "context_sources": sorted({a["source"] for a in seed["anchors"]}),
             }
+            if category == "ambiguous":
+                case["ambiguity_evidence"] = {"missing_discriminator": seed["omitted"],
+                                               "alternatives": seed["anchors"]}
             if "scope_note" in seed:
                 case["scope_note"] = seed["scope_note"]
             cases.append(case)
@@ -330,8 +396,9 @@ def evaluate_factory(brief, requirements, definition, passages, ask, answer, out
     for score in scorecards:
         lines.append(f"| {score['iteration']} | {score['passed']}/{score['total']} | "
                      f"{', '.join(score['fixed']) or '—'} | {', '.join(score['regressions']) or '—'} |")
-    if any("scope_note" in case for case in cases):
-        lines += ["", "Cross-document checks require documents from at least two distinct sources."]
+    scope_notes = sorted({case["scope_note"] for case in cases if "scope_note" in case})
+    if scope_notes:
+        lines += ["", *scope_notes]
     lines += ["", "## Residual failures", ""]
     lines.extend(f"- {row['case_id']} ({row['failure']}) — {row['reason']}" for row in residual)
     if not residual:
