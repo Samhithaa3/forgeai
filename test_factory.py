@@ -76,6 +76,35 @@ class FactoryTests(unittest.TestCase):
                 self.assertEqual(result["citations"], [])
                 self.assertEqual(json.loads(stub.call_args.args[1])["refusal_boundaries"], ["Parking permits"])
 
+    def test_indexed_answer_checks_numbered_sources_and_keeps_original_citation(self):
+        passage = {**SOURCE, "text": "Greenhouse tours begin at 10. Greenhouse tours last 45 minutes."}
+        definition = {"answer_mode": "indexed_evidence"}
+        question = "How long do greenhouse tours last?"
+
+        def choose(system, payload):
+            self.assertIn("numbered source excerpts", system)
+            options = json.loads(payload)["sources"]
+            self.assertEqual(options, [
+                {"index": 1, "source": "garden.txt", "text": "Greenhouse tours begin at 10."},
+                {"index": 2, "source": "garden.txt", "text": "Greenhouse tours last 45 minutes."},
+            ])
+            return '{"action":"answer","answer":"45 minutes","evidence":[2]}'
+
+        model = Mock(side_effect=choose)
+        result = answer(definition, [passage], question, model)
+        model.assert_called_once()
+        self.assertEqual(result["answer"], "45 minutes")
+        self.assertEqual(result["citations"], ["garden.txt#1"])
+
+        for picks in ([1], [3], [True], ["2"], [2, 3]):
+            with self.subTest(picks=picks):
+                malformed = json.dumps({"action": "answer", "answer": "45 minutes", "evidence": picks})
+                self.assertTrue(answer(definition, [passage], question, Mock(return_value=malformed))["refused"])
+        clarify = Mock(return_value='{"action":"clarify","answer":"Which tour do you mean?","evidence":[]}')
+        result = answer(definition, [passage], "When does it start?", clarify)
+        self.assertEqual(result["answer"], "Which tour do you mean?")
+        self.assertEqual(result["citations"], [])
+
     def test_only_declared_tools_run(self):
         brief = "Calculate arithmetic and look up inventory. Never use weather."
         row = {"id": "plants.csv#row2", "source": "plants.csv", "kind": "csv",

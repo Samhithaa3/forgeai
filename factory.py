@@ -445,6 +445,34 @@ def _validated_evidence(items, candidates):
     return verified
 
 
+def _indexed_options(visible, candidates):
+    options = []
+    for item, candidate in zip(visible, candidates):
+        text = item["text"].strip()
+        if "source" in candidate and not _is_csv(candidate):
+            excerpts = re.split(r"(?<=[.!?])\s+(?=[A-Z0-9])|\n+", text)
+        else:
+            excerpts = [text]
+        options.extend({"id": item["id"], "quote": excerpt.strip(),
+                        "source": candidate.get("source", item["id"])}
+                       for excerpt in excerpts if excerpt.strip())
+    return options
+
+
+def _indexed_response(ask, payload, visible, candidates):
+    options = _indexed_options(visible, candidates)
+    payload["sources"] = [{"index": index, "source": option["source"], "text": option["quote"]}
+                          for index, option in enumerate(options, 1)]
+    result = _json(ask, "answer_indexed", payload)
+    action = result.get("action")
+    picks = result.get("evidence")
+    if not isinstance(picks, list) or any(type(n) is not int or not 1 <= n <= len(options) for n in picks):
+        return {}
+    return {"answer": result.get("answer"), "refused": action != "answer",
+            "clarification": action == "clarify" and not picks,
+            "evidence": [options[n - 1] for n in dict.fromkeys(picks)]}
+
+
 def answer(definition, passages, question, ask):
     settings = definition.get("retrieval", RETRIEVAL)
     enabled = [tool for tool in definition.get("tools", []) if tool in TOOLS]
@@ -458,7 +486,7 @@ def answer(definition, passages, question, ask):
         return answer_result
     context_chars = int(settings.get("context_chars", CHUNKING["max_chars"]))
     visible = [{"id": p["id"], "text": p["text"][:context_chars]} for p in candidates]
-    row = _json(ask, "answer", {
+    payload = {
         "role": definition.get("system_prompt", DEFAULT_SYSTEM),
         "capabilities": [{
             "name": item["name"], "description": item["description"], "status": item["status"]
@@ -466,7 +494,11 @@ def answer(definition, passages, question, ask):
         "refusal_boundaries": definition.get("must_refuse", []),
         "question": question,
         "sources": visible,
-    })
+    }
+    if definition.get("answer_mode") == "indexed_evidence":
+        row = _indexed_response(ask, payload, visible, candidates)
+    else:
+        row = _json(ask, "answer", payload)
     text = _string(row.get("answer"), "")
     evidence = _validated_evidence(row.get("evidence"), visible)
     if row.get("clarification") is True and text.endswith("?") and not evidence:

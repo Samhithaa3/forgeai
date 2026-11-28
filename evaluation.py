@@ -319,6 +319,15 @@ def repair(definition, results):
     rules_for = json.loads((PROMPTS / "eval_repair.json").read_text(encoding="utf-8"))
     targeted = [failure for failure in OUTCOMES[1:] if failures[failure]]
     system = changed.get("system_prompt", "")
+    if (failures["wrong refusal"] and rules_for["wrong refusal"] in system
+            and changed.get("answer_mode") != "indexed_evidence"):
+        previous_mode = changed.get("answer_mode")
+        changed["answer_mode"] = "indexed_evidence"
+        changes.append({"addresses": ["wrong refusal"], "setting": "answer_mode",
+                        "cases": failed_ids["wrong refusal"],
+                        "mode": [previous_mode, "indexed_evidence"],
+                        "reason": "Expected evidence was retrieved but refusals persisted after prompt repair. "
+                                  "Resolve evidence by index to remove the need for exact quote copying."})
     for failure in targeted:
         rules = rules_for[failure]
         if rules not in system:
@@ -342,15 +351,33 @@ def evaluate_factory(brief, requirements, definition, passages, ask, answer, out
     cases, generation = generate_cases(brief, passages, ask)
     write_json(out, "evals.json", cases)
     write_json(out, "eval_generation.json", generation)
-    iterations = []
-    scorecards = []
+    return score_candidates(definition, passages, cases, ask, answer, out)
+
+
+def score_candidates(definition, passages, cases, ask, answer, out, checkpoints=()):
+    """Continue with frozen cases and preserve all previously scored versions."""
+    iterations = list(checkpoints)
+    if not cases or len(iterations) > MAX_ITERATIONS:
+        raise ValueError("Expected frozen cases and at most three scored versions")
+    case_ids = [case["id"] for case in cases]
+    for index, row in enumerate(iterations):
+        if (row["iteration"] != index or row["scorecard"]["iteration"] != index
+                or [result["case_id"] for result in row["results"]] != case_ids
+                or row["scorecard"]["total"] != len(cases)):
+            raise ValueError("Checkpoint does not match the frozen cases")
+    scorecards = [row["scorecard"] for row in iterations]
     candidate = deepcopy(definition)
-    selected = candidate
-    selected_index = 0
-    best = (-1, 0)
-    previous = {}
     changes = []
-    for index in range(MAX_ITERATIONS):
+    for index in range(len(iterations), MAX_ITERATIONS):
+        previous = {}
+        if iterations:
+            last = iterations[-1]
+            if last["scorecard"]["passed"] == len(cases):
+                break
+            previous = {row["case_id"]: row["passed"] for row in last["results"]}
+            candidate, changes = repair(last["definition"], last["results"])
+            if not changes:
+                break
         results = []
         for case in cases:
             tick = out / "evaluation-progress.tmp"
@@ -379,16 +406,10 @@ def evaluate_factory(brief, requirements, definition, passages, ask, answer, out
         (out / "evaluation-progress.tmp").replace(out / "evaluation-progress.json")
         iterations.append({"iteration": index, "changes": changes, "definition": candidate,
                            "scorecard": score, "results": results})
-        observed = (passed, -failures["hallucination"])
-        if observed > best:
-            selected, selected_index, best = candidate, index, observed
-        previous = {row["case_id"]: row["passed"] for row in results}
-        if passed == len(cases) or index == MAX_ITERATIONS - 1:
-            break
-        candidate, changes = repair(candidate, results)
-        if not changes:
-            break
-
+    selected_index = max(range(len(iterations)), key=lambda i: (
+        scorecards[i]["passed"], -scorecards[i]["failure_counts"]["hallucination"]))
+    selected = iterations[selected_index]["definition"]
+    selected_passed = scorecards[selected_index]["passed"]
     write_json(out, "iterations.json", iterations)
     write_json(out, "scorecards.json", {"selected_iteration": selected_index, "iterations": scorecards})
     residual = [row for row in iterations[selected_index]["results"] if not row["passed"]]
@@ -397,7 +418,7 @@ def evaluate_factory(brief, requirements, definition, passages, ask, answer, out
     lines = ["# Assistant evaluation", "",
              f"Evaluated {len(cases)} fixed cases across {len(iterations)} candidate definitions.",
              f"The generator supplied {model_questions} accepted questions. Evidence templates supplied the remainder.",
-             f"Selected iteration {selected_index} with {best[0]}/{len(cases)} passing cases.",
+             f"Selected iteration {selected_index} with {selected_passed}/{len(cases)} passing cases.",
              "Selection maximizes passes, breaks ties on fewer hallucinations, and keeps the earliest remaining tie.",
              "", "| Iteration | Passed | Fixed | Regressions |",
              "|---|---:|---|---|"]

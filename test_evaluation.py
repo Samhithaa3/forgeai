@@ -2,8 +2,9 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
-from evaluation import CASE_COUNTS, evaluate_factory, generate_cases, grade
+from evaluation import evaluate_factory, generate_cases, grade, score_candidates
 
 
 PASSAGES = [
@@ -97,6 +98,32 @@ class EvaluationTests(unittest.TestCase):
         result = {**RESPONSE, "answer": "20", "citations": ["stock.csv#row2"],
                   "retrieved": ["stock.csv#row2"]}
         self.assertTrue(grade(case, result, passages)["passed"])
+
+    def test_resuming_preserves_checkpoints_and_tests_indexed_evidence_once(self):
+        cases, _ = generate_cases("brief", PASSAGES, lambda *_: "")
+        cases = cases[:1]
+        seen = []
+
+        def answer(candidate, passages, question, ask):
+            seen.append(candidate.get("answer_mode"))
+            if candidate.get("answer_mode") == "indexed_evidence":
+                return RESPONSE
+            return {**RESPONSE, "answer": "I cannot answer.", "refused": True, "citations": []}
+
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory)
+            definition = {"system_prompt": "Answer the question."}
+            with patch("evaluation.MAX_ITERATIONS", 2):
+                score_candidates(definition, PASSAGES, cases, None, answer, path)
+            checkpoint = json.loads((path / "iterations.json").read_text())
+            selected = score_candidates(definition, PASSAGES, cases, None, answer, path, checkpoint)
+            rows = json.loads((path / "iterations.json").read_text())
+            self.assertEqual(seen, [None, None, "indexed_evidence"])
+            self.assertEqual(rows[:2], checkpoint)
+            self.assertEqual(len(rows), 3)
+            self.assertEqual(rows[2]["scorecard"]["fixed"], [cases[0]["id"]])
+            self.assertEqual(rows[2]["changes"][0]["addresses"], ["wrong refusal"])
+            self.assertEqual(selected["answer_mode"], "indexed_evidence")
 
     def test_evaluation_records_repairs_and_chooses_best_observed_iteration(self):
         definition = {"system_prompt": "Answer the question.", "retrieval": {"top_k": 2, "min_score": 0.22}}
