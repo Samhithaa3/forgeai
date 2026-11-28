@@ -36,16 +36,26 @@ class Model:
         headers = {"Content-Type": "application/json"}
         if os.environ.get("FORGE_API_KEY"):
             headers["Authorization"] = "Bearer " + os.environ["FORGE_API_KEY"]
-        req = urllib.request.Request(self.endpoint + "/chat/completions",
-                                     json.dumps(payload).encode(), headers)
         started = time.monotonic()
-        try:
-            with urllib.request.urlopen(req, timeout=360) as response:
-                result = json.load(response)
-        except urllib.error.HTTPError as exc:
-            raise RuntimeError(f"Model returned HTTP {exc.code}: {exc.read(400).decode(errors='replace')}") from exc
-        except (OSError, ValueError) as exc:
-            raise RuntimeError(f"Model endpoint unavailable at {self.endpoint}. {exc}") from exc
+        recovery = None
+        for attempt in range(2):
+            req = urllib.request.Request(self.endpoint + "/chat/completions",
+                                         json.dumps(payload).encode(), headers)
+            try:
+                with urllib.request.urlopen(req, timeout=360) as response:
+                    result = json.load(response)
+                break
+            except urllib.error.HTTPError as exc:
+                detail = exc.read(600).decode(errors="replace")
+                if attempt == 0 and exc.code == 400 and "nested more than" in detail and "response_format" in payload:
+                    # llama.cpp can reject its own deeply nested generated JSON.
+                    recovery = "Retried after decoder nesting limit"
+                    del payload["response_format"]
+                    payload["max_tokens"] = 400
+                    continue
+                raise RuntimeError(f"Model returned HTTP {exc.code}: {detail}") from exc
+            except (OSError, ValueError) as exc:
+                raise RuntimeError(f"Model endpoint unavailable at {self.endpoint}. {exc}") from exc
         try:
             reply = result["choices"][0]["message"]["content"]
         except (KeyError,IndexError,TypeError) as exc:
@@ -57,7 +67,7 @@ class Model:
             with self.log.open("a", encoding="utf-8") as f:
                 print(json.dumps({"call": self.calls, "model": result.get("model", self.name),
                                   "seconds": round(time.monotonic()-started, 2), "usage": result.get("usage"),
-                                  "finish_reason":result["choices"][0].get("finish_reason")}), file=f)
+                                  "recovery": recovery, "finish_reason":result["choices"][0].get("finish_reason")}), file=f)
         self.cache[key] = reply
         return reply
 

@@ -351,8 +351,14 @@ def evaluate_factory(brief, requirements, definition, passages, ask, answer, out
     previous = {}
     changes = []
     for index in range(MAX_ITERATIONS):
-        results = [grade(case, answer(candidate, passages, case["question"], ask), passages)
-                   for case in cases]
+        results = []
+        for case in cases:
+            tick = out / "evaluation-progress.tmp"
+            tick.write_text(json.dumps({"iteration": index, "case": case["id"],
+                                        "completed": len(results), "total": len(cases)}))
+            tick.replace(out / "evaluation-progress.json")
+            response = answer(candidate, passages, case["question"], ask)
+            results.append(grade(case, response, passages))
         by_category = {category: {"passed": sum(row["passed"] for row in results
                                                if row["category"] == category),
                                   "total": sum(row["category"] == category for row in results)}
@@ -369,6 +375,8 @@ def evaluate_factory(brief, requirements, definition, passages, ask, answer, out
                  "regressions": regressions, "fixed": fixed,
                  "previous_passed": scorecards[-1]["passed"] if scorecards else None}
         scorecards.append(score)
+        write_json(out, "evaluation-progress.tmp", {"iteration":index, "completed":len(cases), "total":len(cases)})
+        (out / "evaluation-progress.tmp").replace(out / "evaluation-progress.json")
         iterations.append({"iteration": index, "changes": changes, "definition": candidate,
                            "scorecard": score, "results": results})
         observed = (passed, -failures["hallucination"])

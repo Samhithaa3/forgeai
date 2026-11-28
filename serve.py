@@ -32,6 +32,10 @@ def snapshot(folder):
     if state["status"]=="running" and (folder/"model-calls.jsonl").is_file():
         completed = len((folder/"model-calls.jsonl").read_text().splitlines())
         state["stage"] += f" · {completed} model calls completed"
+    progress = folder / "evaluation-progress.json"
+    if state["status"]=="running" and progress.is_file():
+        current=json.loads(progress.read_text())
+        state["stage"] += f" · iteration {current['iteration']}, {current['completed']}/{current['total']} cases"
     state["artifacts"] = {}
     for key,name in files.items():
         path = folder / name
