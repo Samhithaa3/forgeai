@@ -40,6 +40,24 @@ class FactoryTests(unittest.TestCase):
         self.assertEqual(result["answer"], REFUSAL)
         self.assertEqual(result["citations"], [])
 
+    def test_intake_preserves_omitted_topics_and_rejects_placeholders(self):
+        brief = ("Answer questions about greenhouse visits, return deadlines, and permits. "
+                 "Flag unsupported requests such as tool rentals.")
+        proposal = {"agent_name": "short name", "audience": "intended users", "tone": "response style",
+                    "capabilities": [{"name": "greenhouse visits", "description": "concrete question types requested"}]}
+        ask = Mock(side_effect=[json.dumps(proposal), '{"status":"supported","source_indices":[1]}', "{}"])
+        requirements, _ = build(brief, [SOURCE], ask)
+        checks = {item["name"]: item for item in requirements["capabilities"]}
+        self.assertEqual(requirements["agent_name"], "Document Assistant")
+        self.assertEqual(requirements["audience"], "Audience not specified")
+        self.assertEqual(checks["greenhouse visits"]["description"], "greenhouse visits")
+        self.assertEqual(checks["return deadlines"]["status"], "unsupported")
+        self.assertEqual(checks["permits"]["status"], "unsupported")
+        self.assertEqual(checks["tool rentals"]["status"], "unsupported")
+        self.assertIn("tool rentals", requirements["must_refuse"])
+        self.assertTrue(checks["greenhouse visits"]["evidence_quotes"])
+        self.assertNotIn("evidence_quotes", ask.call_args.args[1])
+
     def test_grounding_rejects_malformed_or_unverified_answers(self):
         definition = {"tools": [], "must_refuse": ["Parking permits"]}
         bad_evidence = [
