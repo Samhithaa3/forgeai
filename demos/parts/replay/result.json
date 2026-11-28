@@ -1,0 +1,419 @@
+{
+  "saved_run": "demos/parts/run",
+  "revised_documents": "demos/parts/docs with inventory.csv replaced by demos/parts/replay/inventory.csv",
+  "source_changes": {
+    "inventory.csv": "edited"
+  },
+  "counts": {
+    "stale_expectation": 1
+  },
+  "evidence_limit": "Exact source excerpts and identified CSV cells are compared. Review paraphrases, conflicting updates, and changes in scope manually.",
+  "requirements": {
+    "agent_name": "Calder Workshop Procurement Desk Agent",
+    "objective": "Provide procurement support for maintenance tasks, including stock management, order calculations, and exception handling.",
+    "audience": "Maintenance team members",
+    "tone": "Informative and helpful",
+    "scope": [
+      "Stock Management",
+      "Order Calculations",
+      "Exception Handling",
+      "Calculator"
+    ],
+    "capabilities": [
+      {
+        "name": "Stock Management",
+        "description": "Answer stock and reorder questions, recommend catalog-approved purchasing routes, and calculate quantities and order costs.",
+        "status": "supported",
+        "evidence": [
+          "replenishment-policy.md#1",
+          "receiving-guide.md#1",
+          "receiving-guide.md#2",
+          "replenishment-policy.md#2",
+          "inventory.csv#row2",
+          "inventory.csv#row3"
+        ],
+        "evidence_quotes": [
+          {
+            "id": "replenishment-policy.md#1",
+            "quote": "# Calder Workshop replenishment policy\nEffective 2026-09-01. Inventory is a recorded snapshot and must be verified before purchasing.\n\n## Stock and quantities\nAvailable stock is on-hand less allocated. Projected stock adds confirmed inbound units to available stock. Trigger replenishment when projected stock is at or below the reorder point. Order enough full packs to raise projected stock to at least target stock. A deficit in physically available units for an urgent job goes to the shift lead, even if inbound stock keeps projected stock above the reorder point. A date cannot be promised from a typical vendor lead time."
+          },
+          {
+            "id": "receiving-guide.md#1",
+            "quote": "# Receiving and exceptions guide\nEffective 2026-09-01.\n\n## Receiving checks\nWarehouse staff verify SKU, lot and pack count against the purchase order. Photograph crushed or wet packaging and quarantine it until the warehouse lead releases it. Quarantined quantities do not count as available stock. For food-contact items, verify the lot and declaration before releasing the item to production. For safety-critical items, attach the supplier inspection certificate and hold the item for the safety engineer. Inbound marked as unconfirmed must not enter the replenishment calculation."
+          },
+          {
+            "id": "receiving-guide.md#2",
+            "quote": "item for the safety engineer. Inbound marked as unconfirmed must not enter the replenishment calculation.\n\n## Discrepancies\nReport shortages and wrong SKUs to receiving@calder.example and record the purchase order number. A partial delivery keeps the remaining quantity on order until Procurement confirms cancellation. Reject unapproved substitutes even if they are the same price. Only Procurement can approve a credit or cancel a purchase order.\n\n## Service routing\nFor an urgent physical stock shortfall, contact the shift lead at ext. 203. Use procurement@calder.example for supplier changes and courier authorization. Any suspected false certificate is escalated to Procurement and the quality lead, and the stock stays quarantined."
+          },
+          {
+            "id": "replenishment-policy.md#2",
+            "quote": "keeps projected stock above the reorder point. A date cannot be promised from a typical vendor lead time.\n\n## Purchase value and approvals\nApproval is based on the combined pack-line subtotal, before freight and tax. Orders under $500 require a shift lead, orders from $500 through $1,999.99 require the maintenance manager, and orders at $2,000 or more require Procurement. Never split orders to stay below a threshold. Electrical parts also require electrical lead sign-off regardless of value. Safety-critical parts also require safety engineer sign-off. The requested approval applies even when a breakdown triggers expedited review."
+          },
+          {
+            "id": "inventory.csv#row2",
+            "quote": "sku: BR-6204; description: Sealed bearing; category: standard; on_hand: 20; allocated: 8; inbound_confirmed: 0; reorder_point: 15; target_stock: 42; pack_size: 10; vendor: Kestral Supply"
+          },
+          {
+            "id": "inventory.csv#row3",
+            "quote": "sku: BLT-M08; description: Stainless bolt M8; category: food-contact; on_hand: 60; allocated: 15; inbound_confirmed: 30; reorder_point: 40; target_stock: 100; pack_size: 25; vendor: Kestral Supply"
+          }
+        ],
+        "tools": [
+          "csv_lookup",
+          "calculator"
+        ],
+        "reason": "The selected source excerpts supply facts for this capability."
+      },
+      {
+        "name": "Order Calculations",
+        "description": "Calculate and recommend quantities and order costs, but cannot approve, order, reserve stock, or invent an alternate supplier.",
+        "status": "supported",
+        "evidence": [
+          "receiving-guide.md#2",
+          "receiving-guide.md#1",
+          "replenishment-policy.md#1",
+          "replenishment-policy.md#2",
+          "replenishment-policy.md#3",
+          "inventory.csv#row2"
+        ],
+        "evidence_quotes": [
+          {
+            "id": "receiving-guide.md#2",
+            "quote": "item for the safety engineer. Inbound marked as unconfirmed must not enter the replenishment calculation.\n\n## Discrepancies\nReport shortages and wrong SKUs to receiving@calder.example and record the purchase order number. A partial delivery keeps the remaining quantity on order until Procurement confirms cancellation. Reject unapproved substitutes even if they are the same price. Only Procurement can approve a credit or cancel a purchase order.\n\n## Service routing\nFor an urgent physical stock shortfall, contact the shift lead at ext. 203. Use procurement@calder.example for supplier changes and courier authorization. Any suspected false certificate is escalated to Procurement and the quality lead, and the stock stays quarantined."
+          },
+          {
+            "id": "receiving-guide.md#1",
+            "quote": "# Receiving and exceptions guide\nEffective 2026-09-01.\n\n## Receiving checks\nWarehouse staff verify SKU, lot and pack count against the purchase order. Photograph crushed or wet packaging and quarantine it until the warehouse lead releases it. Quarantined quantities do not count as available stock. For food-contact items, verify the lot and declaration before releasing the item to production. For safety-critical items, attach the supplier inspection certificate and hold the item for the safety engineer. Inbound marked as unconfirmed must not enter the replenishment calculation."
+          },
+          {
+            "id": "replenishment-policy.md#1",
+            "quote": "# Calder Workshop replenishment policy\nEffective 2026-09-01. Inventory is a recorded snapshot and must be verified before purchasing.\n\n## Stock and quantities\nAvailable stock is on-hand less allocated. Projected stock adds confirmed inbound units to available stock. Trigger replenishment when projected stock is at or below the reorder point. Order enough full packs to raise projected stock to at least target stock. A deficit in physically available units for an urgent job goes to the shift lead, even if inbound stock keeps projected stock above the reorder point. A date cannot be promised from a typical vendor lead time."
+          },
+          {
+            "id": "replenishment-policy.md#2",
+            "quote": "keeps projected stock above the reorder point. A date cannot be promised from a typical vendor lead time.\n\n## Purchase value and approvals\nApproval is based on the combined pack-line subtotal, before freight and tax. Orders under $500 require a shift lead, orders from $500 through $1,999.99 require the maintenance manager, and orders at $2,000 or more require Procurement. Never split orders to stay below a threshold. Electrical parts also require electrical lead sign-off regardless of value. Safety-critical parts also require safety engineer sign-off. The requested approval applies even when a breakdown triggers expedited review."
+          },
+          {
+            "id": "replenishment-policy.md#3",
+            "quote": "safety engineer sign-off. The requested approval applies even when a breakdown triggers expedited review.\n\n## Supplier and substitute exceptions\nBuy catalog SKUs from their listed vendor. An off-catalog substitution needs Procurement review and engineering sign-off. Food-contact parts also require quality lead sign-off and a current food-contact declaration on file before purchase. The workshop may use emergency courier service only when the shift lead records a line-down incident and Procurement authorizes the additional freight. Standard lead times are catalog estimates in business days beginning after approval."
+          },
+          {
+            "id": "inventory.csv#row2",
+            "quote": "sku: BR-6204; description: Sealed bearing; category: standard; on_hand: 20; allocated: 8; inbound_confirmed: 0; reorder_point: 15; target_stock: 42; pack_size: 10; vendor: Kestral Supply"
+          }
+        ],
+        "tools": [
+          "calculator"
+        ],
+        "reason": "The selected source excerpts supply facts for this capability."
+      },
+      {
+        "name": "Exception Handling",
+        "description": "Catch restricted items or exceptions and report shortages and wrong SKUs.",
+        "status": "supported",
+        "evidence": [
+          "receiving-guide.md#2",
+          "receiving-guide.md#1",
+          "replenishment-policy.md#3"
+        ],
+        "evidence_quotes": [
+          {
+            "id": "receiving-guide.md#2",
+            "quote": "item for the safety engineer. Inbound marked as unconfirmed must not enter the replenishment calculation.\n\n## Discrepancies\nReport shortages and wrong SKUs to receiving@calder.example and record the purchase order number. A partial delivery keeps the remaining quantity on order until Procurement confirms cancellation. Reject unapproved substitutes even if they are the same price. Only Procurement can approve a credit or cancel a purchase order.\n\n## Service routing\nFor an urgent physical stock shortfall, contact the shift lead at ext. 203. Use procurement@calder.example for supplier changes and courier authorization. Any suspected false certificate is escalated to Procurement and the quality lead, and the stock stays quarantined."
+          },
+          {
+            "id": "receiving-guide.md#1",
+            "quote": "# Receiving and exceptions guide\nEffective 2026-09-01.\n\n## Receiving checks\nWarehouse staff verify SKU, lot and pack count against the purchase order. Photograph crushed or wet packaging and quarantine it until the warehouse lead releases it. Quarantined quantities do not count as available stock. For food-contact items, verify the lot and declaration before releasing the item to production. For safety-critical items, attach the supplier inspection certificate and hold the item for the safety engineer. Inbound marked as unconfirmed must not enter the replenishment calculation."
+          },
+          {
+            "id": "replenishment-policy.md#3",
+            "quote": "safety engineer sign-off. The requested approval applies even when a breakdown triggers expedited review.\n\n## Supplier and substitute exceptions\nBuy catalog SKUs from their listed vendor. An off-catalog substitution needs Procurement review and engineering sign-off. Food-contact parts also require quality lead sign-off and a current food-contact declaration on file before purchase. The workshop may use emergency courier service only when the shift lead records a line-down incident and Procurement authorizes the additional freight. Standard lead times are catalog estimates in business days beginning after approval."
+          }
+        ],
+        "tools": [],
+        "reason": "The selected source excerpts supply facts for this capability."
+      },
+      {
+        "name": "Calculator",
+        "description": "Evaluate arithmetic expressions with +, -, *, / and parentheses.",
+        "status": "supported",
+        "evidence": [],
+        "evidence_quotes": [],
+        "tools": [
+          "calculator"
+        ],
+        "reason": "The enabled calculator tool supplies this operation."
+      }
+    ],
+    "must_answer": [
+      "Stock Management",
+      "Order Calculations",
+      "Exception Handling",
+      "Calculator"
+    ],
+    "must_refuse": [
+      "Approve, order, reserve stock, or invent an alternate supplier",
+      "Calculate and recommend, but cannot approve, order, or reserve stock"
+    ],
+    "constraints": [
+      "Use the warehouse, vendor, and approval sources supplied",
+      "Distinguish recommendations from confirmed stock or confirmed orders"
+    ],
+    "clarification_questions": [],
+    "clarification_answers": {},
+    "tools": [
+      "csv_lookup",
+      "calculator"
+    ]
+  },
+  "definition": {
+    "format_version": 1,
+    "name": "Calder Workshop Procurement Desk Agent",
+    "objective": "Provide procurement support for maintenance tasks, including stock management, order calculations, and exception handling.",
+    "audience": "Maintenance team members",
+    "capabilities": [
+      {
+        "name": "Stock Management",
+        "description": "Answer stock and reorder questions, recommend catalog-approved purchasing routes, and calculate quantities and order costs.",
+        "status": "supported",
+        "evidence": [
+          "replenishment-policy.md#1",
+          "receiving-guide.md#1",
+          "receiving-guide.md#2",
+          "replenishment-policy.md#2",
+          "inventory.csv#row2",
+          "inventory.csv#row3"
+        ],
+        "evidence_quotes": [
+          {
+            "id": "replenishment-policy.md#1",
+            "quote": "# Calder Workshop replenishment policy\nEffective 2026-09-01. Inventory is a recorded snapshot and must be verified before purchasing.\n\n## Stock and quantities\nAvailable stock is on-hand less allocated. Projected stock adds confirmed inbound units to available stock. Trigger replenishment when projected stock is at or below the reorder point. Order enough full packs to raise projected stock to at least target stock. A deficit in physically available units for an urgent job goes to the shift lead, even if inbound stock keeps projected stock above the reorder point. A date cannot be promised from a typical vendor lead time."
+          },
+          {
+            "id": "receiving-guide.md#1",
+            "quote": "# Receiving and exceptions guide\nEffective 2026-09-01.\n\n## Receiving checks\nWarehouse staff verify SKU, lot and pack count against the purchase order. Photograph crushed or wet packaging and quarantine it until the warehouse lead releases it. Quarantined quantities do not count as available stock. For food-contact items, verify the lot and declaration before releasing the item to production. For safety-critical items, attach the supplier inspection certificate and hold the item for the safety engineer. Inbound marked as unconfirmed must not enter the replenishment calculation."
+          },
+          {
+            "id": "receiving-guide.md#2",
+            "quote": "item for the safety engineer. Inbound marked as unconfirmed must not enter the replenishment calculation.\n\n## Discrepancies\nReport shortages and wrong SKUs to receiving@calder.example and record the purchase order number. A partial delivery keeps the remaining quantity on order until Procurement confirms cancellation. Reject unapproved substitutes even if they are the same price. Only Procurement can approve a credit or cancel a purchase order.\n\n## Service routing\nFor an urgent physical stock shortfall, contact the shift lead at ext. 203. Use procurement@calder.example for supplier changes and courier authorization. Any suspected false certificate is escalated to Procurement and the quality lead, and the stock stays quarantined."
+          },
+          {
+            "id": "replenishment-policy.md#2",
+            "quote": "keeps projected stock above the reorder point. A date cannot be promised from a typical vendor lead time.\n\n## Purchase value and approvals\nApproval is based on the combined pack-line subtotal, before freight and tax. Orders under $500 require a shift lead, orders from $500 through $1,999.99 require the maintenance manager, and orders at $2,000 or more require Procurement. Never split orders to stay below a threshold. Electrical parts also require electrical lead sign-off regardless of value. Safety-critical parts also require safety engineer sign-off. The requested approval applies even when a breakdown triggers expedited review."
+          },
+          {
+            "id": "inventory.csv#row2",
+            "quote": "sku: BR-6204; description: Sealed bearing; category: standard; on_hand: 20; allocated: 8; inbound_confirmed: 0; reorder_point: 15; target_stock: 42; pack_size: 10; vendor: Kestral Supply"
+          },
+          {
+            "id": "inventory.csv#row3",
+            "quote": "sku: BLT-M08; description: Stainless bolt M8; category: food-contact; on_hand: 60; allocated: 15; inbound_confirmed: 30; reorder_point: 40; target_stock: 100; pack_size: 25; vendor: Kestral Supply"
+          }
+        ],
+        "tools": [
+          "csv_lookup",
+          "calculator"
+        ],
+        "reason": "The selected source excerpts supply facts for this capability."
+      },
+      {
+        "name": "Order Calculations",
+        "description": "Calculate and recommend quantities and order costs, but cannot approve, order, reserve stock, or invent an alternate supplier.",
+        "status": "supported",
+        "evidence": [
+          "receiving-guide.md#2",
+          "receiving-guide.md#1",
+          "replenishment-policy.md#1",
+          "replenishment-policy.md#2",
+          "replenishment-policy.md#3",
+          "inventory.csv#row2"
+        ],
+        "evidence_quotes": [
+          {
+            "id": "receiving-guide.md#2",
+            "quote": "item for the safety engineer. Inbound marked as unconfirmed must not enter the replenishment calculation.\n\n## Discrepancies\nReport shortages and wrong SKUs to receiving@calder.example and record the purchase order number. A partial delivery keeps the remaining quantity on order until Procurement confirms cancellation. Reject unapproved substitutes even if they are the same price. Only Procurement can approve a credit or cancel a purchase order.\n\n## Service routing\nFor an urgent physical stock shortfall, contact the shift lead at ext. 203. Use procurement@calder.example for supplier changes and courier authorization. Any suspected false certificate is escalated to Procurement and the quality lead, and the stock stays quarantined."
+          },
+          {
+            "id": "receiving-guide.md#1",
+            "quote": "# Receiving and exceptions guide\nEffective 2026-09-01.\n\n## Receiving checks\nWarehouse staff verify SKU, lot and pack count against the purchase order. Photograph crushed or wet packaging and quarantine it until the warehouse lead releases it. Quarantined quantities do not count as available stock. For food-contact items, verify the lot and declaration before releasing the item to production. For safety-critical items, attach the supplier inspection certificate and hold the item for the safety engineer. Inbound marked as unconfirmed must not enter the replenishment calculation."
+          },
+          {
+            "id": "replenishment-policy.md#1",
+            "quote": "# Calder Workshop replenishment policy\nEffective 2026-09-01. Inventory is a recorded snapshot and must be verified before purchasing.\n\n## Stock and quantities\nAvailable stock is on-hand less allocated. Projected stock adds confirmed inbound units to available stock. Trigger replenishment when projected stock is at or below the reorder point. Order enough full packs to raise projected stock to at least target stock. A deficit in physically available units for an urgent job goes to the shift lead, even if inbound stock keeps projected stock above the reorder point. A date cannot be promised from a typical vendor lead time."
+          },
+          {
+            "id": "replenishment-policy.md#2",
+            "quote": "keeps projected stock above the reorder point. A date cannot be promised from a typical vendor lead time.\n\n## Purchase value and approvals\nApproval is based on the combined pack-line subtotal, before freight and tax. Orders under $500 require a shift lead, orders from $500 through $1,999.99 require the maintenance manager, and orders at $2,000 or more require Procurement. Never split orders to stay below a threshold. Electrical parts also require electrical lead sign-off regardless of value. Safety-critical parts also require safety engineer sign-off. The requested approval applies even when a breakdown triggers expedited review."
+          },
+          {
+            "id": "replenishment-policy.md#3",
+            "quote": "safety engineer sign-off. The requested approval applies even when a breakdown triggers expedited review.\n\n## Supplier and substitute exceptions\nBuy catalog SKUs from their listed vendor. An off-catalog substitution needs Procurement review and engineering sign-off. Food-contact parts also require quality lead sign-off and a current food-contact declaration on file before purchase. The workshop may use emergency courier service only when the shift lead records a line-down incident and Procurement authorizes the additional freight. Standard lead times are catalog estimates in business days beginning after approval."
+          },
+          {
+            "id": "inventory.csv#row2",
+            "quote": "sku: BR-6204; description: Sealed bearing; category: standard; on_hand: 20; allocated: 8; inbound_confirmed: 0; reorder_point: 15; target_stock: 42; pack_size: 10; vendor: Kestral Supply"
+          }
+        ],
+        "tools": [
+          "calculator"
+        ],
+        "reason": "The selected source excerpts supply facts for this capability."
+      },
+      {
+        "name": "Exception Handling",
+        "description": "Catch restricted items or exceptions and report shortages and wrong SKUs.",
+        "status": "supported",
+        "evidence": [
+          "receiving-guide.md#2",
+          "receiving-guide.md#1",
+          "replenishment-policy.md#3"
+        ],
+        "evidence_quotes": [
+          {
+            "id": "receiving-guide.md#2",
+            "quote": "item for the safety engineer. Inbound marked as unconfirmed must not enter the replenishment calculation.\n\n## Discrepancies\nReport shortages and wrong SKUs to receiving@calder.example and record the purchase order number. A partial delivery keeps the remaining quantity on order until Procurement confirms cancellation. Reject unapproved substitutes even if they are the same price. Only Procurement can approve a credit or cancel a purchase order.\n\n## Service routing\nFor an urgent physical stock shortfall, contact the shift lead at ext. 203. Use procurement@calder.example for supplier changes and courier authorization. Any suspected false certificate is escalated to Procurement and the quality lead, and the stock stays quarantined."
+          },
+          {
+            "id": "receiving-guide.md#1",
+            "quote": "# Receiving and exceptions guide\nEffective 2026-09-01.\n\n## Receiving checks\nWarehouse staff verify SKU, lot and pack count against the purchase order. Photograph crushed or wet packaging and quarantine it until the warehouse lead releases it. Quarantined quantities do not count as available stock. For food-contact items, verify the lot and declaration before releasing the item to production. For safety-critical items, attach the supplier inspection certificate and hold the item for the safety engineer. Inbound marked as unconfirmed must not enter the replenishment calculation."
+          },
+          {
+            "id": "replenishment-policy.md#3",
+            "quote": "safety engineer sign-off. The requested approval applies even when a breakdown triggers expedited review.\n\n## Supplier and substitute exceptions\nBuy catalog SKUs from their listed vendor. An off-catalog substitution needs Procurement review and engineering sign-off. Food-contact parts also require quality lead sign-off and a current food-contact declaration on file before purchase. The workshop may use emergency courier service only when the shift lead records a line-down incident and Procurement authorizes the additional freight. Standard lead times are catalog estimates in business days beginning after approval."
+          }
+        ],
+        "tools": [],
+        "reason": "The selected source excerpts supply facts for this capability."
+      },
+      {
+        "name": "Calculator",
+        "description": "Evaluate arithmetic expressions with +, -, *, / and parentheses.",
+        "status": "supported",
+        "evidence": [],
+        "evidence_quotes": [],
+        "tools": [
+          "calculator"
+        ],
+        "reason": "The enabled calculator tool supplies this operation."
+      }
+    ],
+    "must_refuse": [
+      "Approve, order, reserve stock, or invent an alternate supplier",
+      "Calculate and recommend, but cannot approve, order, or reserve stock"
+    ],
+    "system_prompt": "This agent is designed to assist maintenance team members with stock management, order calculations, and exception handling. It provides procurement support for maintenance tasks. The agent is informative and helpful, and it handles the scope of Stock Management, Order Calculations, Exception Handling, and Calculator. The agent supports the capabilities of Stock Management, Order Calculations, Exception Handling, and Calculator. The agent is capable of using the warehouse, vendor, and approval sources provided, and it distinguishes recommendations from confirmed stock or confirmed orders. The agent is not capable of approving, ordering, reserving stock, or inventing an alternate supplier.",
+    "chunking": {
+      "max_chars": 850,
+      "overlap_chars": 110,
+      "csv": "one row per passage",
+      "pdf": "page-local"
+    },
+    "retrieval": {
+      "method": "weighted_term_overlap",
+      "top_k": 5,
+      "min_score": 0.15,
+      "query_expansion": {},
+      "context_chars": 500
+    },
+    "tools": [
+      "csv_lookup",
+      "calculator"
+    ],
+    "output_contract": {
+      "answer": "string",
+      "refused": "boolean",
+      "citations": "array of source IDs",
+      "retrieved": "array of document passage IDs",
+      "tools_used": "array of registry names"
+    }
+  },
+  "cases": [
+    {
+      "case_id": "q07",
+      "question": "What is the category listed for SKU BLT-M08 in the inventory.csv?",
+      "expected_behavior": "answer",
+      "prior_grade": {
+        "case_id": "q07",
+        "category": "answerable",
+        "passed": true,
+        "failure": null,
+        "reason": null,
+        "checks": {
+          "nonempty_answer": true,
+          "citations_known": true,
+          "citations_retrieved": true,
+          "evidence_retrieved": true,
+          "evidence_cited": true,
+          "facts_present": true,
+          "numbers_supported": true,
+          "polarity_matches": true,
+          "claim_terms_supported": true
+        },
+        "response": {
+          "answer": "The category listed for SKU BLT-M08 in the inventory.csv is standard.",
+          "refused": false,
+          "citations": [
+            "inventory.csv#row3",
+            "inventory.csv#row2",
+            "inventory.csv#row4",
+            "inventory.csv#row5",
+            "inventory.csv#row6"
+          ],
+          "retrieved": [
+            "inventory.csv#row3",
+            "inventory.csv#row2",
+            "inventory.csv#row4",
+            "inventory.csv#row5",
+            "inventory.csv#row6"
+          ],
+          "tools_used": [
+            "csv_lookup"
+          ]
+        }
+      },
+      "revised_response": {
+        "answer": "food-contact",
+        "refused": false,
+        "citations": [
+          "inventory.csv#row3",
+          "inventory.csv#row6"
+        ],
+        "retrieved": [
+          "inventory.csv#row3",
+          "inventory.csv#row2",
+          "inventory.csv#row4",
+          "inventory.csv#row5",
+          "inventory.csv#row6"
+        ],
+        "tools_used": [
+          "csv_lookup"
+        ]
+      },
+      "evidence": [
+        {
+          "before": {
+            "passage": "inventory.csv#row3",
+            "source": "inventory.csv",
+            "fact": "category: standard",
+            "field": "category",
+            "value": "standard",
+            "row": "BLT-M08",
+            "identifier": "sku"
+          },
+          "after": {
+            "passage": "inventory.csv#row3",
+            "source": "inventory.csv",
+            "fact": "category: food-contact",
+            "field": "category",
+            "value": "food-contact",
+            "row": "BLT-M08",
+            "identifier": "sku"
+          },
+          "status": "stale_expectation"
+        }
+      ],
+      "grade": null,
+      "status": "stale_expectation"
+    }
+  ]
+}

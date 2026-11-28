@@ -50,6 +50,15 @@ Use a fresh output folder for every build. For an unseen brief replace both inpu
 
 Copy a demo document folder to a new location and edit one rule or one CSV cell. From the saved run, choose an affected case ID in `evals.json`. Run `python3 replay.py demos/parts/run /path/to/revised/docs --case q01 --out /tmp/replay.json` using that ID. Omit the case selector to replay all questions. The report compares the expected evidence with the changed source and preserves the original result. Ambiguous changes remain open for review.
 
+The [recorded q07 replay](demos/parts/replay/result.json) changed the BLT-M08 category from standard to food-contact. The regenerated agent answered food-contact. The checker preserved the previous passing answer and marked the old expected value stale. To repeat it with the committed replacement file:
+
+```sh
+mkdir -p runs/revised-docs
+cp demos/parts/docs/* runs/revised-docs/
+cp demos/parts/replay/inventory.csv runs/revised-docs/
+python3 replay.py demos/parts/run runs/revised-docs --case q07
+```
+
 ## Source layout
 
 `factory.py` handles documents, intake, generation, registry tools and grounded answers. `evaluation.py` generates fixed test cases, grades them and selects repairs. `blind.py` and `replay.py` implement the additional checks. `forge.py` owns model calls and the CLI. `serve.py` exposes the local workbench under `dist/`. The two completed demonstration bundles live under `demos/equipment/run/` and `demos/parts/run/`.
