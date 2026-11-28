@@ -1,0 +1,7 @@
+.runtime/
+.venv/
+runs/
+__pycache__/
+*.pyc
+.openai/
+.DS_Store

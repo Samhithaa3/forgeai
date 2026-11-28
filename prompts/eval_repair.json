@@ -1,0 +1,5 @@
+{
+  "prompt defect": "Check each part of the request independently. Include every applicable condition and cite each passage that supplies a required fact. If a missing detail determines which rule applies, ask one focused clarification question before choosing a rule.",
+  "hallucination": "Verify each stated value and factual claim against the cited evidence or an available tool result. When the requested record or detail is missing, explicitly say that it is missing and avoid citing unrelated material.",
+  "wrong refusal": "When retrieved evidence answers the question, use that evidence to answer and cite it. If a missing input prevents choosing a rule, ask the user for the specific missing input."
+}

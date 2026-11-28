@@ -1,0 +1,38 @@
+{
+  "bytes": 65811627,
+  "sha256": "fb134f63a53c22ce070ccaedd3a299b57ed546e71ab391579e418e8d0bd69ee6",
+  "parts": [
+    {
+      "file": "weights-01.bin",
+      "bytes": 8388608
+    },
+    {
+      "file": "weights-02.bin",
+      "bytes": 8388608
+    },
+    {
+      "file": "weights-03.bin",
+      "bytes": 8388608
+    },
+    {
+      "file": "weights-04.bin",
+      "bytes": 8388608
+    },
+    {
+      "file": "weights-05.bin",
+      "bytes": 8388608
+    },
+    {
+      "file": "weights-06.bin",
+      "bytes": 8388608
+    },
+    {
+      "file": "weights-07.bin",
+      "bytes": 8388608
+    },
+    {
+      "file": "weights-08.bin",
+      "bytes": 7091371
+    }
+  ]
+}

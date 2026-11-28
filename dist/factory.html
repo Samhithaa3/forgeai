@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#153d39">
+  <title>Agent Factory · ForgeAI</title>
+  <link rel="stylesheet" href="./desk.css">
+  <link rel="stylesheet" href="./factory.css">
+</head>
+<body>
+<header><div class="bar">
+  <strong class="brand"><span class="sig" aria-hidden="true">f</span> ForgeAI</strong>
+  <span class="divider"></span><span class="workspace">Workbench</span>
+  <a class="top navlink" href="./index.html">← Field Desk</a>
+</div></header>
+<main>
+  <div class="intro"><div>
+    <h1>Agent Factory<span>.</span></h1>
+    <p class="quiet subtitle">Turn a brief and source documents into an evaluated agent.</p>
+  </div><div class="activity"><i aria-hidden="true"></i><span id="status" role="status">Ready to build</span></div></div>
+  <p id="error" role="alert" hidden></p>
+  <div class="grid">
+    <div class="desk">
+      <form class="paper" id="build">
+        <fieldset id="build-controls">
+          <div class="head"><h2>Build inputs</h2></div>
+          <div class="examples">
+            <label for="demo">Example inputs</label>
+            <select id="demo">
+              <option value="equipment">Campus equipment loans</option>
+              <option value="parts">Workshop spare parts</option>
+            </select>
+            <div class="example-actions">
+              <button type="button" id="load-demo">Load inputs</button>
+              <button type="button" id="view-demo">View completed run</button>
+            </div>
+          </div>
+          <label for="brief">Agent brief</label>
+          <textarea id="brief" rows="6" maxlength="12000" required placeholder="Describe who the agent serves, what it should do, and where it should escalate."></textarea>
+          <div class="head docs-header"><h2><label for="files">Source documents</label></h2></div>
+          <input type="file" id="files" accept=".txt,.md,.csv" multiple>
+          <ul id="sources" class="source-list"></ul>
+          <p id="inputs-empty" class="quiet">Add policy, reference or inventory files.</p>
+          <div class="actionbar"><span class="hint">Text, Markdown or CSV. For PDF ingestion, use the <code>forge.py build</code> command with <code>pypdf</code> installed.</span><button class="primary" type="submit">Build agent <span aria-hidden="true">→</span></button></div>
+        </fieldset>
+      </form>
+      <section class="paper" aria-labelledby="test-title">
+        <div class="head"><h2 id="test-title">Test the generated agent</h2></div>
+        <p id="chat-hint" class="quiet">Available after a build completes.</p>
+        <form id="chat">
+          <fieldset id="chat-controls" disabled>
+            <label for="question">Question</label>
+            <textarea id="question" rows="2" maxlength="4000" required></textarea>
+            <div class="actionbar"><button class="primary" type="submit">Ask agent</button></div>
+          </fieldset>
+        </form>
+        <div id="conversation" aria-live="polite"></div>
+      </section>
+    </div>
+    <section class="output" aria-labelledby="build-title">
+      <div class="strip"><h2 id="build-title">Build record</h2><span class="mono" id="run-id">Awaiting build</span></div>
+      <div class="record">
+        <p id="run-message" class="quiet" role="status">Start a build or inspect a completed example.</p>
+        <ol id="stages" class="stages" aria-label="Observed build stages"></ol>
+        <div id="artifacts"></div>
+      </div>
+    </section>
+  </div>
+</main>
+<script type="module" src="./factory.js"></script>
+</body>
+</html>

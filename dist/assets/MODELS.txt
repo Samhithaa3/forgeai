@@ -1,0 +1,2 @@
+DistilBERT (extractive QA). Original model: distilbert/distilbert-base-cased-distilled-squad, Apache-2.0. ONNX distribution: https://huggingface.co/Xenova/distilbert-base-cased-distilled-squad/tree/bdbb0a5e9c617c3c7ea9f3cbaf2be3ad871bcd7d . The quantized ONNX is split for static hosting. The original file digest is recorded in qa/onnx/weights.json.
+Transformers.js 2.17.2 (Apache-2.0) with ONNX Runtime Web (MIT). See runtime license files.

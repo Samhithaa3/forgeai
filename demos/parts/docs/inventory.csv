@@ -1,0 +1,9 @@
+sku,description,category,on_hand,allocated,inbound_confirmed,reorder_point,target_stock,pack_size,vendor
+BR-6204,Sealed bearing,standard,20,8,0,15,42,10,Kestral Supply
+BLT-M08,Stainless bolt M8,standard,60,15,30,40,100,25,Kestral Supply
+FLT-212,Cabinet air filter,standard,9,7,12,10,24,6,Rivet Industrial
+GSK-40,Food-line gasket,food-contact,26,12,0,16,38,8,Millpath Components
+FUS-30,30 A cabinet fuse,electrical,6,5,0,4,12,5,Rivet Industrial
+LUB-22,Food-grade lubricant,food-contact,4,1,0,3,12,4,Millpath Components
+SEN-15,Guard position sensor,safety-critical,2,1,0,2,5,1,Rivet Industrial
+PPE-G,Grip gloves,standard,120,24,0,50,120,12,Kestral Supply
