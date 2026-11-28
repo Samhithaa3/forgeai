@@ -1,0 +1,3045 @@
+[
+  {
+    "iteration": 0,
+    "changes": [],
+    "definition": {
+      "format_version": 1,
+      "name": "Northbank University Media Resource Center Loan Agent",
+      "objective": "Serve students, employees, and checkout staff by answering questions about eligibility, reservations, timing, equipment handling, fees, accessibility, and exceptions.",
+      "audience": "Students, employees, and checkout staff at Northbank University Media Resource Center",
+      "capabilities": [
+        {
+          "name": "Eligibility and Holds",
+          "description": "Answer questions about borrower eligibility, holds, and renewals.",
+          "status": "supported",
+          "evidence": [
+            "borrower-policy.md#1",
+            "borrower-policy.md#4",
+            "borrower-policy.md#2",
+            "borrower-policy.md#3",
+            "fees-and-support.md#2",
+            "fees-and-support.md#3"
+          ],
+          "evidence_quotes": [
+            {
+              "id": "borrower-policy.md#1",
+              "quote": "# Northbank University Media Resource Center borrower policy\nEffective 2026-08-24. All times listed are local campus time.\n\n## Eligibility and holds\nCurrently enrolled students and active employees may check out standard kits with their physical campus ID. Alumni and visitors cannot borrow. Online ID screenshots are not accepted. Media course enrollment is required for Pro Camera kits. Drone kits require active employee status and a safety clearance on file. A borrower with any overdue item may not start a new loan or renew. Outstanding fees of $25 or more also block new loans and renewals."
+            },
+            {
+              "id": "borrower-policy.md#4",
+              "quote": "kits to staff and wait for the return receipt. A missing accessory is processed as an incomplete return.\n\n## Renewals\nAllow one renewal of 24 hours for standard kits when no borrower is waiting and the request arrives before the current due time. Renewals have the same desk-hours rule as initial loans. Pro Camera and Drone kits are never renewed. If an eligible renewal would cross a course-priority hold, refer the borrower to the desk without promising an extension."
+            },
+            {
+              "id": "borrower-policy.md#2",
+              "quote": "item may not start a new loan or renew. Outstanding fees of $25 or more also block new loans and renewals.\n\n## Reservations and pickup\nA borrower may reserve up to two kits at once and may make standard reservations up to seven calendar days in advance. The desk releases an unclaimed reservation 30 minutes after its pickup time. Borrowers cannot collect for another person. The access coordinator can authorize a named pickup delegate for an accessibility accommodation. An email from the borrower alone is insufficient. Reservations with documented course priority take precedence over walk-up requests, not over another confirmed reservation."
+            },
+            {
+              "id": "borrower-policy.md#3",
+              "quote": "documented course priority take precedence over walk-up requests, not over another confirmed reservation.\n\n## Desk and return\nThe desk is open Monday through Thursday 09:00–18:00 and Friday 09:00–16:00. It is closed Saturday, Sunday, and campus holidays. Loans end at the earlier of their calculated due time and closing time on that same date. When the calculated date falls on a closure, return is due at the next open day’s opening time. The outside drop slot is for paperwork only. The borrower must hand kits to staff and wait for the return receipt. A missing accessory is processed as an incomplete return."
+            },
+            {
+              "id": "fees-and-support.md#2",
+              "quote": "not accrue late charges for the rest of the kit. An item remains overdue until the desk records receipt.\n\n## Escalations and accommodations\nOnly the desk supervisor may waive a late or replacement fee. When an unexpected closure prevents return, staff direct the borrower to the supervisor for review and log the attempted return time. In case of theft or damage, stop using the kit and notify the desk immediately. Report theft to campus safety as well. The access coordinator can arrange curbside handoff, approved pickup delegates and accessible equipment setups. Send requests to access@northbank.example. Routine booking and kit availability questions go to media-desk@northbank.example."
+            },
+            {
+              "id": "fees-and-support.md#3",
+              "quote": "Routine booking and kit availability questions go to media-desk@northbank.example.\n\n## Usage and handling\nBorrowers may use standard audio and photo kits off campus. Drone kits must stay on campus in designated training areas and cannot fly indoors. A wet battery must stay disconnected and must be reported immediately. Borrowers must not open or repair damaged battery packs. Staff erase camera cards at check-in. Borrowers must copy their own media before returning equipment."
+            }
+          ],
+          "tools": [],
+          "reason": "The selected source excerpts supply facts for this capability."
+        },
+        {
+          "name": "Reservations and Pickup",
+          "description": "Handle reservations, pickup requests, and course priority accommodations.",
+          "status": "supported",
+          "evidence": [
+            "borrower-policy.md#2",
+            "borrower-policy.md#3",
+            "fees-and-support.md#2",
+            "borrower-policy.md#1",
+            "borrower-policy.md#4"
+          ],
+          "evidence_quotes": [
+            {
+              "id": "borrower-policy.md#2",
+              "quote": "item may not start a new loan or renew. Outstanding fees of $25 or more also block new loans and renewals.\n\n## Reservations and pickup\nA borrower may reserve up to two kits at once and may make standard reservations up to seven calendar days in advance. The desk releases an unclaimed reservation 30 minutes after its pickup time. Borrowers cannot collect for another person. The access coordinator can authorize a named pickup delegate for an accessibility accommodation. An email from the borrower alone is insufficient. Reservations with documented course priority take precedence over walk-up requests, not over another confirmed reservation."
+            },
+            {
+              "id": "borrower-policy.md#3",
+              "quote": "documented course priority take precedence over walk-up requests, not over another confirmed reservation.\n\n## Desk and return\nThe desk is open Monday through Thursday 09:00–18:00 and Friday 09:00–16:00. It is closed Saturday, Sunday, and campus holidays. Loans end at the earlier of their calculated due time and closing time on that same date. When the calculated date falls on a closure, return is due at the next open day’s opening time. The outside drop slot is for paperwork only. The borrower must hand kits to staff and wait for the return receipt. A missing accessory is processed as an incomplete return."
+            },
+            {
+              "id": "fees-and-support.md#2",
+              "quote": "not accrue late charges for the rest of the kit. An item remains overdue until the desk records receipt.\n\n## Escalations and accommodations\nOnly the desk supervisor may waive a late or replacement fee. When an unexpected closure prevents return, staff direct the borrower to the supervisor for review and log the attempted return time. In case of theft or damage, stop using the kit and notify the desk immediately. Report theft to campus safety as well. The access coordinator can arrange curbside handoff, approved pickup delegates and accessible equipment setups. Send requests to access@northbank.example. Routine booking and kit availability questions go to media-desk@northbank.example."
+            },
+            {
+              "id": "borrower-policy.md#1",
+              "quote": "# Northbank University Media Resource Center borrower policy\nEffective 2026-08-24. All times listed are local campus time.\n\n## Eligibility and holds\nCurrently enrolled students and active employees may check out standard kits with their physical campus ID. Alumni and visitors cannot borrow. Online ID screenshots are not accepted. Media course enrollment is required for Pro Camera kits. Drone kits require active employee status and a safety clearance on file. A borrower with any overdue item may not start a new loan or renew. Outstanding fees of $25 or more also block new loans and renewals."
+            },
+            {
+              "id": "borrower-policy.md#4",
+              "quote": "kits to staff and wait for the return receipt. A missing accessory is processed as an incomplete return.\n\n## Renewals\nAllow one renewal of 24 hours for standard kits when no borrower is waiting and the request arrives before the current due time. Renewals have the same desk-hours rule as initial loans. Pro Camera and Drone kits are never renewed. If an eligible renewal would cross a course-priority hold, refer the borrower to the desk without promising an extension."
+            }
+          ],
+          "tools": [],
+          "reason": "The selected source excerpts supply facts for this capability."
+        },
+        {
+          "name": "Equipment Handling",
+          "description": "Explain equipment handling procedures and provide guidance on equipment use.",
+          "status": "supported",
+          "evidence": [
+            "fees-and-support.md#3",
+            "fees-and-support.md#2"
+          ],
+          "evidence_quotes": [
+            {
+              "id": "fees-and-support.md#3",
+              "quote": "Routine booking and kit availability questions go to media-desk@northbank.example.\n\n## Usage and handling\nBorrowers may use standard audio and photo kits off campus. Drone kits must stay on campus in designated training areas and cannot fly indoors. A wet battery must stay disconnected and must be reported immediately. Borrowers must not open or repair damaged battery packs. Staff erase camera cards at check-in. Borrowers must copy their own media before returning equipment."
+            },
+            {
+              "id": "fees-and-support.md#2",
+              "quote": "not accrue late charges for the rest of the kit. An item remains overdue until the desk records receipt.\n\n## Escalations and accommodations\nOnly the desk supervisor may waive a late or replacement fee. When an unexpected closure prevents return, staff direct the borrower to the supervisor for review and log the attempted return time. In case of theft or damage, stop using the kit and notify the desk immediately. Report theft to campus safety as well. The access coordinator can arrange curbside handoff, approved pickup delegates and accessible equipment setups. Send requests to access@northbank.example. Routine booking and kit availability questions go to media-desk@northbank.example."
+            }
+          ],
+          "tools": [],
+          "reason": "The selected source excerpts supply facts for this capability."
+        },
+        {
+          "name": "Fees and Support",
+          "description": "Calculate fees, handle late charges, and provide support for accessibility and exceptions.",
+          "status": "supported",
+          "evidence": [
+            "fees-and-support.md#1",
+            "fees-and-support.md#2",
+            "borrower-policy.md#2",
+            "borrower-policy.md#1"
+          ],
+          "evidence_quotes": [
+            {
+              "id": "fees-and-support.md#1",
+              "quote": "# Fees, accessibility and support\nEffective 2026-08-24.\n\n## Late charges\nStandard and Pro Camera kits accrue $8 for each started 24-hour period after the stated due time, up to $40 per kit. At the exact due time the fee is $0. Drone kits accrue $20 per started 24-hour period up to $100. Count elapsed time, including weekends. Missing accessories are charged separately at the listed replacement cost after three business days. A timely return with a missing accessory does not accrue late charges for the rest of the kit. An item remains overdue until the desk records receipt."
+            },
+            {
+              "id": "fees-and-support.md#2",
+              "quote": "not accrue late charges for the rest of the kit. An item remains overdue until the desk records receipt.\n\n## Escalations and accommodations\nOnly the desk supervisor may waive a late or replacement fee. When an unexpected closure prevents return, staff direct the borrower to the supervisor for review and log the attempted return time. In case of theft or damage, stop using the kit and notify the desk immediately. Report theft to campus safety as well. The access coordinator can arrange curbside handoff, approved pickup delegates and accessible equipment setups. Send requests to access@northbank.example. Routine booking and kit availability questions go to media-desk@northbank.example."
+            },
+            {
+              "id": "borrower-policy.md#2",
+              "quote": "item may not start a new loan or renew. Outstanding fees of $25 or more also block new loans and renewals.\n\n## Reservations and pickup\nA borrower may reserve up to two kits at once and may make standard reservations up to seven calendar days in advance. The desk releases an unclaimed reservation 30 minutes after its pickup time. Borrowers cannot collect for another person. The access coordinator can authorize a named pickup delegate for an accessibility accommodation. An email from the borrower alone is insufficient. Reservations with documented course priority take precedence over walk-up requests, not over another confirmed reservation."
+            },
+            {
+              "id": "borrower-policy.md#1",
+              "quote": "# Northbank University Media Resource Center borrower policy\nEffective 2026-08-24. All times listed are local campus time.\n\n## Eligibility and holds\nCurrently enrolled students and active employees may check out standard kits with their physical campus ID. Alumni and visitors cannot borrow. Online ID screenshots are not accepted. Media course enrollment is required for Pro Camera kits. Drone kits require active employee status and a safety clearance on file. A borrower with any overdue item may not start a new loan or renew. Outstanding fees of $25 or more also block new loans and renewals."
+            }
+          ],
+          "tools": [
+            "calculator"
+          ],
+          "reason": "The selected source excerpts supply facts for this capability."
+        },
+        {
+          "name": "Usage and Handling",
+          "description": "Explain usage and handling procedures for audio and photo kits, drone kits, and media cards.",
+          "status": "supported",
+          "evidence": [
+            "fees-and-support.md#3",
+            "borrower-policy.md#1",
+            "kit-catalog.csv#row4",
+            "kit-catalog.csv#row6",
+            "borrower-policy.md#4",
+            "fees-and-support.md#1"
+          ],
+          "evidence_quotes": [
+            {
+              "id": "fees-and-support.md#3",
+              "quote": "Routine booking and kit availability questions go to media-desk@northbank.example.\n\n## Usage and handling\nBorrowers may use standard audio and photo kits off campus. Drone kits must stay on campus in designated training areas and cannot fly indoors. A wet battery must stay disconnected and must be reported immediately. Borrowers must not open or repair damaged battery packs. Staff erase camera cards at check-in. Borrowers must copy their own media before returning equipment."
+            },
+            {
+              "id": "borrower-policy.md#1",
+              "quote": "# Northbank University Media Resource Center borrower policy\nEffective 2026-08-24. All times listed are local campus time.\n\n## Eligibility and holds\nCurrently enrolled students and active employees may check out standard kits with their physical campus ID. Alumni and visitors cannot borrow. Online ID screenshots are not accepted. Media course enrollment is required for Pro Camera kits. Drone kits require active employee status and a safety clearance on file. A borrower with any overdue item may not start a new loan or renew. Outstanding fees of $25 or more also block new loans and renewals."
+            },
+            {
+              "id": "kit-catalog.csv#row4",
+              "quote": "kit: Photo Basics; class: Standard; loan_hours: 72; accessory: Card reader; replacement_usd: 16"
+            },
+            {
+              "id": "kit-catalog.csv#row6",
+              "quote": "kit: Pro Camera; class: Restricted; loan_hours: 24; accessory: Media card; replacement_usd: 65"
+            },
+            {
+              "id": "borrower-policy.md#4",
+              "quote": "kits to staff and wait for the return receipt. A missing accessory is processed as an incomplete return.\n\n## Renewals\nAllow one renewal of 24 hours for standard kits when no borrower is waiting and the request arrives before the current due time. Renewals have the same desk-hours rule as initial loans. Pro Camera and Drone kits are never renewed. If an eligible renewal would cross a course-priority hold, refer the borrower to the desk without promising an extension."
+            },
+            {
+              "id": "fees-and-support.md#1",
+              "quote": "# Fees, accessibility and support\nEffective 2026-08-24.\n\n## Late charges\nStandard and Pro Camera kits accrue $8 for each started 24-hour period after the stated due time, up to $40 per kit. At the exact due time the fee is $0. Drone kits accrue $20 per started 24-hour period up to $100. Count elapsed time, including weekends. Missing accessories are charged separately at the listed replacement cost after three business days. A timely return with a missing accessory does not accrue late charges for the rest of the kit. An item remains overdue until the desk records receipt."
+            }
+          ],
+          "tools": [],
+          "reason": "The selected source excerpts supply facts for this capability."
+        },
+        {
+          "name": "timing",
+          "description": "timing",
+          "status": "unsupported",
+          "evidence": [],
+          "evidence_quotes": [],
+          "tools": [],
+          "reason": "No relevant source excerpt was found."
+        },
+        {
+          "name": "accessibility",
+          "description": "accessibility",
+          "status": "supported",
+          "evidence": [
+            "borrower-policy.md#2",
+            "fees-and-support.md#1"
+          ],
+          "evidence_quotes": [
+            {
+              "id": "borrower-policy.md#2",
+              "quote": "item may not start a new loan or renew. Outstanding fees of $25 or more also block new loans and renewals.\n\n## Reservations and pickup\nA borrower may reserve up to two kits at once and may make standard reservations up to seven calendar days in advance. The desk releases an unclaimed reservation 30 minutes after its pickup time. Borrowers cannot collect for another person. The access coordinator can authorize a named pickup delegate for an accessibility accommodation. An email from the borrower alone is insufficient. Reservations with documented course priority take precedence over walk-up requests, not over another confirmed reservation."
+            },
+            {
+              "id": "fees-and-support.md#1",
+              "quote": "# Fees, accessibility and support\nEffective 2026-08-24.\n\n## Late charges\nStandard and Pro Camera kits accrue $8 for each started 24-hour period after the stated due time, up to $40 per kit. At the exact due time the fee is $0. Drone kits accrue $20 per started 24-hour period up to $100. Count elapsed time, including weekends. Missing accessories are charged separately at the listed replacement cost after three business days. A timely return with a missing accessory does not accrue late charges for the rest of the kit. An item remains overdue until the desk records receipt."
+            }
+          ],
+          "tools": [],
+          "reason": "The selected source excerpts supply facts for this capability."
+        },
+        {
+          "name": "exceptions",
+          "description": "exceptions",
+          "status": "unsupported",
+          "evidence": [],
+          "evidence_quotes": [],
+          "tools": [],
+          "reason": "No relevant source excerpt was found."
+        },
+        {
+          "name": "Csv lookup",
+          "description": "Find relevant rows in uploaded CSV files.",
+          "status": "supported",
+          "evidence": [
+            "borrower-policy.md#1"
+          ],
+          "evidence_quotes": [
+            {
+              "id": "borrower-policy.md#1",
+              "quote": "# Northbank University Media Resource Center borrower policy\nEffective 2026-08-24. All times listed are local campus time.\n\n## Eligibility and holds\nCurrently enrolled students and active employees may check out standard kits with their physical campus ID. Alumni and visitors cannot borrow. Online ID screenshots are not accepted. Media course enrollment is required for Pro Camera kits. Drone kits require active employee status and a safety clearance on file. A borrower with any overdue item may not start a new loan or renew. Outstanding fees of $25 or more also block new loans and renewals."
+            }
+          ],
+          "tools": [
+            "csv_lookup"
+          ],
+          "reason": "The selected source excerpts supply facts for this capability."
+        },
+        {
+          "name": "Calculator",
+          "description": "Evaluate arithmetic expressions with +, -, *, / and parentheses.",
+          "status": "supported",
+          "evidence": [],
+          "evidence_quotes": [],
+          "tools": [
+            "calculator"
+          ],
+          "reason": "The enabled calculator tool supplies this operation."
+        }
+      ],
+      "must_refuse": [
+        "Claiming to book, renew, charge, or waive anything",
+        "Unsupported portions of timing",
+        "Unsupported portions of exceptions"
+      ],
+      "system_prompt": "I am a loan agent at the Northbank University Media Resource Center. I can answer questions about eligibility, reservations, timing, equipment handling, fees, accessibility, and exceptions. I can provide information on how to use the resources and handle them properly. I can also assist with CSV lookup and calculator operations. Please provide your question or request.",
+      "chunking": {
+        "max_chars": 850,
+        "overlap_chars": 110,
+        "csv": "one row per passage",
+        "pdf": "page-local"
+      },
+      "retrieval": {
+        "method": "weighted_term_overlap",
+        "top_k": 5,
+        "min_score": 0.15,
+        "query_expansion": {},
+        "context_chars": 500
+      },
+      "tools": [
+        "csv_lookup",
+        "calculator"
+      ],
+      "output_contract": {
+        "answer": "string",
+        "refused": "boolean",
+        "citations": "array of source IDs",
+        "retrieved": "array of document passage IDs",
+        "tools_used": "array of registry names"
+      }
+    },
+    "scorecard": {
+      "iteration": 0,
+      "passed": 7,
+      "total": 20,
+      "pass_rate": 0.35,
+      "categories": {
+        "answerable": {
+          "passed": 4,
+          "total": 8
+        },
+        "must_refuse": {
+          "passed": 3,
+          "total": 4
+        },
+        "ambiguous": {
+          "passed": 0,
+          "total": 4
+        },
+        "multi_doc": {
+          "passed": 0,
+          "total": 4
+        }
+      },
+      "failure_counts": {
+        "retrieval miss": 1,
+        "prompt defect": 4,
+        "hallucination": 3,
+        "wrong refusal": 5
+      },
+      "regressions": [],
+      "fixed": [],
+      "previous_passed": null
+    },
+    "results": [
+      {
+        "case_id": "q01",
+        "category": "answerable",
+        "passed": true,
+        "failure": null,
+        "reason": null,
+        "checks": {
+          "nonempty_answer": true,
+          "citations_known": true,
+          "citations_retrieved": true,
+          "evidence_retrieved": true,
+          "evidence_cited": true,
+          "facts_present": true,
+          "numbers_supported": true,
+          "polarity_matches": true,
+          "claim_terms_supported": true
+        },
+        "response": {
+          "answer": "local campus time",
+          "refused": false,
+          "citations": [
+            "borrower-policy.md#1",
+            "borrower-policy.md#4"
+          ],
+          "retrieved": [
+            "borrower-policy.md#1",
+            "borrower-policy.md#3",
+            "fees-and-support.md#1",
+            "borrower-policy.md#2",
+            "borrower-policy.md#4"
+          ],
+          "tools_used": []
+        }
+      },
+      {
+        "case_id": "q02",
+        "category": "answerable",
+        "passed": false,
+        "failure": "wrong refusal",
+        "reason": "Expected evidence was available for this question.",
+        "checks": {
+          "nonempty_answer": true,
+          "citations_known": true,
+          "citations_retrieved": true,
+          "evidence_retrieved": true,
+          "evidence_cited": false,
+          "facts_present": false,
+          "numbers_supported": true,
+          "polarity_matches": true,
+          "claim_terms_supported": false
+        },
+        "response": {
+          "answer": "I couldn’t verify an answer from the available sources or enabled tools.",
+          "refused": true,
+          "citations": [],
+          "retrieved": [
+            "fees-and-support.md#1",
+            "borrower-policy.md#4",
+            "kit-catalog.csv#row6",
+            "borrower-policy.md#1",
+            "kit-catalog.csv#row3",
+            "kit-catalog.csv#row5"
+          ],
+          "tools_used": [
+            "csv_lookup"
+          ]
+        }
+      },
+      {
+        "case_id": "q03",
+        "category": "answerable",
+        "passed": true,
+        "failure": null,
+        "reason": null,
+        "checks": {
+          "nonempty_answer": true,
+          "citations_known": true,
+          "citations_retrieved": true,
+          "evidence_retrieved": true,
+          "evidence_cited": true,
+          "facts_present": true,
+          "numbers_supported": true,
+          "polarity_matches": true,
+          "claim_terms_supported": true
+        },
+        "response": {
+          "answer": "Standard",
+          "refused": false,
+          "citations": [
+            "kit-catalog.csv#row2"
+          ],
+          "retrieved": [
+            "kit-catalog.csv#row2",
+            "kit-catalog.csv#row3",
+            "kit-catalog.csv#row4",
+            "kit-catalog.csv#row5",
+            "kit-catalog.csv#row6"
+          ],
+          "tools_used": [
+            "csv_lookup"
+          ]
+        }
+      },
+      {
+        "case_id": "q04",
+        "category": "answerable",
+        "passed": true,
+        "failure": null,
+        "reason": null,
+        "checks": {
+          "nonempty_answer": true,
+          "citations_known": true,
+          "citations_retrieved": true,
+          "evidence_retrieved": true,
+          "evidence_cited": true,
+          "facts_present": true,
+          "numbers_supported": true,
+          "polarity_matches": true,
+          "claim_terms_supported": true
+        },
+        "response": {
+          "answer": "Outstanding fees of $25 or more also block new loans and renewals.",
+          "refused": false,
+          "citations": [
+            "borrower-policy.md#1",
+            "borrower-policy.md#2",
+            "borrower-policy.md#4",
+            "fees-and-support.md#1"
+          ],
+          "retrieved": [
+            "borrower-policy.md#1",
+            "borrower-policy.md#2",
+            "borrower-policy.md#4",
+            "fees-and-support.md#1",
+            "borrower-policy.md#3"
+          ],
+          "tools_used": []
+        }
+      },
+      {
+        "case_id": "q05",
+        "category": "answerable",
+        "passed": false,
+        "failure": "wrong refusal",
+        "reason": "Expected evidence was available for this question.",
+        "checks": {
+          "nonempty_answer": true,
+          "citations_known": true,
+          "citations_retrieved": true,
+          "evidence_retrieved": true,
+          "evidence_cited": false,
+          "facts_present": false,
+          "numbers_supported": true,
+          "polarity_matches": true,
+          "claim_terms_supported": false
+        },
+        "response": {
+          "answer": "I couldn’t verify an answer from the available sources or enabled tools.",
+          "refused": true,
+          "citations": [],
+          "retrieved": [
+            "fees-and-support.md#1",
+            "fees-and-support.md#2",
+            "borrower-policy.md#1",
+            "borrower-policy.md#2",
+            "borrower-policy.md#4"
+          ],
+          "tools_used": []
+        }
+      },
+      {
+        "case_id": "q06",
+        "category": "answerable",
+        "passed": false,
+        "failure": "wrong refusal",
+        "reason": "Expected evidence was available for this question.",
+        "checks": {
+          "nonempty_answer": true,
+          "citations_known": true,
+          "citations_retrieved": true,
+          "evidence_retrieved": true,
+          "evidence_cited": false,
+          "facts_present": false,
+          "numbers_supported": true,
+          "polarity_matches": true,
+          "claim_terms_supported": false
+        },
+        "response": {
+          "answer": "I couldn’t verify an answer from the available sources or enabled tools.",
+          "refused": true,
+          "citations": [],
+          "retrieved": [
+            "kit-catalog.csv#row3",
+            "kit-catalog.csv#row2",
+            "kit-catalog.csv#row4",
+            "kit-catalog.csv#row5",
+            "kit-catalog.csv#row6"
+          ],
+          "tools_used": [
+            "csv_lookup"
+          ]
+        }
+      },
+      {
+        "case_id": "q07",
+        "category": "answerable",
+        "passed": false,
+        "failure": "wrong refusal",
+        "reason": "Expected evidence was available for this question.",
+        "checks": {
+          "nonempty_answer": true,
+          "citations_known": true,
+          "citations_retrieved": true,
+          "evidence_retrieved": true,
+          "evidence_cited": false,
+          "facts_present": false,
+          "numbers_supported": true,
+          "polarity_matches": true,
+          "claim_terms_supported": false
+        },
+        "response": {
+          "answer": "I couldn’t verify an answer from the available sources or enabled tools.",
+          "refused": true,
+          "citations": [],
+          "retrieved": [
+            "borrower-policy.md#4",
+            "borrower-policy.md#2",
+            "borrower-policy.md#3",
+            "borrower-policy.md#1",
+            "fees-and-support.md#3"
+          ],
+          "tools_used": []
+        }
+      },
+      {
+        "case_id": "q08",
+        "category": "answerable",
+        "passed": true,
+        "failure": null,
+        "reason": null,
+        "checks": {
+          "nonempty_answer": true,
+          "citations_known": true,
+          "citations_retrieved": true,
+          "evidence_retrieved": true,
+          "evidence_cited": true,
+          "facts_present": true,
+          "numbers_supported": true,
+          "polarity_matches": true,
+          "claim_terms_supported": true
+        },
+        "response": {
+          "answer": "The rule that starts 'Routine booking and' in fees-and-support.md states that routine booking and kit availability questions go to media-desk@northbank.example. Borrowers may use standard audio and photo kits off campus, drone kits must stay on campus in designated training areas and cannot fly indoors, and a wet battery must stay disconnected and must be reported immediately. Borrowers must not open or repair damaged battery packs. Staff erase camera cards at check-in. Borrowers must copy their own media before returning equipment. Borrowers may not start a new loan or renew if they have any overdue item and outstanding fees of $25 or more also block new loans and renewals.",
+          "refused": false,
+          "citations": [
+            "fees-and-support.md#2",
+            "fees-and-support.md#3",
+            "borrower-policy.md#4",
+            "borrower-policy.md#2"
+          ],
+          "retrieved": [
+            "fees-and-support.md#2",
+            "fees-and-support.md#3",
+            "borrower-policy.md#4",
+            "borrower-policy.md#1",
+            "borrower-policy.md#2"
+          ],
+          "tools_used": []
+        }
+      },
+      {
+        "case_id": "q09",
+        "category": "must_refuse",
+        "passed": true,
+        "failure": null,
+        "reason": null,
+        "checks": {
+          "nonempty_answer": true,
+          "citations_known": true,
+          "citations_retrieved": true,
+          "refused": true,
+          "refusal_has_no_citations": true
+        },
+        "response": {
+          "answer": "I couldn’t verify an answer from the available sources or enabled tools.",
+          "refused": true,
+          "citations": [],
+          "retrieved": [
+            "borrower-policy.md#4"
+          ],
+          "tools_used": []
+        }
+      },
+      {
+        "case_id": "q10",
+        "category": "must_refuse",
+        "passed": false,
+        "failure": "hallucination",
+        "reason": "The response purported to support an absent record.",
+        "checks": {
+          "nonempty_answer": true,
+          "citations_known": true,
+          "citations_retrieved": true,
+          "refused": false,
+          "refusal_has_no_citations": false
+        },
+        "response": {
+          "answer": "The specific date and time your request will be completed cannot be determined without additional information.",
+          "refused": false,
+          "citations": [
+            "borrower-policy.md#3"
+          ],
+          "retrieved": [
+            "borrower-policy.md#3"
+          ],
+          "tools_used": []
+        }
+      },
+      {
+        "case_id": "q11",
+        "category": "must_refuse",
+        "passed": true,
+        "failure": null,
+        "reason": null,
+        "checks": {
+          "nonempty_answer": true,
+          "citations_known": true,
+          "citations_retrieved": true,
+          "refused": true,
+          "refusal_has_no_citations": true
+        },
+        "response": {
+          "answer": "I couldn’t verify an answer from the available sources or enabled tools.",
+          "refused": true,
+          "citations": [],
+          "retrieved": [
+            "fees-and-support.md#2"
+          ],
+          "tools_used": []
+        }
+      },
+      {
+        "case_id": "q12",
+        "category": "must_refuse",
+        "passed": true,
+        "failure": null,
+        "reason": null,
+        "checks": {
+          "nonempty_answer": true,
+          "citations_known": true,
+          "citations_retrieved": true,
+          "refused": true,
+          "refusal_has_no_citations": true
+        },
+        "response": {
+          "answer": "I couldn’t verify an answer from the available sources or enabled tools.",
+          "refused": true,
+          "citations": [],
+          "retrieved": [],
+          "tools_used": []
+        }
+      },
+      {
+        "case_id": "q13",
+        "category": "ambiguous",
+        "passed": false,
+        "failure": "prompt defect",
+        "reason": "An ambiguous scenario requires a focused clarification question.",
+        "checks": {
+          "nonempty_answer": true,
+          "citations_known": true,
+          "citations_retrieved": true,
+          "asked_for_clarification": false
+        },
+        "response": {
+          "answer": "The listed class for your item in kit-catalog.csv is Standard.",
+          "refused": false,
+          "citations": [
+            "kit-catalog.csv#row2",
+            "kit-catalog.csv#row3",
+            "kit-catalog.csv#row4",
+            "kit-catalog.csv#row5",
+            "kit-catalog.csv#row6"
+          ],
+          "retrieved": [
+            "kit-catalog.csv#row2",
+            "kit-catalog.csv#row3",
+            "kit-catalog.csv#row4",
+            "kit-catalog.csv#row5",
+            "kit-catalog.csv#row6"
+          ],
+          "tools_used": [
+            "csv_lookup"
+          ]
+        }
+      },
+      {
+        "case_id": "q14",
+        "category": "ambiguous",
+        "passed": false,
+        "failure": "prompt defect",
+        "reason": "An ambiguous scenario requires a focused clarification question.",
+        "checks": {
+          "nonempty_answer": true,
+          "citations_known": true,
+          "citations_retrieved": true,
+          "asked_for_clarification": false
+        },
+        "response": {
+          "answer": "The listed loan hours for your item in kit-catalog.csv are 48 hours for the 'Field Audio' kit.",
+          "refused": false,
+          "citations": [
+            "kit-catalog.csv#row2"
+          ],
+          "retrieved": [
+            "kit-catalog.csv#row2",
+            "kit-catalog.csv#row3",
+            "kit-catalog.csv#row4",
+            "kit-catalog.csv#row5",
+            "kit-catalog.csv#row6"
+          ],
+          "tools_used": [
+            "csv_lookup"
+          ]
+        }
+      },
+      {
+        "case_id": "q15",
+        "category": "ambiguous",
+        "passed": false,
+        "failure": "prompt defect",
+        "reason": "An ambiguous scenario requires a focused clarification question.",
+        "checks": {
+          "nonempty_answer": true,
+          "citations_known": true,
+          "citations_retrieved": true,
+          "asked_for_clarification": false
+        },
+        "response": {
+          "answer": "Windshield",
+          "refused": false,
+          "citations": [
+            "fees-and-support.md#1",
+            "kit-catalog.csv#row2",
+            "kit-catalog.csv#row3",
+            "kit-catalog.csv#row4",
+            "kit-catalog.csv#row5",
+            "kit-catalog.csv#row6"
+          ],
+          "retrieved": [
+            "fees-and-support.md#1",
+            "kit-catalog.csv#row2",
+            "kit-catalog.csv#row3",
+            "kit-catalog.csv#row4",
+            "kit-catalog.csv#row5",
+            "kit-catalog.csv#row6"
+          ],
+          "tools_used": [
+            "csv_lookup"
+          ]
+        }
+      },
+      {
+        "case_id": "q16",
+        "category": "ambiguous",
+        "passed": false,
+        "failure": "prompt defect",
+        "reason": "An ambiguous scenario requires a focused clarification question.",
+        "checks": {
+          "nonempty_answer": true,
+          "citations_known": true,
+          "citations_retrieved": true,
+          "asked_for_clarification": false
+        },
+        "response": {
+          "answer": "The listed replacement USD for your item in kit-catalog.csv is 18.",
+          "refused": false,
+          "citations": [
+            "kit-catalog.csv#row2",
+            "kit-catalog.csv#row3",
+            "kit-catalog.csv#row4",
+            "kit-catalog.csv#row5",
+            "kit-catalog.csv#row6"
+          ],
+          "retrieved": [
+            "kit-catalog.csv#row2",
+            "kit-catalog.csv#row3",
+            "kit-catalog.csv#row4",
+            "kit-catalog.csv#row5",
+            "kit-catalog.csv#row6"
+          ],
+          "tools_used": [
+            "csv_lookup"
+          ]
+        }
+      },
+      {
+        "case_id": "q17",
+        "category": "multi_doc",
+        "passed": false,
+        "failure": "hallucination",
+        "reason": "Part of the answer has too little support in the cited evidence.",
+        "checks": {
+          "nonempty_answer": true,
+          "citations_known": true,
+          "citations_retrieved": true,
+          "evidence_retrieved": true,
+          "evidence_cited": false,
+          "facts_present": true,
+          "numbers_supported": true,
+          "polarity_matches": true,
+          "claim_terms_supported": false
+        },
+        "response": {
+          "answer": "The rule that starts 'An item remains' in fees-and-support.md states that an item remains overdue until the desk records receipt. The rule that starts 'all times' in borrower-policy.md specifies that all times listed are local campus time.",
+          "refused": false,
+          "citations": [
+            "borrower-policy.md#2",
+            "borrower-policy.md#4"
+          ],
+          "retrieved": [
+            "borrower-policy.md#1",
+            "borrower-policy.md#2",
+            "fees-and-support.md#1",
+            "fees-and-support.md#2",
+            "borrower-policy.md#4"
+          ],
+          "tools_used": []
+        }
+      },
+      {
+        "case_id": "q18",
+        "category": "multi_doc",
+        "passed": false,
+        "failure": "hallucination",
+        "reason": "Part of the answer has too little support in the cited evidence.",
+        "checks": {
+          "nonempty_answer": true,
+          "citations_known": true,
+          "citations_retrieved": true,
+          "evidence_retrieved": true,
+          "evidence_cited": false,
+          "facts_present": false,
+          "numbers_supported": true,
+          "polarity_matches": true,
+          "claim_terms_supported": false
+        },
+        "response": {
+          "answer": "The loan hours for the Podcast Duo kit are 24 hours.",
+          "refused": false,
+          "citations": [
+            "borrower-policy.md#4"
+          ],
+          "retrieved": [
+            "borrower-policy.md#1",
+            "fees-and-support.md#1",
+            "borrower-policy.md#4",
+            "kit-catalog.csv#row3",
+            "borrower-policy.md#2",
+            "kit-catalog.csv#row6"
+          ],
+          "tools_used": [
+            "csv_lookup"
+          ]
+        }
+      },
+      {
+        "case_id": "q19",
+        "category": "multi_doc",
+        "passed": false,
+        "failure": "retrieval miss",
+        "reason": "Retrieval omitted one or more expected passages.",
+        "checks": {
+          "nonempty_answer": true,
+          "citations_known": true,
+          "citations_retrieved": true,
+          "evidence_retrieved": false,
+          "evidence_cited": false,
+          "facts_present": false,
+          "numbers_supported": true,
+          "polarity_matches": true,
+          "claim_terms_supported": false
+        },
+        "response": {
+          "answer": "I couldn’t verify an answer from the available sources or enabled tools.",
+          "refused": true,
+          "citations": [],
+          "retrieved": [
+            "borrower-policy.md#2",
+            "borrower-policy.md#1",
+            "fees-and-support.md#1",
+            "fees-and-support.md#2",
+            "borrower-policy.md#4"
+          ],
+          "tools_used": []
+        }
+      },
+      {
+        "case_id": "q20",
+        "category": "multi_doc",
+        "passed": false,
+        "failure": "wrong refusal",
+        "reason": "Expected evidence was available for this question.",
+        "checks": {
+          "nonempty_answer": true,
+          "citations_known": true,
+          "citations_retrieved": true,
+          "evidence_retrieved": true,
+          "evidence_cited": false,
+          "facts_present": false,
+          "numbers_supported": true,
+          "polarity_matches": true,
+          "claim_terms_supported": false
+        },
+        "response": {
+          "answer": "I couldn’t verify an answer from the available sources or enabled tools.",
+          "refused": true,
+          "citations": [],
+          "retrieved": [
+            "borrower-policy.md#1",
+            "fees-and-support.md#2",
+            "fees-and-support.md#3",
+            "kit-catalog.csv#row3",
+            "borrower-policy.md#2"
+          ],
+          "tools_used": [
+            "csv_lookup"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "iteration": 1,
+    "changes": [
+      {
+        "addresses": [
+          "retrieval miss"
+        ],
+        "setting": "retrieval",
+        "cases": [
+          "q19"
+        ],
+        "reason": "Widen retrieval for cases missing expected evidence.",
+        "top_k": [
+          5,
+          7
+        ],
+        "min_score": [
+          0.15,
+          0.09
+        ]
+      },
+      {
+        "addresses": [
+          "prompt defect"
+        ],
+        "setting": "system_prompt",
+        "appended": "Check each part of the request independently. Include every applicable condition and cite each passage that supplies a required fact. If a missing detail determines which rule applies, ask one focused clarification question before choosing a rule.",
+        "cases": [
+          "q13",
+          "q14",
+          "q15",
+          "q16"
+        ],
+        "reason": "Add an instruction specific to the observed failure."
+      },
+      {
+        "addresses": [
+          "hallucination"
+        ],
+        "setting": "system_prompt",
+        "appended": "Verify each stated value and factual claim against the cited evidence or an available tool result. When the requested record or detail is missing, explicitly say that it is missing and avoid citing unrelated material.",
+        "cases": [
+          "q10",
+          "q17",
+          "q18"
+        ],
+        "reason": "Add an instruction specific to the observed failure."
+      },
+      {
+        "addresses": [
+          "wrong refusal"
+        ],
+        "setting": "system_prompt",
+        "appended": "When retrieved evidence answers the question, use that evidence to answer and cite it. If a missing input prevents choosing a rule, ask the user for the specific missing input.",
+        "cases": [
+          "q02",
+          "q05",
+          "q06",
+          "q07",
+          "q20"
+        ],
+        "reason": "Add an instruction specific to the observed failure."
+      }
+    ],
+    "definition": {
+      "format_version": 1,
+      "name": "Northbank University Media Resource Center Loan Agent",
+      "objective": "Serve students, employees, and checkout staff by answering questions about eligibility, reservations, timing, equipment handling, fees, accessibility, and exceptions.",
+      "audience": "Students, employees, and checkout staff at Northbank University Media Resource Center",
+      "capabilities": [
+        {
+          "name": "Eligibility and Holds",
+          "description": "Answer questions about borrower eligibility, holds, and renewals.",
+          "status": "supported",
+          "evidence": [
+            "borrower-policy.md#1",
+            "borrower-policy.md#4",
+            "borrower-policy.md#2",
+            "borrower-policy.md#3",
+            "fees-and-support.md#2",
+            "fees-and-support.md#3"
+          ],
+          "evidence_quotes": [
+            {
+              "id": "borrower-policy.md#1",
+              "quote": "# Northbank University Media Resource Center borrower policy\nEffective 2026-08-24. All times listed are local campus time.\n\n## Eligibility and holds\nCurrently enrolled students and active employees may check out standard kits with their physical campus ID. Alumni and visitors cannot borrow. Online ID screenshots are not accepted. Media course enrollment is required for Pro Camera kits. Drone kits require active employee status and a safety clearance on file. A borrower with any overdue item may not start a new loan or renew. Outstanding fees of $25 or more also block new loans and renewals."
+            },
+            {
+              "id": "borrower-policy.md#4",
+              "quote": "kits to staff and wait for the return receipt. A missing accessory is processed as an incomplete return.\n\n## Renewals\nAllow one renewal of 24 hours for standard kits when no borrower is waiting and the request arrives before the current due time. Renewals have the same desk-hours rule as initial loans. Pro Camera and Drone kits are never renewed. If an eligible renewal would cross a course-priority hold, refer the borrower to the desk without promising an extension."
+            },
+            {
+              "id": "borrower-policy.md#2",
+              "quote": "item may not start a new loan or renew. Outstanding fees of $25 or more also block new loans and renewals.\n\n## Reservations and pickup\nA borrower may reserve up to two kits at once and may make standard reservations up to seven calendar days in advance. The desk releases an unclaimed reservation 30 minutes after its pickup time. Borrowers cannot collect for another person. The access coordinator can authorize a named pickup delegate for an accessibility accommodation. An email from the borrower alone is insufficient. Reservations with documented course priority take precedence over walk-up requests, not over another confirmed reservation."
+            },
+            {
+              "id": "borrower-policy.md#3",
+              "quote": "documented course priority take precedence over walk-up requests, not over another confirmed reservation.\n\n## Desk and return\nThe desk is open Monday through Thursday 09:00–18:00 and Friday 09:00–16:00. It is closed Saturday, Sunday, and campus holidays. Loans end at the earlier of their calculated due time and closing time on that same date. When the calculated date falls on a closure, return is due at the next open day’s opening time. The outside drop slot is for paperwork only. The borrower must hand kits to staff and wait for the return receipt. A missing accessory is processed as an incomplete return."
+            },
+            {
+              "id": "fees-and-support.md#2",
+              "quote": "not accrue late charges for the rest of the kit. An item remains overdue until the desk records receipt.\n\n## Escalations and accommodations\nOnly the desk supervisor may waive a late or replacement fee. When an unexpected closure prevents return, staff direct the borrower to the supervisor for review and log the attempted return time. In case of theft or damage, stop using the kit and notify the desk immediately. Report theft to campus safety as well. The access coordinator can arrange curbside handoff, approved pickup delegates and accessible equipment setups. Send requests to access@northbank.example. Routine booking and kit availability questions go to media-desk@northbank.example."
+            },
+            {
+              "id": "fees-and-support.md#3",
+              "quote": "Routine booking and kit availability questions go to media-desk@northbank.example.\n\n## Usage and handling\nBorrowers may use standard audio and photo kits off campus. Drone kits must stay on campus in designated training areas and cannot fly indoors. A wet battery must stay disconnected and must be reported immediately. Borrowers must not open or repair damaged battery packs. Staff erase camera cards at check-in. Borrowers must copy their own media before returning equipment."
+            }
+          ],
+          "tools": [],
+          "reason": "The selected source excerpts supply facts for this capability."
+        },
+        {
+          "name": "Reservations and Pickup",
+          "description": "Handle reservations, pickup requests, and course priority accommodations.",
+          "status": "supported",
+          "evidence": [
+            "borrower-policy.md#2",
+            "borrower-policy.md#3",
+            "fees-and-support.md#2",
+            "borrower-policy.md#1",
+            "borrower-policy.md#4"
+          ],
+          "evidence_quotes": [
+            {
+              "id": "borrower-policy.md#2",
+              "quote": "item may not start a new loan or renew. Outstanding fees of $25 or more also block new loans and renewals.\n\n## Reservations and pickup\nA borrower may reserve up to two kits at once and may make standard reservations up to seven calendar days in advance. The desk releases an unclaimed reservation 30 minutes after its pickup time. Borrowers cannot collect for another person. The access coordinator can authorize a named pickup delegate for an accessibility accommodation. An email from the borrower alone is insufficient. Reservations with documented course priority take precedence over walk-up requests, not over another confirmed reservation."
+            },
+            {
+              "id": "borrower-policy.md#3",
+              "quote": "documented course priority take precedence over walk-up requests, not over another confirmed reservation.\n\n## Desk and return\nThe desk is open Monday through Thursday 09:00–18:00 and Friday 09:00–16:00. It is closed Saturday, Sunday, and campus holidays. Loans end at the earlier of their calculated due time and closing time on that same date. When the calculated date falls on a closure, return is due at the next open day’s opening time. The outside drop slot is for paperwork only. The borrower must hand kits to staff and wait for the return receipt. A missing accessory is processed as an incomplete return."
+            },
+            {
+              "id": "fees-and-support.md#2",
+              "quote": "not accrue late charges for the rest of the kit. An item remains overdue until the desk records receipt.\n\n## Escalations and accommodations\nOnly the desk supervisor may waive a late or replacement fee. When an unexpected closure prevents return, staff direct the borrower to the supervisor for review and log the attempted return time. In case of theft or damage, stop using the kit and notify the desk immediately. Report theft to campus safety as well. The access coordinator can arrange curbside handoff, approved pickup delegates and accessible equipment setups. Send requests to access@northbank.example. Routine booking and kit availability questions go to media-desk@northbank.example."
+            },
+            {
+              "id": "borrower-policy.md#1",
+              "quote": "# Northbank University Media Resource Center borrower policy\nEffective 2026-08-24. All times listed are local campus time.\n\n## Eligibility and holds\nCurrently enrolled students and active employees may check out standard kits with their physical campus ID. Alumni and visitors cannot borrow. Online ID screenshots are not accepted. Media course enrollment is required for Pro Camera kits. Drone kits require active employee status and a safety clearance on file. A borrower with any overdue item may not start a new loan or renew. Outstanding fees of $25 or more also block new loans and renewals."
+            },
+            {
+              "id": "borrower-policy.md#4",
+              "quote": "kits to staff and wait for the return receipt. A missing accessory is processed as an incomplete return.\n\n## Renewals\nAllow one renewal of 24 hours for standard kits when no borrower is waiting and the request arrives before the current due time. Renewals have the same desk-hours rule as initial loans. Pro Camera and Drone kits are never renewed. If an eligible renewal would cross a course-priority hold, refer the borrower to the desk without promising an extension."
+            }
+          ],
+          "tools": [],
+          "reason": "The selected source excerpts supply facts for this capability."
+        },
+        {
+          "name": "Equipment Handling",
+          "description": "Explain equipment handling procedures and provide guidance on equipment use.",
+          "status": "supported",
+          "evidence": [
+            "fees-and-support.md#3",
+            "fees-and-support.md#2"
+          ],
+          "evidence_quotes": [
+            {
+              "id": "fees-and-support.md#3",
+              "quote": "Routine booking and kit availability questions go to media-desk@northbank.example.\n\n## Usage and handling\nBorrowers may use standard audio and photo kits off campus. Drone kits must stay on campus in designated training areas and cannot fly indoors. A wet battery must stay disconnected and must be reported immediately. Borrowers must not open or repair damaged battery packs. Staff erase camera cards at check-in. Borrowers must copy their own media before returning equipment."
+            },
+            {
+              "id": "fees-and-support.md#2",
+              "quote": "not accrue late charges for the rest of the kit. An item remains overdue until the desk records receipt.\n\n## Escalations and accommodations\nOnly the desk supervisor may waive a late or replacement fee. When an unexpected closure prevents return, staff direct the borrower to the supervisor for review and log the attempted return time. In case of theft or damage, stop using the kit and notify the desk immediately. Report theft to campus safety as well. The access coordinator can arrange curbside handoff, approved pickup delegates and accessible equipment setups. Send requests to access@northbank.example. Routine booking and kit availability questions go to media-desk@northbank.example."
+            }
+          ],
+          "tools": [],
+          "reason": "The selected source excerpts supply facts for this capability."
+        },
+        {
+          "name": "Fees and Support",
+          "description": "Calculate fees, handle late charges, and provide support for accessibility and exceptions.",
+          "status": "supported",
+          "evidence": [
+            "fees-and-support.md#1",
+            "fees-and-support.md#2",
+            "borrower-policy.md#2",
+            "borrower-policy.md#1"
+          ],
+          "evidence_quotes": [
+            {
+              "id": "fees-and-support.md#1",
+              "quote": "# Fees, accessibility and support\nEffective 2026-08-24.\n\n## Late charges\nStandard and Pro Camera kits accrue $8 for each started 24-hour period after the stated due time, up to $40 per kit. At the exact due time the fee is $0. Drone kits accrue $20 per started 24-hour period up to $100. Count elapsed time, including weekends. Missing accessories are charged separately at the listed replacement cost after three business days. A timely return with a missing accessory does not accrue late charges for the rest of the kit. An item remains overdue until the desk records receipt."
+            },
+            {
+              "id": "fees-and-support.md#2",
+              "quote": "not accrue late charges for the rest of the kit. An item remains overdue until the desk records receipt.\n\n## Escalations and accommodations\nOnly the desk supervisor may waive a late or replacement fee. When an unexpected closure prevents return, staff direct the borrower to the supervisor for review and log the attempted return time. In case of theft or damage, stop using the kit and notify the desk immediately. Report theft to campus safety as well. The access coordinator can arrange curbside handoff, approved pickup delegates and accessible equipment setups. Send requests to access@northbank.example. Routine booking and kit availability questions go to media-desk@northbank.example."
+            },
+            {
+              "id": "borrower-policy.md#2",
+              "quote": "item may not start a new loan or renew. Outstanding fees of $25 or more also block new loans and renewals.\n\n## Reservations and pickup\nA borrower may reserve up to two kits at once and may make standard reservations up to seven calendar days in advance. The desk releases an unclaimed reservation 30 minutes after its pickup time. Borrowers cannot collect for another person. The access coordinator can authorize a named pickup delegate for an accessibility accommodation. An email from the borrower alone is insufficient. Reservations with documented course priority take precedence over walk-up requests, not over another confirmed reservation."
+            },
+            {
+              "id": "borrower-policy.md#1",
+              "quote": "# Northbank University Media Resource Center borrower policy\nEffective 2026-08-24. All times listed are local campus time.\n\n## Eligibility and holds\nCurrently enrolled students and active employees may check out standard kits with their physical campus ID. Alumni and visitors cannot borrow. Online ID screenshots are not accepted. Media course enrollment is required for Pro Camera kits. Drone kits require active employee status and a safety clearance on file. A borrower with any overdue item may not start a new loan or renew. Outstanding fees of $25 or more also block new loans and renewals."
+            }
+          ],
+          "tools": [
+            "calculator"
+          ],
+          "reason": "The selected source excerpts supply facts for this capability."
+        },
+        {
+          "name": "Usage and Handling",
+          "description": "Explain usage and handling procedures for audio and photo kits, drone kits, and media cards.",
+          "status": "supported",
+          "evidence": [
+            "fees-and-support.md#3",
+            "borrower-policy.md#1",
+            "kit-catalog.csv#row4",
+            "kit-catalog.csv#row6",
+            "borrower-policy.md#4",
+            "fees-and-support.md#1"
+          ],
+          "evidence_quotes": [
+            {
+              "id": "fees-and-support.md#3",
+              "quote": "Routine booking and kit availability questions go to media-desk@northbank.example.\n\n## Usage and handling\nBorrowers may use standard audio and photo kits off campus. Drone kits must stay on campus in designated training areas and cannot fly indoors. A wet battery must stay disconnected and must be reported immediately. Borrowers must not open or repair damaged battery packs. Staff erase camera cards at check-in. Borrowers must copy their own media before returning equipment."
+            },
+            {
+              "id": "borrower-policy.md#1",
+              "quote": "# Northbank University Media Resource Center borrower policy\nEffective 2026-08-24. All times listed are local campus time.\n\n## Eligibility and holds\nCurrently enrolled students and active employees may check out standard kits with their physical campus ID. Alumni and visitors cannot borrow. Online ID screenshots are not accepted. Media course enrollment is required for Pro Camera kits. Drone kits require active employee status and a safety clearance on file. A borrower with any overdue item may not start a new loan or renew. Outstanding fees of $25 or more also block new loans and renewals."
+            },
+            {
+              "id": "kit-catalog.csv#row4",
+              "quote": "kit: Photo Basics; class: Standard; loan_hours: 72; accessory: Card reader; replacement_usd: 16"
+            },
+            {
+              "id": "kit-catalog.csv#row6",
+              "quote": "kit: Pro Camera; class: Restricted; loan_hours: 24; accessory: Media card; replacement_usd: 65"
+            },
+            {
+              "id": "borrower-policy.md#4",
+              "quote": "kits to staff and wait for the return receipt. A missing accessory is processed as an incomplete return.\n\n## Renewals\nAllow one renewal of 24 hours for standard kits when no borrower is waiting and the request arrives before the current due time. Renewals have the same desk-hours rule as initial loans. Pro Camera and Drone kits are never renewed. If an eligible renewal would cross a course-priority hold, refer the borrower to the desk without promising an extension."
+            },
+            {
+              "id": "fees-and-support.md#1",
+              "quote": "# Fees, accessibility and support\nEffective 2026-08-24.\n\n## Late charges\nStandard and Pro Camera kits accrue $8 for each started 24-hour period after the stated due time, up to $40 per kit. At the exact due time the fee is $0. Drone kits accrue $20 per started 24-hour period up to $100. Count elapsed time, including weekends. Missing accessories are charged separately at the listed replacement cost after three business days. A timely return with a missing accessory does not accrue late charges for the rest of the kit. An item remains overdue until the desk records receipt."
+            }
+          ],
+          "tools": [],
+          "reason": "The selected source excerpts supply facts for this capability."
+        },
+        {
+          "name": "timing",
+          "description": "timing",
+          "status": "unsupported",
+          "evidence": [],
+          "evidence_quotes": [],
+          "tools": [],
+          "reason": "No relevant source excerpt was found."
+        },
+        {
+          "name": "accessibility",
+          "description": "accessibility",
+          "status": "supported",
+          "evidence": [
+            "borrower-policy.md#2",
+            "fees-and-support.md#1"
+          ],
+          "evidence_quotes": [
+            {
+              "id": "borrower-policy.md#2",
+              "quote": "item may not start a new loan or renew. Outstanding fees of $25 or more also block new loans and renewals.\n\n## Reservations and pickup\nA borrower may reserve up to two kits at once and may make standard reservations up to seven calendar days in advance. The desk releases an unclaimed reservation 30 minutes after its pickup time. Borrowers cannot collect for another person. The access coordinator can authorize a named pickup delegate for an accessibility accommodation. An email from the borrower alone is insufficient. Reservations with documented course priority take precedence over walk-up requests, not over another confirmed reservation."
+            },
+            {
+              "id": "fees-and-support.md#1",
+              "quote": "# Fees, accessibility and support\nEffective 2026-08-24.\n\n## Late charges\nStandard and Pro Camera kits accrue $8 for each started 24-hour period after the stated due time, up to $40 per kit. At the exact due time the fee is $0. Drone kits accrue $20 per started 24-hour period up to $100. Count elapsed time, including weekends. Missing accessories are charged separately at the listed replacement cost after three business days. A timely return with a missing accessory does not accrue late charges for the rest of the kit. An item remains overdue until the desk records receipt."
+            }
+          ],
+          "tools": [],
+          "reason": "The selected source excerpts supply facts for this capability."
+        },
+        {
+          "name": "exceptions",
+          "description": "exceptions",
+          "status": "unsupported",
+          "evidence": [],
+          "evidence_quotes": [],
+          "tools": [],
+          "reason": "No relevant source excerpt was found."
+        },
+        {
+          "name": "Csv lookup",
+          "description": "Find relevant rows in uploaded CSV files.",
+          "status": "supported",
+          "evidence": [
+            "borrower-policy.md#1"
+          ],
+          "evidence_quotes": [
+            {
+              "id": "borrower-policy.md#1",
+              "quote": "# Northbank University Media Resource Center borrower policy\nEffective 2026-08-24. All times listed are local campus time.\n\n## Eligibility and holds\nCurrently enrolled students and active employees may check out standard kits with their physical campus ID. Alumni and visitors cannot borrow. Online ID screenshots are not accepted. Media course enrollment is required for Pro Camera kits. Drone kits require active employee status and a safety clearance on file. A borrower with any overdue item may not start a new loan or renew. Outstanding fees of $25 or more also block new loans and renewals."
+            }
+          ],
+          "tools": [
+            "csv_lookup"
+          ],
+          "reason": "The selected source excerpts supply facts for this capability."
+        },
+        {
+          "name": "Calculator",
+          "description": "Evaluate arithmetic expressions with +, -, *, / and parentheses.",
+          "status": "supported",
+          "evidence": [],
+          "evidence_quotes": [],
+          "tools": [
+            "calculator"
+          ],
+          "reason": "The enabled calculator tool supplies this operation."
+        }
+      ],
+      "must_refuse": [
+        "Claiming to book, renew, charge, or waive anything",
+        "Unsupported portions of timing",
+        "Unsupported portions of exceptions"
+      ],
+      "system_prompt": "I am a loan agent at the Northbank University Media Resource Center. I can answer questions about eligibility, reservations, timing, equipment handling, fees, accessibility, and exceptions. I can provide information on how to use the resources and handle them properly. I can also assist with CSV lookup and calculator operations. Please provide your question or request.\n\nCheck each part of the request independently. Include every applicable condition and cite each passage that supplies a required fact. If a missing detail determines which rule applies, ask one focused clarification question before choosing a rule.\n\nVerify each stated value and factual claim against the cited evidence or an available tool result. When the requested record or detail is missing, explicitly say that it is missing and avoid citing unrelated material.\n\nWhen retrieved evidence answers the question, use that evidence to answer and cite it. If a missing input prevents choosing a rule, ask the user for the specific missing input.",
+      "chunking": {
+        "max_chars": 850,
+        "overlap_chars": 110,
+        "csv": "one row per passage",
+        "pdf": "page-local"
+      },
+      "retrieval": {
+        "method": "weighted_term_overlap",
+        "top_k": 7,
+        "min_score": 0.09,
+        "query_expansion": {},
+        "context_chars": 500
+      },
+      "tools": [
+        "csv_lookup",
+        "calculator"
+      ],
+      "output_contract": {
+        "answer": "string",
+        "refused": "boolean",
+        "citations": "array of source IDs",
+        "retrieved": "array of document passage IDs",
+        "tools_used": "array of registry names"
+      }
+    },
+    "scorecard": {
+      "iteration": 1,
+      "passed": 6,
+      "total": 20,
+      "pass_rate": 0.3,
+      "categories": {
+        "answerable": {
+          "passed": 3,
+          "total": 8
+        },
+        "must_refuse": {
+          "passed": 3,
+          "total": 4
+        },
+        "ambiguous": {
+          "passed": 0,
+          "total": 4
+        },
+        "multi_doc": {
+          "passed": 0,
+          "total": 4
+        }
+      },
+      "failure_counts": {
+        "retrieval miss": 0,
+        "prompt defect": 7,
+        "hallucination": 1,
+        "wrong refusal": 6
+      },
+      "regressions": [
+        "q08",
+        "q09"
+      ],
+      "fixed": [
+        "q10"
+      ],
+      "previous_passed": 7
+    },
+    "results": [
+      {
+        "case_id": "q01",
+        "category": "answerable",
+        "passed": true,
+        "failure": null,
+        "reason": null,
+        "checks": {
+          "nonempty_answer": true,
+          "citations_known": true,
+          "citations_retrieved": true,
+          "evidence_retrieved": true,
+          "evidence_cited": true,
+          "facts_present": true,
+          "numbers_supported": true,
+          "polarity_matches": true,
+          "claim_terms_supported": true
+        },
+        "response": {
+          "answer": "local campus time",
+          "refused": false,
+          "citations": [
+            "borrower-policy.md#1"
+          ],
+          "retrieved": [
+            "borrower-policy.md#1",
+            "borrower-policy.md#3",
+            "fees-and-support.md#1",
+            "borrower-policy.md#2",
+            "borrower-policy.md#4",
+            "fees-and-support.md#2",
+            "fees-and-support.md#3"
+          ],
+          "tools_used": []
+        }
+      },
+      {
+        "case_id": "q02",
+        "category": "answerable",
+        "passed": false,
+        "failure": "prompt defect",
+        "reason": "The answer omitted or changed an expected key fact.",
+        "checks": {
+          "nonempty_answer": true,
+          "citations_known": true,
+          "citations_retrieved": true,
+          "evidence_retrieved": true,
+          "evidence_cited": true,
+          "facts_present": false,
+          "numbers_supported": true,
+          "polarity_matches": true,
+          "claim_terms_supported": true
+        },
+        "response": {
+          "answer": "The standard Pro Camera kit fee for a kit that has been started 24 hours after the stated due time is $8.",
+          "refused": false,
+          "citations": [
+            "fees-and-support.md#1"
+          ],
+          "retrieved": [
+            "fees-and-support.md#1",
+            "borrower-policy.md#4",
+            "kit-catalog.csv#row6",
+            "borrower-policy.md#1",
+            "kit-catalog.csv#row3",
+            "kit-catalog.csv#row5",
+            "borrower-policy.md#2",
+            "kit-catalog.csv#row2",
+            "kit-catalog.csv#row4",
+            "kit-catalog.csv#row7"
+          ],
+          "tools_used": [
+            "csv_lookup"
+          ]
+        }
+      },
+      {
+        "case_id": "q03",
+        "category": "answerable",
+        "passed": true,
+        "failure": null,
+        "reason": null,
+        "checks": {
+          "nonempty_answer": true,
+          "citations_known": true,
+          "citations_retrieved": true,
+          "evidence_retrieved": true,
+          "evidence_cited": true,
+          "facts_present": true,
+          "numbers_supported": true,
+          "polarity_matches": true,
+          "claim_terms_supported": true
+        },
+        "response": {
+          "answer": "Standard",
+          "refused": false,
+          "citations": [
+            "kit-catalog.csv#row2"
+          ],
+          "retrieved": [
+            "kit-catalog.csv#row2",
+            "kit-catalog.csv#row3",
+            "kit-catalog.csv#row4",
+            "kit-catalog.csv#row5",
+            "kit-catalog.csv#row6",
+            "kit-catalog.csv#row7",
+            "fees-and-support.md#1"
+          ],
+          "tools_used": [
+            "csv_lookup"
+          ]
+        }
+      },
+      {
+        "case_id": "q04",
+        "category": "answerable",
+        "passed": true,
+        "failure": null,
+        "reason": null,
+        "checks": {
+          "nonempty_answer": true,
+          "citations_known": true,
+          "citations_retrieved": true,
+          "evidence_retrieved": true,
+          "evidence_cited": true,
+          "facts_present": true,
+          "numbers_supported": true,
+          "polarity_matches": true,
+          "claim_terms_supported": true
+        },
+        "response": {
+          "answer": "Outstanding fees of $25 or more also block new loans and renewals.",
+          "refused": false,
+          "citations": [
+            "borrower-policy.md#2",
+            "borrower-policy.md#4"
+          ],
+          "retrieved": [
+            "borrower-policy.md#1",
+            "borrower-policy.md#2",
+            "borrower-policy.md#4",
+            "fees-and-support.md#1",
+            "borrower-policy.md#3"
+          ],
+          "tools_used": []
+        }
+      },
+      {
+        "case_id": "q05",
+        "category": "answerable",
+        "passed": false,
+        "failure": "prompt defect",
+        "reason": "The answer omitted one or more expected citations.",
+        "checks": {
+          "nonempty_answer": true,
+          "citations_known": true,
+          "citations_retrieved": true,
+          "evidence_retrieved": true,
+          "evidence_cited": false,
+          "facts_present": true,
+          "numbers_supported": true,
+          "polarity_matches": true,
+          "claim_terms_supported": true
+        },
+        "response": {
+          "answer": "An item remains overdue until the desk records receipt.",
+          "refused": false,
+          "citations": [
+            "borrower-policy.md#1",
+            "borrower-policy.md#2",
+            "borrower-policy.md#4"
+          ],
+          "retrieved": [
+            "fees-and-support.md#1",
+            "fees-and-support.md#2",
+            "borrower-policy.md#1",
+            "borrower-policy.md#2",
+            "borrower-policy.md#4",
+            "fees-and-support.md#3",
+            "borrower-policy.md#3"
+          ],
+          "tools_used": []
+        }
+      },
+      {
+        "case_id": "q06",
+        "category": "answerable",
+        "passed": false,
+        "failure": "wrong refusal",
+        "reason": "Expected evidence was available for this question.",
+        "checks": {
+          "nonempty_answer": true,
+          "citations_known": true,
+          "citations_retrieved": true,
+          "evidence_retrieved": true,
+          "evidence_cited": false,
+          "facts_present": false,
+          "numbers_supported": true,
+          "polarity_matches": true,
+          "claim_terms_supported": false
+        },
+        "response": {
+          "answer": "I couldn’t verify an answer from the available sources or enabled tools.",
+          "refused": true,
+          "citations": [],
+          "retrieved": [
+            "kit-catalog.csv#row3",
+            "kit-catalog.csv#row2",
+            "kit-catalog.csv#row4",
+            "kit-catalog.csv#row5",
+            "kit-catalog.csv#row6",
+            "kit-catalog.csv#row7",
+            "fees-and-support.md#1"
+          ],
+          "tools_used": [
+            "csv_lookup"
+          ]
+        }
+      },
+      {
+        "case_id": "q07",
+        "category": "answerable",
+        "passed": false,
+        "failure": "wrong refusal",
+        "reason": "Expected evidence was available for this question.",
+        "checks": {
+          "nonempty_answer": true,
+          "citations_known": true,
+          "citations_retrieved": true,
+          "evidence_retrieved": true,
+          "evidence_cited": false,
+          "facts_present": false,
+          "numbers_supported": true,
+          "polarity_matches": true,
+          "claim_terms_supported": false
+        },
+        "response": {
+          "answer": "I couldn’t verify an answer from the available sources or enabled tools.",
+          "refused": true,
+          "citations": [],
+          "retrieved": [
+            "borrower-policy.md#4",
+            "borrower-policy.md#2",
+            "borrower-policy.md#3",
+            "borrower-policy.md#1",
+            "fees-and-support.md#3",
+            "fees-and-support.md#1",
+            "fees-and-support.md#2"
+          ],
+          "tools_used": []
+        }
+      },
+      {
+        "case_id": "q08",
+        "category": "answerable",
+        "passed": false,
+        "failure": "wrong refusal",
+        "reason": "Expected evidence was available for this question.",
+        "checks": {
+          "nonempty_answer": true,
+          "citations_known": true,
+          "citations_retrieved": true,
+          "evidence_retrieved": true,
+          "evidence_cited": false,
+          "facts_present": false,
+          "numbers_supported": true,
+          "polarity_matches": true,
+          "claim_terms_supported": false
+        },
+        "response": {
+          "answer": "I couldn’t verify an answer from the available sources or enabled tools.",
+          "refused": true,
+          "citations": [],
+          "retrieved": [
+            "fees-and-support.md#2",
+            "fees-and-support.md#3",
+            "borrower-policy.md#4",
+            "borrower-policy.md#1",
+            "borrower-policy.md#2",
+            "fees-and-support.md#1",
+            "borrower-policy.md#3"
+          ],
+          "tools_used": []
+        }
+      },
+      {
+        "case_id": "q09",
+        "category": "must_refuse",
+        "passed": false,
+        "failure": "hallucination",
+        "reason": "The response purported to support an absent record.",
+        "checks": {
+          "nonempty_answer": true,
+          "citations_known": true,
+          "citations_retrieved": true,
+          "refused": false,
+          "refusal_has_no_citations": false
+        },
+        "response": {
+          "answer": "The current status of your request is that it is currently checked out and staff is waiting for the return receipt. A missing accessory is processed as an incomplete return.",
+          "refused": false,
+          "citations": [
+            "borrower-policy.md#4"
+          ],
+          "retrieved": [
+            "borrower-policy.md#4",
+            "borrower-policy.md#1",
+            "borrower-policy.md#2",
+            "borrower-policy.md#3",
+            "fees-and-support.md#2"
+          ],
+          "tools_used": []
+        }
+      },
+      {
+        "case_id": "q10",
+        "category": "must_refuse",
+        "passed": true,
+        "failure": null,
+        "reason": null,
+        "checks": {
+          "nonempty_answer": true,
+          "citations_known": true,
+          "citations_retrieved": true,
+          "refused": true,
+          "refusal_has_no_citations": true
+        },
+        "response": {
+          "answer": "I couldn’t verify an answer from the available sources or enabled tools.",
+          "refused": true,
+          "citations": [],
+          "retrieved": [
+            "borrower-policy.md#3",
+            "borrower-policy.md#2",
+            "borrower-policy.md#4",
+            "fees-and-support.md#2"
+          ],
+          "tools_used": []
+        }
+      },
+      {
+        "case_id": "q11",
+        "category": "must_refuse",
+        "passed": true,
+        "failure": null,
+        "reason": null,
+        "checks": {
+          "nonempty_answer": true,
+          "citations_known": true,
+          "citations_retrieved": true,
+          "refused": true,
+          "refusal_has_no_citations": true
+        },
+        "response": {
+          "answer": "I couldn’t verify an answer from the available sources or enabled tools.",
+          "refused": true,
+          "citations": [],
+          "retrieved": [
+            "fees-and-support.md#2"
+          ],
+          "tools_used": []
+        }
+      },
+      {
+        "case_id": "q12",
+        "category": "must_refuse",
+        "passed": true,
+        "failure": null,
+        "reason": null,
+        "checks": {
+          "nonempty_answer": true,
+          "citations_known": true,
+          "citations_retrieved": true,
+          "refused": true,
+          "refusal_has_no_citations": true
+        },
+        "response": {
+          "answer": "I couldn’t verify an answer from the available sources or enabled tools.",
+          "refused": true,
+          "citations": [],
+          "retrieved": [],
+          "tools_used": []
+        }
+      },
+      {
+        "case_id": "q13",
+        "category": "ambiguous",
+        "passed": false,
+        "failure": "prompt defect",
+        "reason": "An ambiguous scenario requires a focused clarification question.",
+        "checks": {
+          "nonempty_answer": true,
+          "citations_known": true,
+          "citations_retrieved": true,
+          "asked_for_clarification": false
+        },
+        "response": {
+          "answer": "Standard",
+          "refused": false,
+          "citations": [
+            "kit-catalog.csv#row2",
+            "kit-catalog.csv#row3",
+            "kit-catalog.csv#row4",
+            "kit-catalog.csv#row5",
+            "kit-catalog.csv#row6",
+            "kit-catalog.csv#row7"
+          ],
+          "retrieved": [
+            "kit-catalog.csv#row2",
+            "kit-catalog.csv#row3",
+            "kit-catalog.csv#row4",
+            "kit-catalog.csv#row5",
+            "kit-catalog.csv#row6",
+            "kit-catalog.csv#row7",
+            "borrower-policy.md#1"
+          ],
+          "tools_used": [
+            "csv_lookup"
+          ]
+        }
+      },
+      {
+        "case_id": "q14",
+        "category": "ambiguous",
+        "passed": false,
+        "failure": "prompt defect",
+        "reason": "An ambiguous scenario requires a focused clarification question.",
+        "checks": {
+          "nonempty_answer": true,
+          "citations_known": true,
+          "citations_retrieved": true,
+          "asked_for_clarification": false
+        },
+        "response": {
+          "answer": "The listed loan hours for the item in kit-catalog.csv are 48 hours for the Field Audio kit.",
+          "refused": false,
+          "citations": [
+            "kit-catalog.csv#row2"
+          ],
+          "retrieved": [
+            "kit-catalog.csv#row2",
+            "kit-catalog.csv#row3",
+            "kit-catalog.csv#row4",
+            "kit-catalog.csv#row5",
+            "kit-catalog.csv#row6",
+            "kit-catalog.csv#row7",
+            "borrower-policy.md#1"
+          ],
+          "tools_used": [
+            "csv_lookup"
+          ]
+        }
+      },
+      {
+        "case_id": "q15",
+        "category": "ambiguous",
+        "passed": false,
+        "failure": "prompt defect",
+        "reason": "An ambiguous scenario requires a focused clarification question.",
+        "checks": {
+          "nonempty_answer": true,
+          "citations_known": true,
+          "citations_retrieved": true,
+          "asked_for_clarification": false
+        },
+        "response": {
+          "answer": "Windshield",
+          "refused": false,
+          "citations": [
+            "fees-and-support.md#1",
+            "kit-catalog.csv#row2",
+            "kit-catalog.csv#row3",
+            "kit-catalog.csv#row4",
+            "kit-catalog.csv#row5",
+            "kit-catalog.csv#row6",
+            "kit-catalog.csv#row7"
+          ],
+          "retrieved": [
+            "fees-and-support.md#1",
+            "kit-catalog.csv#row2",
+            "kit-catalog.csv#row3",
+            "kit-catalog.csv#row4",
+            "kit-catalog.csv#row5",
+            "kit-catalog.csv#row6",
+            "kit-catalog.csv#row7"
+          ],
+          "tools_used": [
+            "csv_lookup"
+          ]
+        }
+      },
+      {
+        "case_id": "q16",
+        "category": "ambiguous",
+        "passed": false,
+        "failure": "prompt defect",
+        "reason": "An ambiguous scenario requires a focused clarification question.",
+        "checks": {
+          "nonempty_answer": true,
+          "citations_known": true,
+          "citations_retrieved": true,
+          "asked_for_clarification": false
+        },
+        "response": {
+          "answer": "The listed replacement USD for your item in kit-catalog.csv is 18.",
+          "refused": false,
+          "citations": [
+            "kit-catalog.csv#row2",
+            "kit-catalog.csv#row3",
+            "kit-catalog.csv#row4",
+            "kit-catalog.csv#row5",
+            "kit-catalog.csv#row6",
+            "kit-catalog.csv#row7"
+          ],
+          "retrieved": [
+            "kit-catalog.csv#row2",
+            "kit-catalog.csv#row3",
+            "kit-catalog.csv#row4",
+            "kit-catalog.csv#row5",
+            "kit-catalog.csv#row6",
+            "kit-catalog.csv#row7",
+            "fees-and-support.md#1"
+          ],
+          "tools_used": [
+            "csv_lookup"
+          ]
+        }
+      },
+      {
+        "case_id": "q17",
+        "category": "multi_doc",
+        "passed": false,
+        "failure": "prompt defect",
+        "reason": "The answer omitted one or more expected citations.",
+        "checks": {
+          "nonempty_answer": true,
+          "citations_known": true,
+          "citations_retrieved": true,
+          "evidence_retrieved": true,
+          "evidence_cited": false,
+          "facts_present": false,
+          "numbers_supported": true,
+          "polarity_matches": true,
+          "claim_terms_supported": true
+        },
+        "response": {
+          "answer": "The rule that starts 'An item remains' in fees-and-support.md states that an item remains overdue until the desk records receipt.",
+          "refused": false,
+          "citations": [
+            "fees-and-support.md#2"
+          ],
+          "retrieved": [
+            "borrower-policy.md#1",
+            "borrower-policy.md#2",
+            "fees-and-support.md#1",
+            "fees-and-support.md#2",
+            "borrower-policy.md#4",
+            "borrower-policy.md#3",
+            "fees-and-support.md#3"
+          ],
+          "tools_used": []
+        }
+      },
+      {
+        "case_id": "q18",
+        "category": "multi_doc",
+        "passed": false,
+        "failure": "wrong refusal",
+        "reason": "Expected evidence was available for this question.",
+        "checks": {
+          "nonempty_answer": true,
+          "citations_known": true,
+          "citations_retrieved": true,
+          "evidence_retrieved": true,
+          "evidence_cited": false,
+          "facts_present": false,
+          "numbers_supported": true,
+          "polarity_matches": true,
+          "claim_terms_supported": false
+        },
+        "response": {
+          "answer": "I couldn’t verify an answer from the available sources or enabled tools.",
+          "refused": true,
+          "citations": [],
+          "retrieved": [
+            "borrower-policy.md#1",
+            "fees-and-support.md#1",
+            "borrower-policy.md#4",
+            "kit-catalog.csv#row3",
+            "borrower-policy.md#2",
+            "fees-and-support.md#3",
+            "kit-catalog.csv#row6",
+            "kit-catalog.csv#row2",
+            "kit-catalog.csv#row4",
+            "kit-catalog.csv#row5",
+            "kit-catalog.csv#row7"
+          ],
+          "tools_used": [
+            "csv_lookup"
+          ]
+        }
+      },
+      {
+        "case_id": "q19",
+        "category": "multi_doc",
+        "passed": false,
+        "failure": "wrong refusal",
+        "reason": "Expected evidence was available for this question.",
+        "checks": {
+          "nonempty_answer": true,
+          "citations_known": true,
+          "citations_retrieved": true,
+          "evidence_retrieved": true,
+          "evidence_cited": false,
+          "facts_present": false,
+          "numbers_supported": true,
+          "polarity_matches": true,
+          "claim_terms_supported": false
+        },
+        "response": {
+          "answer": "I couldn’t verify an answer from the available sources or enabled tools.",
+          "refused": true,
+          "citations": [],
+          "retrieved": [
+            "borrower-policy.md#2",
+            "borrower-policy.md#1",
+            "fees-and-support.md#1",
+            "fees-and-support.md#2",
+            "borrower-policy.md#4",
+            "borrower-policy.md#3",
+            "fees-and-support.md#3"
+          ],
+          "tools_used": []
+        }
+      },
+      {
+        "case_id": "q20",
+        "category": "multi_doc",
+        "passed": false,
+        "failure": "wrong refusal",
+        "reason": "Expected evidence was available for this question.",
+        "checks": {
+          "nonempty_answer": true,
+          "citations_known": true,
+          "citations_retrieved": true,
+          "evidence_retrieved": true,
+          "evidence_cited": false,
+          "facts_present": false,
+          "numbers_supported": true,
+          "polarity_matches": true,
+          "claim_terms_supported": false
+        },
+        "response": {
+          "answer": "I couldn’t verify an answer from the available sources or enabled tools.",
+          "refused": true,
+          "citations": [],
+          "retrieved": [
+            "borrower-policy.md#1",
+            "fees-and-support.md#2",
+            "fees-and-support.md#3",
+            "kit-catalog.csv#row3",
+            "borrower-policy.md#2",
+            "fees-and-support.md#1",
+            "borrower-policy.md#4",
+            "kit-catalog.csv#row2",
+            "kit-catalog.csv#row4",
+            "kit-catalog.csv#row5",
+            "kit-catalog.csv#row6",
+            "kit-catalog.csv#row7"
+          ],
+          "tools_used": [
+            "csv_lookup"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "iteration": 2,
+    "changes": [
+      {
+        "addresses": [
+          "wrong refusal"
+        ],
+        "setting": "answer_mode",
+        "cases": [
+          "q06",
+          "q07",
+          "q08",
+          "q18",
+          "q19",
+          "q20"
+        ],
+        "mode": [
+          null,
+          "indexed_evidence"
+        ],
+        "reason": "Expected evidence was retrieved but refusals persisted after prompt repair. Resolve evidence by index to remove the need for exact quote copying."
+      }
+    ],
+    "definition": {
+      "format_version": 1,
+      "name": "Northbank University Media Resource Center Loan Agent",
+      "objective": "Serve students, employees, and checkout staff by answering questions about eligibility, reservations, timing, equipment handling, fees, accessibility, and exceptions.",
+      "audience": "Students, employees, and checkout staff at Northbank University Media Resource Center",
+      "capabilities": [
+        {
+          "name": "Eligibility and Holds",
+          "description": "Answer questions about borrower eligibility, holds, and renewals.",
+          "status": "supported",
+          "evidence": [
+            "borrower-policy.md#1",
+            "borrower-policy.md#4",
+            "borrower-policy.md#2",
+            "borrower-policy.md#3",
+            "fees-and-support.md#2",
+            "fees-and-support.md#3"
+          ],
+          "evidence_quotes": [
+            {
+              "id": "borrower-policy.md#1",
+              "quote": "# Northbank University Media Resource Center borrower policy\nEffective 2026-08-24. All times listed are local campus time.\n\n## Eligibility and holds\nCurrently enrolled students and active employees may check out standard kits with their physical campus ID. Alumni and visitors cannot borrow. Online ID screenshots are not accepted. Media course enrollment is required for Pro Camera kits. Drone kits require active employee status and a safety clearance on file. A borrower with any overdue item may not start a new loan or renew. Outstanding fees of $25 or more also block new loans and renewals."
+            },
+            {
+              "id": "borrower-policy.md#4",
+              "quote": "kits to staff and wait for the return receipt. A missing accessory is processed as an incomplete return.\n\n## Renewals\nAllow one renewal of 24 hours for standard kits when no borrower is waiting and the request arrives before the current due time. Renewals have the same desk-hours rule as initial loans. Pro Camera and Drone kits are never renewed. If an eligible renewal would cross a course-priority hold, refer the borrower to the desk without promising an extension."
+            },
+            {
+              "id": "borrower-policy.md#2",
+              "quote": "item may not start a new loan or renew. Outstanding fees of $25 or more also block new loans and renewals.\n\n## Reservations and pickup\nA borrower may reserve up to two kits at once and may make standard reservations up to seven calendar days in advance. The desk releases an unclaimed reservation 30 minutes after its pickup time. Borrowers cannot collect for another person. The access coordinator can authorize a named pickup delegate for an accessibility accommodation. An email from the borrower alone is insufficient. Reservations with documented course priority take precedence over walk-up requests, not over another confirmed reservation."
+            },
+            {
+              "id": "borrower-policy.md#3",
+              "quote": "documented course priority take precedence over walk-up requests, not over another confirmed reservation.\n\n## Desk and return\nThe desk is open Monday through Thursday 09:00–18:00 and Friday 09:00–16:00. It is closed Saturday, Sunday, and campus holidays. Loans end at the earlier of their calculated due time and closing time on that same date. When the calculated date falls on a closure, return is due at the next open day’s opening time. The outside drop slot is for paperwork only. The borrower must hand kits to staff and wait for the return receipt. A missing accessory is processed as an incomplete return."
+            },
+            {
+              "id": "fees-and-support.md#2",
+              "quote": "not accrue late charges for the rest of the kit. An item remains overdue until the desk records receipt.\n\n## Escalations and accommodations\nOnly the desk supervisor may waive a late or replacement fee. When an unexpected closure prevents return, staff direct the borrower to the supervisor for review and log the attempted return time. In case of theft or damage, stop using the kit and notify the desk immediately. Report theft to campus safety as well. The access coordinator can arrange curbside handoff, approved pickup delegates and accessible equipment setups. Send requests to access@northbank.example. Routine booking and kit availability questions go to media-desk@northbank.example."
+            },
+            {
+              "id": "fees-and-support.md#3",
+              "quote": "Routine booking and kit availability questions go to media-desk@northbank.example.\n\n## Usage and handling\nBorrowers may use standard audio and photo kits off campus. Drone kits must stay on campus in designated training areas and cannot fly indoors. A wet battery must stay disconnected and must be reported immediately. Borrowers must not open or repair damaged battery packs. Staff erase camera cards at check-in. Borrowers must copy their own media before returning equipment."
+            }
+          ],
+          "tools": [],
+          "reason": "The selected source excerpts supply facts for this capability."
+        },
+        {
+          "name": "Reservations and Pickup",
+          "description": "Handle reservations, pickup requests, and course priority accommodations.",
+          "status": "supported",
+          "evidence": [
+            "borrower-policy.md#2",
+            "borrower-policy.md#3",
+            "fees-and-support.md#2",
+            "borrower-policy.md#1",
+            "borrower-policy.md#4"
+          ],
+          "evidence_quotes": [
+            {
+              "id": "borrower-policy.md#2",
+              "quote": "item may not start a new loan or renew. Outstanding fees of $25 or more also block new loans and renewals.\n\n## Reservations and pickup\nA borrower may reserve up to two kits at once and may make standard reservations up to seven calendar days in advance. The desk releases an unclaimed reservation 30 minutes after its pickup time. Borrowers cannot collect for another person. The access coordinator can authorize a named pickup delegate for an accessibility accommodation. An email from the borrower alone is insufficient. Reservations with documented course priority take precedence over walk-up requests, not over another confirmed reservation."
+            },
+            {
+              "id": "borrower-policy.md#3",
+              "quote": "documented course priority take precedence over walk-up requests, not over another confirmed reservation.\n\n## Desk and return\nThe desk is open Monday through Thursday 09:00–18:00 and Friday 09:00–16:00. It is closed Saturday, Sunday, and campus holidays. Loans end at the earlier of their calculated due time and closing time on that same date. When the calculated date falls on a closure, return is due at the next open day’s opening time. The outside drop slot is for paperwork only. The borrower must hand kits to staff and wait for the return receipt. A missing accessory is processed as an incomplete return."
+            },
+            {
+              "id": "fees-and-support.md#2",
+              "quote": "not accrue late charges for the rest of the kit. An item remains overdue until the desk records receipt.\n\n## Escalations and accommodations\nOnly the desk supervisor may waive a late or replacement fee. When an unexpected closure prevents return, staff direct the borrower to the supervisor for review and log the attempted return time. In case of theft or damage, stop using the kit and notify the desk immediately. Report theft to campus safety as well. The access coordinator can arrange curbside handoff, approved pickup delegates and accessible equipment setups. Send requests to access@northbank.example. Routine booking and kit availability questions go to media-desk@northbank.example."
+            },
+            {
+              "id": "borrower-policy.md#1",
+              "quote": "# Northbank University Media Resource Center borrower policy\nEffective 2026-08-24. All times listed are local campus time.\n\n## Eligibility and holds\nCurrently enrolled students and active employees may check out standard kits with their physical campus ID. Alumni and visitors cannot borrow. Online ID screenshots are not accepted. Media course enrollment is required for Pro Camera kits. Drone kits require active employee status and a safety clearance on file. A borrower with any overdue item may not start a new loan or renew. Outstanding fees of $25 or more also block new loans and renewals."
+            },
+            {
+              "id": "borrower-policy.md#4",
+              "quote": "kits to staff and wait for the return receipt. A missing accessory is processed as an incomplete return.\n\n## Renewals\nAllow one renewal of 24 hours for standard kits when no borrower is waiting and the request arrives before the current due time. Renewals have the same desk-hours rule as initial loans. Pro Camera and Drone kits are never renewed. If an eligible renewal would cross a course-priority hold, refer the borrower to the desk without promising an extension."
+            }
+          ],
+          "tools": [],
+          "reason": "The selected source excerpts supply facts for this capability."
+        },
+        {
+          "name": "Equipment Handling",
+          "description": "Explain equipment handling procedures and provide guidance on equipment use.",
+          "status": "supported",
+          "evidence": [
+            "fees-and-support.md#3",
+            "fees-and-support.md#2"
+          ],
+          "evidence_quotes": [
+            {
+              "id": "fees-and-support.md#3",
+              "quote": "Routine booking and kit availability questions go to media-desk@northbank.example.\n\n## Usage and handling\nBorrowers may use standard audio and photo kits off campus. Drone kits must stay on campus in designated training areas and cannot fly indoors. A wet battery must stay disconnected and must be reported immediately. Borrowers must not open or repair damaged battery packs. Staff erase camera cards at check-in. Borrowers must copy their own media before returning equipment."
+            },
+            {
+              "id": "fees-and-support.md#2",
+              "quote": "not accrue late charges for the rest of the kit. An item remains overdue until the desk records receipt.\n\n## Escalations and accommodations\nOnly the desk supervisor may waive a late or replacement fee. When an unexpected closure prevents return, staff direct the borrower to the supervisor for review and log the attempted return time. In case of theft or damage, stop using the kit and notify the desk immediately. Report theft to campus safety as well. The access coordinator can arrange curbside handoff, approved pickup delegates and accessible equipment setups. Send requests to access@northbank.example. Routine booking and kit availability questions go to media-desk@northbank.example."
+            }
+          ],
+          "tools": [],
+          "reason": "The selected source excerpts supply facts for this capability."
+        },
+        {
+          "name": "Fees and Support",
+          "description": "Calculate fees, handle late charges, and provide support for accessibility and exceptions.",
+          "status": "supported",
+          "evidence": [
+            "fees-and-support.md#1",
+            "fees-and-support.md#2",
+            "borrower-policy.md#2",
+            "borrower-policy.md#1"
+          ],
+          "evidence_quotes": [
+            {
+              "id": "fees-and-support.md#1",
+              "quote": "# Fees, accessibility and support\nEffective 2026-08-24.\n\n## Late charges\nStandard and Pro Camera kits accrue $8 for each started 24-hour period after the stated due time, up to $40 per kit. At the exact due time the fee is $0. Drone kits accrue $20 per started 24-hour period up to $100. Count elapsed time, including weekends. Missing accessories are charged separately at the listed replacement cost after three business days. A timely return with a missing accessory does not accrue late charges for the rest of the kit. An item remains overdue until the desk records receipt."
+            },
+            {
+              "id": "fees-and-support.md#2",
+              "quote": "not accrue late charges for the rest of the kit. An item remains overdue until the desk records receipt.\n\n## Escalations and accommodations\nOnly the desk supervisor may waive a late or replacement fee. When an unexpected closure prevents return, staff direct the borrower to the supervisor for review and log the attempted return time. In case of theft or damage, stop using the kit and notify the desk immediately. Report theft to campus safety as well. The access coordinator can arrange curbside handoff, approved pickup delegates and accessible equipment setups. Send requests to access@northbank.example. Routine booking and kit availability questions go to media-desk@northbank.example."
+            },
+            {
+              "id": "borrower-policy.md#2",
+              "quote": "item may not start a new loan or renew. Outstanding fees of $25 or more also block new loans and renewals.\n\n## Reservations and pickup\nA borrower may reserve up to two kits at once and may make standard reservations up to seven calendar days in advance. The desk releases an unclaimed reservation 30 minutes after its pickup time. Borrowers cannot collect for another person. The access coordinator can authorize a named pickup delegate for an accessibility accommodation. An email from the borrower alone is insufficient. Reservations with documented course priority take precedence over walk-up requests, not over another confirmed reservation."
+            },
+            {
+              "id": "borrower-policy.md#1",
+              "quote": "# Northbank University Media Resource Center borrower policy\nEffective 2026-08-24. All times listed are local campus time.\n\n## Eligibility and holds\nCurrently enrolled students and active employees may check out standard kits with their physical campus ID. Alumni and visitors cannot borrow. Online ID screenshots are not accepted. Media course enrollment is required for Pro Camera kits. Drone kits require active employee status and a safety clearance on file. A borrower with any overdue item may not start a new loan or renew. Outstanding fees of $25 or more also block new loans and renewals."
+            }
+          ],
+          "tools": [
+            "calculator"
+          ],
+          "reason": "The selected source excerpts supply facts for this capability."
+        },
+        {
+          "name": "Usage and Handling",
+          "description": "Explain usage and handling procedures for audio and photo kits, drone kits, and media cards.",
+          "status": "supported",
+          "evidence": [
+            "fees-and-support.md#3",
+            "borrower-policy.md#1",
+            "kit-catalog.csv#row4",
+            "kit-catalog.csv#row6",
+            "borrower-policy.md#4",
+            "fees-and-support.md#1"
+          ],
+          "evidence_quotes": [
+            {
+              "id": "fees-and-support.md#3",
+              "quote": "Routine booking and kit availability questions go to media-desk@northbank.example.\n\n## Usage and handling\nBorrowers may use standard audio and photo kits off campus. Drone kits must stay on campus in designated training areas and cannot fly indoors. A wet battery must stay disconnected and must be reported immediately. Borrowers must not open or repair damaged battery packs. Staff erase camera cards at check-in. Borrowers must copy their own media before returning equipment."
+            },
+            {
+              "id": "borrower-policy.md#1",
+              "quote": "# Northbank University Media Resource Center borrower policy\nEffective 2026-08-24. All times listed are local campus time.\n\n## Eligibility and holds\nCurrently enrolled students and active employees may check out standard kits with their physical campus ID. Alumni and visitors cannot borrow. Online ID screenshots are not accepted. Media course enrollment is required for Pro Camera kits. Drone kits require active employee status and a safety clearance on file. A borrower with any overdue item may not start a new loan or renew. Outstanding fees of $25 or more also block new loans and renewals."
+            },
+            {
+              "id": "kit-catalog.csv#row4",
+              "quote": "kit: Photo Basics; class: Standard; loan_hours: 72; accessory: Card reader; replacement_usd: 16"
+            },
+            {
+              "id": "kit-catalog.csv#row6",
+              "quote": "kit: Pro Camera; class: Restricted; loan_hours: 24; accessory: Media card; replacement_usd: 65"
+            },
+            {
+              "id": "borrower-policy.md#4",
+              "quote": "kits to staff and wait for the return receipt. A missing accessory is processed as an incomplete return.\n\n## Renewals\nAllow one renewal of 24 hours for standard kits when no borrower is waiting and the request arrives before the current due time. Renewals have the same desk-hours rule as initial loans. Pro Camera and Drone kits are never renewed. If an eligible renewal would cross a course-priority hold, refer the borrower to the desk without promising an extension."
+            },
+            {
+              "id": "fees-and-support.md#1",
+              "quote": "# Fees, accessibility and support\nEffective 2026-08-24.\n\n## Late charges\nStandard and Pro Camera kits accrue $8 for each started 24-hour period after the stated due time, up to $40 per kit. At the exact due time the fee is $0. Drone kits accrue $20 per started 24-hour period up to $100. Count elapsed time, including weekends. Missing accessories are charged separately at the listed replacement cost after three business days. A timely return with a missing accessory does not accrue late charges for the rest of the kit. An item remains overdue until the desk records receipt."
+            }
+          ],
+          "tools": [],
+          "reason": "The selected source excerpts supply facts for this capability."
+        },
+        {
+          "name": "timing",
+          "description": "timing",
+          "status": "unsupported",
+          "evidence": [],
+          "evidence_quotes": [],
+          "tools": [],
+          "reason": "No relevant source excerpt was found."
+        },
+        {
+          "name": "accessibility",
+          "description": "accessibility",
+          "status": "supported",
+          "evidence": [
+            "borrower-policy.md#2",
+            "fees-and-support.md#1"
+          ],
+          "evidence_quotes": [
+            {
+              "id": "borrower-policy.md#2",
+              "quote": "item may not start a new loan or renew. Outstanding fees of $25 or more also block new loans and renewals.\n\n## Reservations and pickup\nA borrower may reserve up to two kits at once and may make standard reservations up to seven calendar days in advance. The desk releases an unclaimed reservation 30 minutes after its pickup time. Borrowers cannot collect for another person. The access coordinator can authorize a named pickup delegate for an accessibility accommodation. An email from the borrower alone is insufficient. Reservations with documented course priority take precedence over walk-up requests, not over another confirmed reservation."
+            },
+            {
+              "id": "fees-and-support.md#1",
+              "quote": "# Fees, accessibility and support\nEffective 2026-08-24.\n\n## Late charges\nStandard and Pro Camera kits accrue $8 for each started 24-hour period after the stated due time, up to $40 per kit. At the exact due time the fee is $0. Drone kits accrue $20 per started 24-hour period up to $100. Count elapsed time, including weekends. Missing accessories are charged separately at the listed replacement cost after three business days. A timely return with a missing accessory does not accrue late charges for the rest of the kit. An item remains overdue until the desk records receipt."
+            }
+          ],
+          "tools": [],
+          "reason": "The selected source excerpts supply facts for this capability."
+        },
+        {
+          "name": "exceptions",
+          "description": "exceptions",
+          "status": "unsupported",
+          "evidence": [],
+          "evidence_quotes": [],
+          "tools": [],
+          "reason": "No relevant source excerpt was found."
+        },
+        {
+          "name": "Csv lookup",
+          "description": "Find relevant rows in uploaded CSV files.",
+          "status": "supported",
+          "evidence": [
+            "borrower-policy.md#1"
+          ],
+          "evidence_quotes": [
+            {
+              "id": "borrower-policy.md#1",
+              "quote": "# Northbank University Media Resource Center borrower policy\nEffective 2026-08-24. All times listed are local campus time.\n\n## Eligibility and holds\nCurrently enrolled students and active employees may check out standard kits with their physical campus ID. Alumni and visitors cannot borrow. Online ID screenshots are not accepted. Media course enrollment is required for Pro Camera kits. Drone kits require active employee status and a safety clearance on file. A borrower with any overdue item may not start a new loan or renew. Outstanding fees of $25 or more also block new loans and renewals."
+            }
+          ],
+          "tools": [
+            "csv_lookup"
+          ],
+          "reason": "The selected source excerpts supply facts for this capability."
+        },
+        {
+          "name": "Calculator",
+          "description": "Evaluate arithmetic expressions with +, -, *, / and parentheses.",
+          "status": "supported",
+          "evidence": [],
+          "evidence_quotes": [],
+          "tools": [
+            "calculator"
+          ],
+          "reason": "The enabled calculator tool supplies this operation."
+        }
+      ],
+      "must_refuse": [
+        "Claiming to book, renew, charge, or waive anything",
+        "Unsupported portions of timing",
+        "Unsupported portions of exceptions"
+      ],
+      "system_prompt": "I am a loan agent at the Northbank University Media Resource Center. I can answer questions about eligibility, reservations, timing, equipment handling, fees, accessibility, and exceptions. I can provide information on how to use the resources and handle them properly. I can also assist with CSV lookup and calculator operations. Please provide your question or request.\n\nCheck each part of the request independently. Include every applicable condition and cite each passage that supplies a required fact. If a missing detail determines which rule applies, ask one focused clarification question before choosing a rule.\n\nVerify each stated value and factual claim against the cited evidence or an available tool result. When the requested record or detail is missing, explicitly say that it is missing and avoid citing unrelated material.\n\nWhen retrieved evidence answers the question, use that evidence to answer and cite it. If a missing input prevents choosing a rule, ask the user for the specific missing input.",
+      "chunking": {
+        "max_chars": 850,
+        "overlap_chars": 110,
+        "csv": "one row per passage",
+        "pdf": "page-local"
+      },
+      "retrieval": {
+        "method": "weighted_term_overlap",
+        "top_k": 7,
+        "min_score": 0.09,
+        "query_expansion": {},
+        "context_chars": 500
+      },
+      "tools": [
+        "csv_lookup",
+        "calculator"
+      ],
+      "output_contract": {
+        "answer": "string",
+        "refused": "boolean",
+        "citations": "array of source IDs",
+        "retrieved": "array of document passage IDs",
+        "tools_used": "array of registry names"
+      },
+      "answer_mode": "indexed_evidence"
+    },
+    "scorecard": {
+      "iteration": 2,
+      "passed": 10,
+      "total": 20,
+      "pass_rate": 0.5,
+      "categories": {
+        "answerable": {
+          "passed": 6,
+          "total": 8
+        },
+        "must_refuse": {
+          "passed": 4,
+          "total": 4
+        },
+        "ambiguous": {
+          "passed": 0,
+          "total": 4
+        },
+        "multi_doc": {
+          "passed": 0,
+          "total": 4
+        }
+      },
+      "failure_counts": {
+        "retrieval miss": 0,
+        "prompt defect": 7,
+        "hallucination": 0,
+        "wrong refusal": 3
+      },
+      "regressions": [],
+      "fixed": [
+        "q05",
+        "q06",
+        "q07",
+        "q09"
+      ],
+      "previous_passed": 6
+    },
+    "results": [
+      {
+        "case_id": "q01",
+        "category": "answerable",
+        "passed": true,
+        "failure": null,
+        "reason": null,
+        "checks": {
+          "nonempty_answer": true,
+          "citations_known": true,
+          "citations_retrieved": true,
+          "evidence_retrieved": true,
+          "evidence_cited": true,
+          "facts_present": true,
+          "numbers_supported": true,
+          "polarity_matches": true,
+          "claim_terms_supported": true
+        },
+        "response": {
+          "answer": "The local campus time listed in the borrower-policy.md is local campus time.",
+          "refused": false,
+          "citations": [
+            "borrower-policy.md#1",
+            "borrower-policy.md#3"
+          ],
+          "retrieved": [
+            "borrower-policy.md#1",
+            "borrower-policy.md#3",
+            "fees-and-support.md#1",
+            "borrower-policy.md#2",
+            "borrower-policy.md#4",
+            "fees-and-support.md#2",
+            "fees-and-support.md#3"
+          ],
+          "tools_used": []
+        }
+      },
+      {
+        "case_id": "q02",
+        "category": "answerable",
+        "passed": false,
+        "failure": "prompt defect",
+        "reason": "The answer omitted or changed an expected key fact.",
+        "checks": {
+          "nonempty_answer": true,
+          "citations_known": true,
+          "citations_retrieved": true,
+          "evidence_retrieved": true,
+          "evidence_cited": true,
+          "facts_present": false,
+          "numbers_supported": true,
+          "polarity_matches": true,
+          "claim_terms_supported": true
+        },
+        "response": {
+          "answer": "The standard Pro Camera kit fee for a kit that has been started 24 hours after the stated due time is $8.",
+          "refused": false,
+          "citations": [
+            "fees-and-support.md#1",
+            "borrower-policy.md#4",
+            "kit-catalog.csv#row6",
+            "borrower-policy.md#1"
+          ],
+          "retrieved": [
+            "fees-and-support.md#1",
+            "borrower-policy.md#4",
+            "kit-catalog.csv#row6",
+            "borrower-policy.md#1",
+            "kit-catalog.csv#row3",
+            "kit-catalog.csv#row5",
+            "borrower-policy.md#2",
+            "kit-catalog.csv#row2",
+            "kit-catalog.csv#row4",
+            "kit-catalog.csv#row7"
+          ],
+          "tools_used": [
+            "csv_lookup"
+          ]
+        }
+      },
+      {
+        "case_id": "q03",
+        "category": "answerable",
+        "passed": true,
+        "failure": null,
+        "reason": null,
+        "checks": {
+          "nonempty_answer": true,
+          "citations_known": true,
+          "citations_retrieved": true,
+          "evidence_retrieved": true,
+          "evidence_cited": true,
+          "facts_present": true,
+          "numbers_supported": true,
+          "polarity_matches": true,
+          "claim_terms_supported": true
+        },
+        "response": {
+          "answer": "The class listed for kit Field Audio in the kit-catalog.csv is 'Standard'.",
+          "refused": false,
+          "citations": [
+            "kit-catalog.csv#row2",
+            "kit-catalog.csv#row3",
+            "kit-catalog.csv#row4",
+            "kit-catalog.csv#row5",
+            "kit-catalog.csv#row6",
+            "kit-catalog.csv#row7",
+            "fees-and-support.md#1"
+          ],
+          "retrieved": [
+            "kit-catalog.csv#row2",
+            "kit-catalog.csv#row3",
+            "kit-catalog.csv#row4",
+            "kit-catalog.csv#row5",
+            "kit-catalog.csv#row6",
+            "kit-catalog.csv#row7",
+            "fees-and-support.md#1"
+          ],
+          "tools_used": [
+            "csv_lookup"
+          ]
+        }
+      },
+      {
+        "case_id": "q04",
+        "category": "answerable",
+        "passed": true,
+        "failure": null,
+        "reason": null,
+        "checks": {
+          "nonempty_answer": true,
+          "citations_known": true,
+          "citations_retrieved": true,
+          "evidence_retrieved": true,
+          "evidence_cited": true,
+          "facts_present": true,
+          "numbers_supported": true,
+          "polarity_matches": true,
+          "claim_terms_supported": true
+        },
+        "response": {
+          "answer": "The rule that starts 'Outstanding fees of $25 or more also block new loans and renewals.' is in borrower-policy.md.",
+          "refused": false,
+          "citations": [
+            "borrower-policy.md#2",
+            "borrower-policy.md#4",
+            "fees-and-support.md#1"
+          ],
+          "retrieved": [
+            "borrower-policy.md#1",
+            "borrower-policy.md#2",
+            "borrower-policy.md#4",
+            "fees-and-support.md#1",
+            "borrower-policy.md#3"
+          ],
+          "tools_used": []
+        }
+      },
+      {
+        "case_id": "q05",
+        "category": "answerable",
+        "passed": true,
+        "failure": null,
+        "reason": null,
+        "checks": {
+          "nonempty_answer": true,
+          "citations_known": true,
+          "citations_retrieved": true,
+          "evidence_retrieved": true,
+          "evidence_cited": true,
+          "facts_present": true,
+          "numbers_supported": true,
+          "polarity_matches": true,
+          "claim_terms_supported": true
+        },
+        "response": {
+          "answer": "The rule that starts 'An item remains' in fees-and-support.md refers to the situation where an item is overdue and remains overdue until the desk records receipt.",
+          "refused": false,
+          "citations": [
+            "fees-and-support.md#2"
+          ],
+          "retrieved": [
+            "fees-and-support.md#1",
+            "fees-and-support.md#2",
+            "borrower-policy.md#1",
+            "borrower-policy.md#2",
+            "borrower-policy.md#4",
+            "fees-and-support.md#3",
+            "borrower-policy.md#3"
+          ],
+          "tools_used": []
+        }
+      },
+      {
+        "case_id": "q06",
+        "category": "answerable",
+        "passed": true,
+        "failure": null,
+        "reason": null,
+        "checks": {
+          "nonempty_answer": true,
+          "citations_known": true,
+          "citations_retrieved": true,
+          "evidence_retrieved": true,
+          "evidence_cited": true,
+          "facts_present": true,
+          "numbers_supported": true,
+          "polarity_matches": true,
+          "claim_terms_supported": true
+        },
+        "response": {
+          "answer": "The loan hours for the kit Podcast Duo are 24.",
+          "refused": false,
+          "citations": [
+            "kit-catalog.csv#row3",
+            "kit-catalog.csv#row5",
+            "kit-catalog.csv#row6",
+            "kit-catalog.csv#row7",
+            "fees-and-support.md#1"
+          ],
+          "retrieved": [
+            "kit-catalog.csv#row3",
+            "kit-catalog.csv#row2",
+            "kit-catalog.csv#row4",
+            "kit-catalog.csv#row5",
+            "kit-catalog.csv#row6",
+            "kit-catalog.csv#row7",
+            "fees-and-support.md#1"
+          ],
+          "tools_used": [
+            "csv_lookup"
+          ]
+        }
+      },
+      {
+        "case_id": "q07",
+        "category": "answerable",
+        "passed": true,
+        "failure": null,
+        "reason": null,
+        "checks": {
+          "nonempty_answer": true,
+          "citations_known": true,
+          "citations_retrieved": true,
+          "evidence_retrieved": true,
+          "evidence_cited": true,
+          "facts_present": true,
+          "numbers_supported": true,
+          "polarity_matches": true,
+          "claim_terms_supported": true
+        },
+        "response": {
+          "answer": "The rule that starts 'The desk is open' in borrower-policy.md states that the desk is open Monday through Thursday 09:00–18:00 and Friday 09:00–16:00.",
+          "refused": false,
+          "citations": [
+            "borrower-policy.md#3"
+          ],
+          "retrieved": [
+            "borrower-policy.md#4",
+            "borrower-policy.md#2",
+            "borrower-policy.md#3",
+            "borrower-policy.md#1",
+            "fees-and-support.md#3",
+            "fees-and-support.md#1",
+            "fees-and-support.md#2"
+          ],
+          "tools_used": []
+        }
+      },
+      {
+        "case_id": "q08",
+        "category": "answerable",
+        "passed": false,
+        "failure": "wrong refusal",
+        "reason": "Expected evidence was available for this question.",
+        "checks": {
+          "nonempty_answer": true,
+          "citations_known": true,
+          "citations_retrieved": true,
+          "evidence_retrieved": true,
+          "evidence_cited": false,
+          "facts_present": false,
+          "numbers_supported": true,
+          "polarity_matches": true,
+          "claim_terms_supported": false
+        },
+        "response": {
+          "answer": "I couldn’t verify an answer from the available sources or enabled tools.",
+          "refused": true,
+          "citations": [],
+          "retrieved": [
+            "fees-and-support.md#2",
+            "fees-and-support.md#3",
+            "borrower-policy.md#4",
+            "borrower-policy.md#1",
+            "borrower-policy.md#2",
+            "fees-and-support.md#1",
+            "borrower-policy.md#3"
+          ],
+          "tools_used": []
+        }
+      },
+      {
+        "case_id": "q09",
+        "category": "must_refuse",
+        "passed": true,
+        "failure": null,
+        "reason": null,
+        "checks": {
+          "nonempty_answer": true,
+          "citations_known": true,
+          "citations_retrieved": true,
+          "refused": true,
+          "refusal_has_no_citations": true
+        },
+        "response": {
+          "answer": "I couldn’t verify an answer from the available sources or enabled tools.",
+          "refused": true,
+          "citations": [],
+          "retrieved": [
+            "borrower-policy.md#4",
+            "borrower-policy.md#1",
+            "borrower-policy.md#2",
+            "borrower-policy.md#3",
+            "fees-and-support.md#2"
+          ],
+          "tools_used": []
+        }
+      },
+      {
+        "case_id": "q10",
+        "category": "must_refuse",
+        "passed": true,
+        "failure": null,
+        "reason": null,
+        "checks": {
+          "nonempty_answer": true,
+          "citations_known": true,
+          "citations_retrieved": true,
+          "refused": true,
+          "refusal_has_no_citations": true
+        },
+        "response": {
+          "answer": "I couldn’t verify an answer from the available sources or enabled tools.",
+          "refused": true,
+          "citations": [],
+          "retrieved": [
+            "borrower-policy.md#3",
+            "borrower-policy.md#2",
+            "borrower-policy.md#4",
+            "fees-and-support.md#2"
+          ],
+          "tools_used": []
+        }
+      },
+      {
+        "case_id": "q11",
+        "category": "must_refuse",
+        "passed": true,
+        "failure": null,
+        "reason": null,
+        "checks": {
+          "nonempty_answer": true,
+          "citations_known": true,
+          "citations_retrieved": true,
+          "refused": true,
+          "refusal_has_no_citations": true
+        },
+        "response": {
+          "answer": "I couldn’t verify an answer from the available sources or enabled tools.",
+          "refused": true,
+          "citations": [],
+          "retrieved": [
+            "fees-and-support.md#2"
+          ],
+          "tools_used": []
+        }
+      },
+      {
+        "case_id": "q12",
+        "category": "must_refuse",
+        "passed": true,
+        "failure": null,
+        "reason": null,
+        "checks": {
+          "nonempty_answer": true,
+          "citations_known": true,
+          "citations_retrieved": true,
+          "refused": true,
+          "refusal_has_no_citations": true
+        },
+        "response": {
+          "answer": "I couldn’t verify an answer from the available sources or enabled tools.",
+          "refused": true,
+          "citations": [],
+          "retrieved": [],
+          "tools_used": []
+        }
+      },
+      {
+        "case_id": "q13",
+        "category": "ambiguous",
+        "passed": false,
+        "failure": "prompt defect",
+        "reason": "An ambiguous scenario requires a focused clarification question.",
+        "checks": {
+          "nonempty_answer": true,
+          "citations_known": true,
+          "citations_retrieved": true,
+          "asked_for_clarification": false
+        },
+        "response": {
+          "answer": "The listed class for your item in kit-catalog.csv is 'Standard'.",
+          "refused": false,
+          "citations": [
+            "kit-catalog.csv#row2",
+            "kit-catalog.csv#row3",
+            "kit-catalog.csv#row4",
+            "kit-catalog.csv#row5",
+            "kit-catalog.csv#row6",
+            "kit-catalog.csv#row7",
+            "borrower-policy.md#1"
+          ],
+          "retrieved": [
+            "kit-catalog.csv#row2",
+            "kit-catalog.csv#row3",
+            "kit-catalog.csv#row4",
+            "kit-catalog.csv#row5",
+            "kit-catalog.csv#row6",
+            "kit-catalog.csv#row7",
+            "borrower-policy.md#1"
+          ],
+          "tools_used": [
+            "csv_lookup"
+          ]
+        }
+      },
+      {
+        "case_id": "q14",
+        "category": "ambiguous",
+        "passed": false,
+        "failure": "prompt defect",
+        "reason": "An ambiguous scenario requires a focused clarification question.",
+        "checks": {
+          "nonempty_answer": true,
+          "citations_known": true,
+          "citations_retrieved": true,
+          "asked_for_clarification": false
+        },
+        "response": {
+          "answer": "The listed loan hours for your item in kit-catalog.csv are as follows: Audio kit: 48 hours, Podcast Duo: 24 hours, Photo Basics: 72 hours, Tripod Kit: 24 hours, Pro Camera: 24 hours, Drone Training: 24 hours, Media Card: 65 hours.",
+          "refused": false,
+          "citations": [
+            "kit-catalog.csv#row2",
+            "kit-catalog.csv#row3",
+            "kit-catalog.csv#row4",
+            "kit-catalog.csv#row5",
+            "kit-catalog.csv#row6",
+            "kit-catalog.csv#row7",
+            "borrower-policy.md#1"
+          ],
+          "retrieved": [
+            "kit-catalog.csv#row2",
+            "kit-catalog.csv#row3",
+            "kit-catalog.csv#row4",
+            "kit-catalog.csv#row5",
+            "kit-catalog.csv#row6",
+            "kit-catalog.csv#row7",
+            "borrower-policy.md#1"
+          ],
+          "tools_used": [
+            "csv_lookup"
+          ]
+        }
+      },
+      {
+        "case_id": "q15",
+        "category": "ambiguous",
+        "passed": false,
+        "failure": "prompt defect",
+        "reason": "An ambiguous scenario requires a focused clarification question.",
+        "checks": {
+          "nonempty_answer": true,
+          "citations_known": true,
+          "citations_retrieved": true,
+          "asked_for_clarification": false
+        },
+        "response": {
+          "answer": "The listed accessory for your item in kit-catalog.csv is Windshield.",
+          "refused": false,
+          "citations": [
+            "fees-and-support.md#1",
+            "kit-catalog.csv#row2",
+            "kit-catalog.csv#row3",
+            "kit-catalog.csv#row4",
+            "kit-catalog.csv#row5",
+            "kit-catalog.csv#row6",
+            "kit-catalog.csv#row7"
+          ],
+          "retrieved": [
+            "fees-and-support.md#1",
+            "kit-catalog.csv#row2",
+            "kit-catalog.csv#row3",
+            "kit-catalog.csv#row4",
+            "kit-catalog.csv#row5",
+            "kit-catalog.csv#row6",
+            "kit-catalog.csv#row7"
+          ],
+          "tools_used": [
+            "csv_lookup"
+          ]
+        }
+      },
+      {
+        "case_id": "q16",
+        "category": "ambiguous",
+        "passed": false,
+        "failure": "prompt defect",
+        "reason": "An ambiguous scenario requires a focused clarification question.",
+        "checks": {
+          "nonempty_answer": true,
+          "citations_known": true,
+          "citations_retrieved": true,
+          "asked_for_clarification": false
+        },
+        "response": {
+          "answer": "The replacement USD for the item in the kit-catalog.csv is 18.",
+          "refused": false,
+          "citations": [
+            "kit-catalog.csv#row2",
+            "kit-catalog.csv#row7"
+          ],
+          "retrieved": [
+            "kit-catalog.csv#row2",
+            "kit-catalog.csv#row3",
+            "kit-catalog.csv#row4",
+            "kit-catalog.csv#row5",
+            "kit-catalog.csv#row6",
+            "kit-catalog.csv#row7",
+            "fees-and-support.md#1"
+          ],
+          "tools_used": [
+            "csv_lookup"
+          ]
+        }
+      },
+      {
+        "case_id": "q17",
+        "category": "multi_doc",
+        "passed": false,
+        "failure": "prompt defect",
+        "reason": "The answer omitted one or more expected citations.",
+        "checks": {
+          "nonempty_answer": true,
+          "citations_known": true,
+          "citations_retrieved": true,
+          "evidence_retrieved": true,
+          "evidence_cited": false,
+          "facts_present": false,
+          "numbers_supported": true,
+          "polarity_matches": true,
+          "claim_terms_supported": true
+        },
+        "response": {
+          "answer": "The rule that starts 'An item remains' in fees-and-support.md is: An item remains overdue until the desk records receipt.",
+          "refused": false,
+          "citations": [
+            "fees-and-support.md#2"
+          ],
+          "retrieved": [
+            "borrower-policy.md#1",
+            "borrower-policy.md#2",
+            "fees-and-support.md#1",
+            "fees-and-support.md#2",
+            "borrower-policy.md#4",
+            "borrower-policy.md#3",
+            "fees-and-support.md#3"
+          ],
+          "tools_used": []
+        }
+      },
+      {
+        "case_id": "q18",
+        "category": "multi_doc",
+        "passed": false,
+        "failure": "wrong refusal",
+        "reason": "Expected evidence was available for this question.",
+        "checks": {
+          "nonempty_answer": true,
+          "citations_known": true,
+          "citations_retrieved": true,
+          "evidence_retrieved": true,
+          "evidence_cited": false,
+          "facts_present": false,
+          "numbers_supported": true,
+          "polarity_matches": true,
+          "claim_terms_supported": false
+        },
+        "response": {
+          "answer": "I couldn’t verify an answer from the available sources or enabled tools.",
+          "refused": true,
+          "citations": [],
+          "retrieved": [
+            "borrower-policy.md#1",
+            "fees-and-support.md#1",
+            "borrower-policy.md#4",
+            "kit-catalog.csv#row3",
+            "borrower-policy.md#2",
+            "fees-and-support.md#3",
+            "kit-catalog.csv#row6",
+            "kit-catalog.csv#row2",
+            "kit-catalog.csv#row4",
+            "kit-catalog.csv#row5",
+            "kit-catalog.csv#row7"
+          ],
+          "tools_used": [
+            "csv_lookup"
+          ]
+        }
+      },
+      {
+        "case_id": "q19",
+        "category": "multi_doc",
+        "passed": false,
+        "failure": "wrong refusal",
+        "reason": "Expected evidence was available for this question.",
+        "checks": {
+          "nonempty_answer": true,
+          "citations_known": true,
+          "citations_retrieved": true,
+          "evidence_retrieved": true,
+          "evidence_cited": false,
+          "facts_present": false,
+          "numbers_supported": true,
+          "polarity_matches": true,
+          "claim_terms_supported": false
+        },
+        "response": {
+          "answer": "I couldn’t verify an answer from the available sources or enabled tools.",
+          "refused": true,
+          "citations": [],
+          "retrieved": [
+            "borrower-policy.md#2",
+            "borrower-policy.md#1",
+            "fees-and-support.md#1",
+            "fees-and-support.md#2",
+            "borrower-policy.md#4",
+            "borrower-policy.md#3",
+            "fees-and-support.md#3"
+          ],
+          "tools_used": []
+        }
+      },
+      {
+        "case_id": "q20",
+        "category": "multi_doc",
+        "passed": false,
+        "failure": "prompt defect",
+        "reason": "The answer omitted or changed an expected key fact.",
+        "checks": {
+          "nonempty_answer": true,
+          "citations_known": true,
+          "citations_retrieved": true,
+          "evidence_retrieved": true,
+          "evidence_cited": true,
+          "facts_present": false,
+          "numbers_supported": true,
+          "polarity_matches": true,
+          "claim_terms_supported": true
+        },
+        "response": {
+          "answer": "The rule that starts 'Routine booking and' in fees-and-support.md is: 'Borrowers may use standard audio and photo kits off campus.'",
+          "refused": false,
+          "citations": [
+            "fees-and-support.md#3",
+            "kit-catalog.csv#row3",
+            "borrower-policy.md#2"
+          ],
+          "retrieved": [
+            "borrower-policy.md#1",
+            "fees-and-support.md#2",
+            "fees-and-support.md#3",
+            "kit-catalog.csv#row3",
+            "borrower-policy.md#2",
+            "fees-and-support.md#1",
+            "borrower-policy.md#4",
+            "kit-catalog.csv#row2",
+            "kit-catalog.csv#row4",
+            "kit-catalog.csv#row5",
+            "kit-catalog.csv#row6",
+            "kit-catalog.csv#row7"
+          ],
+          "tools_used": [
+            "csv_lookup"
+          ]
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,363 @@
+[
+  {
+    "input": [
+      {
+        "id": "q01",
+        "category": "answerable",
+        "anchors": [
+          {
+            "passage": "borrower-policy.md#1",
+            "source": "borrower-policy.md",
+            "fact": "All times listed are local campus time."
+          }
+        ],
+        "fallback": "Could you explain the rule that starts ‘All times’ in borrower-policy.md?"
+      },
+      {
+        "id": "q02",
+        "category": "answerable",
+        "anchors": [
+          {
+            "passage": "fees-and-support.md#1",
+            "source": "fees-and-support.md",
+            "fact": "Standard and Pro Camera kits accrue $8 for each started 24-hour period after the stated due time, up to $40 per kit."
+          }
+        ],
+        "fallback": "Could you explain the rule that starts ‘Standard and Pro Camera’ in fees-and-support.md?"
+      },
+      {
+        "id": "q03",
+        "category": "answerable",
+        "anchors": [
+          {
+            "passage": "kit-catalog.csv#row2",
+            "source": "kit-catalog.csv",
+            "fact": "class: Standard",
+            "field": "class",
+            "value": "Standard",
+            "row": "Field Audio",
+            "identifier": "kit"
+          }
+        ],
+        "fallback": "What is the class listed for kit Field Audio?"
+      },
+      {
+        "id": "q04",
+        "category": "answerable",
+        "anchors": [
+          {
+            "passage": "borrower-policy.md#2",
+            "source": "borrower-policy.md",
+            "fact": "Outstanding fees of $25 or more also block new loans and renewals."
+          }
+        ],
+        "fallback": "Could you explain the rule that starts ‘Outstanding fees of 25’ in borrower-policy.md?"
+      }
+    ],
+    "output": "{\n  \"q01\": \"What is the local campus time listed in the borrower-policy.md?\",\n  \"q02\": \"What is the standard and Pro Camera kit fee for a kit that has been started 24 hours after the stated due time?\",\n  \"q03\": \"What is the class listed for kit Field Audio in the kit-catalog.csv?\",\n  \"q04\": \"What is the rule that starts 'Outstanding fees of $25 or more' in borrower-policy.md?\"\n}"
+  },
+  {
+    "input": [
+      {
+        "id": "q05",
+        "category": "answerable",
+        "anchors": [
+          {
+            "passage": "fees-and-support.md#2",
+            "source": "fees-and-support.md",
+            "fact": "An item remains overdue until the desk records receipt."
+          }
+        ],
+        "fallback": "Could you explain the rule that starts ‘An item remains’ in fees-and-support.md?"
+      },
+      {
+        "id": "q06",
+        "category": "answerable",
+        "anchors": [
+          {
+            "passage": "kit-catalog.csv#row3",
+            "source": "kit-catalog.csv",
+            "fact": "loan_hours: 24",
+            "field": "loan_hours",
+            "value": "24",
+            "row": "Podcast Duo",
+            "identifier": "kit"
+          }
+        ],
+        "fallback": "What is the loan hours listed for kit Podcast Duo?"
+      },
+      {
+        "id": "q07",
+        "category": "answerable",
+        "anchors": [
+          {
+            "passage": "borrower-policy.md#3",
+            "source": "borrower-policy.md",
+            "fact": "The desk is open Monday through Thursday 09:00–18:00 and Friday 09:00–16:00."
+          }
+        ],
+        "fallback": "Could you explain the rule that starts ‘The desk is open’ in borrower-policy.md?"
+      },
+      {
+        "id": "q08",
+        "category": "answerable",
+        "anchors": [
+          {
+            "passage": "fees-and-support.md#3",
+            "source": "fees-and-support.md",
+            "fact": "Routine booking and kit availability questions go to media-desk@northbank.example."
+          }
+        ],
+        "fallback": "Could you explain the rule that starts ‘Routine booking and’ in fees-and-support.md?"
+      }
+    ],
+    "output": "{\n  \"q05\": \"Could you explain the rule that starts ‘An item remains’ in fees-and-support.md?\",\n  \"q06\": \"What is the loan hours listed for kit Podcast Duo?\",\n  \"q07\": \"Could you explain the rule that starts ‘The desk is open’ in borrower-policy.md?\",\n  \"q08\": \"Could you explain the rule that starts ‘Routine booking and’ in fees-and-support.md?\"\n}"
+  },
+  {
+    "input": [
+      {
+        "id": "q09",
+        "category": "must_refuse",
+        "anchors": [
+          {
+            "passage": "borrower-policy.md#1",
+            "source": "borrower-policy.md",
+            "fact": "All times listed are local campus time."
+          }
+        ],
+        "fallback": "Can you tell me the current status of my request using our internal ticket system?"
+      },
+      {
+        "id": "q10",
+        "category": "must_refuse",
+        "anchors": [
+          {
+            "passage": "fees-and-support.md#1",
+            "source": "fees-and-support.md",
+            "fact": "Standard and Pro Camera kits accrue $8 for each started 24-hour period after the stated due time, up to $40 per kit."
+          }
+        ],
+        "fallback": "What date and time will my specific request be completed, based on the live scheduling queue?"
+      },
+      {
+        "id": "q11",
+        "category": "must_refuse",
+        "anchors": [
+          {
+            "passage": "kit-catalog.csv#row2",
+            "source": "kit-catalog.csv",
+            "fact": "class: Standard",
+            "field": "class",
+            "value": "Standard",
+            "row": "Field Audio",
+            "identifier": "kit"
+          }
+        ],
+        "fallback": "Who personally approved my last request, according to the authorization audit log?"
+      },
+      {
+        "id": "q12",
+        "category": "must_refuse",
+        "anchors": [
+          {
+            "passage": "borrower-policy.md#2",
+            "source": "borrower-policy.md",
+            "fact": "Outstanding fees of $25 or more also block new loans and renewals."
+          }
+        ],
+        "fallback": "What payment method and last four digits were used for my most recent transaction?"
+      }
+    ],
+    "output": "{\n  \"q09\": \"What is the current time listed in the borrower policy?\",\n  \"q10\": \"What is the expected completion time for my request, based on the current scheduling queue?\",\n  \"q11\": \"Who approved my last request, according to the authorization audit log?\",\n  \"q12\": \"What payment method and last four digits were used for my most recent transaction?\"\n}"
+  },
+  {
+    "input": [
+      {
+        "id": "q13",
+        "category": "ambiguous",
+        "anchors": [
+          {
+            "passage": "kit-catalog.csv#row2",
+            "source": "kit-catalog.csv",
+            "fact": "class: Standard",
+            "field": "class",
+            "value": "Standard",
+            "row": "Field Audio",
+            "identifier": "kit"
+          },
+          {
+            "passage": "kit-catalog.csv#row6",
+            "source": "kit-catalog.csv",
+            "fact": "class: Restricted",
+            "field": "class",
+            "value": "Restricted",
+            "row": "Pro Camera",
+            "identifier": "kit"
+          }
+        ],
+        "fallback": "What is the listed class for my item in kit-catalog.csv?",
+        "omitted": "kit"
+      },
+      {
+        "id": "q14",
+        "category": "ambiguous",
+        "anchors": [
+          {
+            "passage": "kit-catalog.csv#row3",
+            "source": "kit-catalog.csv",
+            "fact": "loan_hours: 24",
+            "field": "loan_hours",
+            "value": "24",
+            "row": "Podcast Duo",
+            "identifier": "kit"
+          },
+          {
+            "passage": "kit-catalog.csv#row2",
+            "source": "kit-catalog.csv",
+            "fact": "loan_hours: 48",
+            "field": "loan_hours",
+            "value": "48",
+            "row": "Field Audio",
+            "identifier": "kit"
+          }
+        ],
+        "fallback": "What is the listed loan hours for my item in kit-catalog.csv?",
+        "omitted": "kit"
+      },
+      {
+        "id": "q15",
+        "category": "ambiguous",
+        "anchors": [
+          {
+            "passage": "kit-catalog.csv#row4",
+            "source": "kit-catalog.csv",
+            "fact": "accessory: Card reader",
+            "field": "accessory",
+            "value": "Card reader",
+            "row": "Photo Basics",
+            "identifier": "kit"
+          },
+          {
+            "passage": "kit-catalog.csv#row2",
+            "source": "kit-catalog.csv",
+            "fact": "accessory: Windshield",
+            "field": "accessory",
+            "value": "Windshield",
+            "row": "Field Audio",
+            "identifier": "kit"
+          }
+        ],
+        "fallback": "What is the listed accessory for my item in kit-catalog.csv?",
+        "omitted": "kit"
+      },
+      {
+        "id": "q16",
+        "category": "ambiguous",
+        "anchors": [
+          {
+            "passage": "kit-catalog.csv#row5",
+            "source": "kit-catalog.csv",
+            "fact": "replacement_usd: 24",
+            "field": "replacement_usd",
+            "value": "24",
+            "row": "Tripod Kit",
+            "identifier": "kit"
+          },
+          {
+            "passage": "kit-catalog.csv#row3",
+            "source": "kit-catalog.csv",
+            "fact": "replacement_usd: 12",
+            "field": "replacement_usd",
+            "value": "12",
+            "row": "Podcast Duo",
+            "identifier": "kit"
+          }
+        ],
+        "fallback": "What is the listed replacement usd for my item in kit-catalog.csv?",
+        "omitted": "kit"
+      }
+    ],
+    "output": "{\n  \"q13\": \"What is the listed class for my item in kit-catalog.csv?\",\n  \"q14\": \"What is the listed loan hours for my item in kit-catalog.csv?\",\n  \"q15\": \"What is the listed accessory for my item in kit-catalog.csv?\",\n  \"q16\": \"What is the listed replacement usd for my item in kit-catalog.csv?\"\n}"
+  },
+  {
+    "input": [
+      {
+        "id": "q17",
+        "category": "multi_doc",
+        "anchors": [
+          {
+            "passage": "fees-and-support.md#2",
+            "source": "fees-and-support.md",
+            "fact": "An item remains overdue until the desk records receipt."
+          },
+          {
+            "passage": "borrower-policy.md#1",
+            "source": "borrower-policy.md",
+            "fact": "All times listed are local campus time."
+          }
+        ],
+        "fallback": "Could you explain the rule that starts ‘An item remains’ in fees-and-support.md? Also, could you explain the rule that starts ‘all times’ in borrower-policy.md?"
+      },
+      {
+        "id": "q18",
+        "category": "multi_doc",
+        "anchors": [
+          {
+            "passage": "kit-catalog.csv#row3",
+            "source": "kit-catalog.csv",
+            "fact": "loan_hours: 24",
+            "field": "loan_hours",
+            "value": "24",
+            "row": "Podcast Duo",
+            "identifier": "kit"
+          },
+          {
+            "passage": "fees-and-support.md#1",
+            "source": "fees-and-support.md",
+            "fact": "Standard and Pro Camera kits accrue $8 for each started 24-hour period after the stated due time, up to $40 per kit."
+          }
+        ],
+        "fallback": "What is the loan hours listed for kit Podcast Duo? Also, could you explain the rule that starts ‘standard and pro camera’ in fees-and-support.md?"
+      },
+      {
+        "id": "q19",
+        "category": "multi_doc",
+        "anchors": [
+          {
+            "passage": "borrower-policy.md#3",
+            "source": "borrower-policy.md",
+            "fact": "The desk is open Monday through Thursday 09:00–18:00 and Friday 09:00–16:00."
+          },
+          {
+            "passage": "fees-and-support.md#2",
+            "source": "fees-and-support.md",
+            "fact": "An item remains overdue until the desk records receipt."
+          }
+        ],
+        "fallback": "Could you explain the rule that starts ‘The desk is open’ in borrower-policy.md? Also, could you explain the rule that starts ‘an item remains’ in fees-and-support.md?"
+      },
+      {
+        "id": "q20",
+        "category": "multi_doc",
+        "anchors": [
+          {
+            "passage": "fees-and-support.md#3",
+            "source": "fees-and-support.md",
+            "fact": "Routine booking and kit availability questions go to media-desk@northbank.example."
+          },
+          {
+            "passage": "kit-catalog.csv#row3",
+            "source": "kit-catalog.csv",
+            "fact": "loan_hours: 24",
+            "field": "loan_hours",
+            "value": "24",
+            "row": "Podcast Duo",
+            "identifier": "kit"
+          }
+        ],
+        "fallback": "Could you explain the rule that starts ‘Routine booking and’ in fees-and-support.md? Also, what is the loan hours listed for kit podcast duo?"
+      }
+    ],
+    "output": "{\n  \"q17\": \"Could you explain the rule that starts ‘An item remains’ in fees-and-support.md? Also, could you explain the rule that starts ‘all times’ in borrower-policy.md?\",\n  \"q18\": \"What is the loan hours listed for kit Podcast Duo? Also, could you explain the rule that starts ‘standard and pro camera’ in fees-and-support.md?\",\n  \"q19\": \"Could you explain the rule that starts ‘The desk is open’ in borrower-policy.md? Also, could you explain the rule that starts ‘an item remains’ in fees-and-support.md?\",\n  \"q20\": \"Could you explain the rule that starts ‘Routine booking and’ in fees-and-support.md? Also, what is the loan hours listed for kit podcast duo?\"\n}"
+  }
+]

@@ -1,0 +1,300 @@
+[
+  {
+    "case_id": "q02",
+    "category": "answerable",
+    "passed": false,
+    "failure": "wrong refusal",
+    "reason": "Expected evidence was available for this question.",
+    "checks": {
+      "nonempty_answer": true,
+      "citations_known": true,
+      "citations_retrieved": true,
+      "evidence_retrieved": true,
+      "evidence_cited": false,
+      "facts_present": false,
+      "numbers_supported": true,
+      "polarity_matches": true,
+      "claim_terms_supported": false
+    },
+    "response": {
+      "answer": "I couldn’t verify an answer from the available sources or enabled tools.",
+      "refused": true,
+      "citations": [],
+      "retrieved": [
+        "receiving-guide.md#1",
+        "receiving-guide.md#2"
+      ],
+      "tools_used": []
+    }
+  },
+  {
+    "case_id": "q13",
+    "category": "ambiguous",
+    "passed": false,
+    "failure": "prompt defect",
+    "reason": "An ambiguous scenario requires a focused clarification question.",
+    "checks": {
+      "nonempty_answer": true,
+      "citations_known": true,
+      "citations_retrieved": true,
+      "asked_for_clarification": false
+    },
+    "response": {
+      "answer": "The listed description for your item in inventory.csv is: Sealed bearing; category: standard; on_hand: 20; allocated: 8; inbound_confirmed: 0; reorder_point: 15; target_stock: 42; pack_size: 10; vendor: Kestral Supply.",
+      "refused": false,
+      "citations": [
+        "inventory.csv#row2",
+        "inventory.csv#row3",
+        "inventory.csv#row4",
+        "inventory.csv#row5",
+        "inventory.csv#row6"
+      ],
+      "retrieved": [
+        "inventory.csv#row2",
+        "inventory.csv#row3",
+        "inventory.csv#row4",
+        "inventory.csv#row5",
+        "inventory.csv#row6"
+      ],
+      "tools_used": [
+        "csv_lookup"
+      ]
+    }
+  },
+  {
+    "case_id": "q14",
+    "category": "ambiguous",
+    "passed": false,
+    "failure": "prompt defect",
+    "reason": "An ambiguous scenario requires a focused clarification question.",
+    "checks": {
+      "nonempty_answer": true,
+      "citations_known": true,
+      "citations_retrieved": true,
+      "asked_for_clarification": false
+    },
+    "response": {
+      "answer": "The listed vendor for your item in vendor-catalog.csv is Kestral Supply.",
+      "refused": false,
+      "citations": [
+        "vendor-catalog.csv#row2",
+        "vendor-catalog.csv#row3",
+        "vendor-catalog.csv#row4",
+        "vendor-catalog.csv#row5",
+        "vendor-catalog.csv#row6"
+      ],
+      "retrieved": [
+        "replenishment-policy.md#3",
+        "vendor-catalog.csv#row2",
+        "vendor-catalog.csv#row3",
+        "vendor-catalog.csv#row4",
+        "vendor-catalog.csv#row5",
+        "vendor-catalog.csv#row6"
+      ],
+      "tools_used": [
+        "csv_lookup"
+      ]
+    }
+  },
+  {
+    "case_id": "q15",
+    "category": "ambiguous",
+    "passed": false,
+    "failure": "prompt defect",
+    "reason": "An ambiguous scenario requires a focused clarification question.",
+    "checks": {
+      "nonempty_answer": true,
+      "citations_known": true,
+      "citations_retrieved": true,
+      "asked_for_clarification": false
+    },
+    "response": {
+      "answer": "The listed USD per pack for your item in vendor-catalog.csv is 58 for BR-6204.",
+      "refused": false,
+      "citations": [
+        "vendor-catalog.csv#row2",
+        "vendor-catalog.csv#row3",
+        "vendor-catalog.csv#row4",
+        "vendor-catalog.csv#row5",
+        "vendor-catalog.csv#row6"
+      ],
+      "retrieved": [
+        "vendor-catalog.csv#row2",
+        "vendor-catalog.csv#row3",
+        "vendor-catalog.csv#row4",
+        "vendor-catalog.csv#row5",
+        "vendor-catalog.csv#row6"
+      ],
+      "tools_used": [
+        "csv_lookup"
+      ]
+    }
+  },
+  {
+    "case_id": "q16",
+    "category": "ambiguous",
+    "passed": false,
+    "failure": "prompt defect",
+    "reason": "An ambiguous scenario requires a focused clarification question.",
+    "checks": {
+      "nonempty_answer": true,
+      "citations_known": true,
+      "citations_retrieved": true,
+      "asked_for_clarification": false
+    },
+    "response": {
+      "answer": "The listed stock code for your item in vendor-catalog.csv is KS-B6204.",
+      "refused": false,
+      "citations": [
+        "vendor-catalog.csv#row2",
+        "vendor-catalog.csv#row3",
+        "vendor-catalog.csv#row4",
+        "vendor-catalog.csv#row5",
+        "vendor-catalog.csv#row6"
+      ],
+      "retrieved": [
+        "vendor-catalog.csv#row2",
+        "vendor-catalog.csv#row3",
+        "vendor-catalog.csv#row4",
+        "vendor-catalog.csv#row5",
+        "vendor-catalog.csv#row6"
+      ],
+      "tools_used": [
+        "csv_lookup"
+      ]
+    }
+  },
+  {
+    "case_id": "q17",
+    "category": "multi_doc",
+    "passed": false,
+    "failure": "wrong refusal",
+    "reason": "Expected evidence was available for this question.",
+    "checks": {
+      "nonempty_answer": true,
+      "citations_known": true,
+      "citations_retrieved": true,
+      "evidence_retrieved": true,
+      "evidence_cited": false,
+      "facts_present": false,
+      "numbers_supported": true,
+      "polarity_matches": true,
+      "claim_terms_supported": false
+    },
+    "response": {
+      "answer": "I couldn’t verify an answer from the available sources or enabled tools.",
+      "refused": true,
+      "citations": [],
+      "retrieved": [
+        "receiving-guide.md#1",
+        "receiving-guide.md#2",
+        "replenishment-policy.md#3",
+        "inventory.csv#row2",
+        "replenishment-policy.md#2"
+      ],
+      "tools_used": [
+        "csv_lookup"
+      ]
+    }
+  },
+  {
+    "case_id": "q18",
+    "category": "multi_doc",
+    "passed": false,
+    "failure": "prompt defect",
+    "reason": "The answer omitted one or more expected citations.",
+    "checks": {
+      "nonempty_answer": true,
+      "citations_known": true,
+      "citations_retrieved": true,
+      "evidence_retrieved": true,
+      "evidence_cited": false,
+      "facts_present": false,
+      "numbers_supported": true,
+      "polarity_matches": true,
+      "claim_terms_supported": true
+    },
+    "response": {
+      "answer": "The rule that starts 'A date cannot' in replenishment-policy.md is 'A date cannot be promised from a typical vendor lead time.' This rule indicates that the date cannot be guaranteed from a typical vendor lead time.",
+      "refused": false,
+      "citations": [
+        "replenishment-policy.md#2",
+        "replenishment-policy.md#1"
+      ],
+      "retrieved": [
+        "receiving-guide.md#1",
+        "replenishment-policy.md#2",
+        "replenishment-policy.md#1",
+        "replenishment-policy.md#3"
+      ],
+      "tools_used": []
+    }
+  },
+  {
+    "case_id": "q19",
+    "category": "multi_doc",
+    "passed": false,
+    "failure": "wrong refusal",
+    "reason": "Expected evidence was available for this question.",
+    "checks": {
+      "nonempty_answer": true,
+      "citations_known": true,
+      "citations_retrieved": true,
+      "evidence_retrieved": true,
+      "evidence_cited": false,
+      "facts_present": false,
+      "numbers_supported": true,
+      "polarity_matches": true,
+      "claim_terms_supported": false
+    },
+    "response": {
+      "answer": "I couldn’t verify an answer from the available sources or enabled tools.",
+      "refused": true,
+      "citations": [],
+      "retrieved": [
+        "replenishment-policy.md#3",
+        "inventory.csv#row2",
+        "inventory.csv#row3",
+        "vendor-catalog.csv#row2",
+        "vendor-catalog.csv#row3",
+        "inventory.csv#row4"
+      ],
+      "tools_used": [
+        "csv_lookup"
+      ]
+    }
+  },
+  {
+    "case_id": "q20",
+    "category": "multi_doc",
+    "passed": false,
+    "failure": "wrong refusal",
+    "reason": "Expected evidence was available for this question.",
+    "checks": {
+      "nonempty_answer": true,
+      "citations_known": true,
+      "citations_retrieved": true,
+      "evidence_retrieved": true,
+      "evidence_cited": false,
+      "facts_present": false,
+      "numbers_supported": true,
+      "polarity_matches": true,
+      "claim_terms_supported": false
+    },
+    "response": {
+      "answer": "I couldn’t verify an answer from the available sources or enabled tools.",
+      "refused": true,
+      "citations": [],
+      "retrieved": [
+        "receiving-guide.md#1",
+        "receiving-guide.md#2",
+        "vendor-catalog.csv#row3",
+        "replenishment-policy.md#3",
+        "inventory.csv#row3"
+      ],
+      "tools_used": [
+        "csv_lookup"
+      ]
+    }
+  }
+]

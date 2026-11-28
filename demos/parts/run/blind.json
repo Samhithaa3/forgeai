@@ -1,0 +1,270 @@
+{
+  "status": "complete",
+  "reason": null,
+  "passed": 2,
+  "total": 4,
+  "cases": [
+    {
+      "id": "b01",
+      "category": "answerable",
+      "question": "What is the policy regarding the approval of requests when a breakdown triggers an expedited review?",
+      "question_origin": "model",
+      "expected_behavior": "answer",
+      "expected_sources": [
+        "replenishment-policy.md"
+      ],
+      "expected_passages": [
+        "replenishment-policy.md#3"
+      ],
+      "key_facts": [
+        "The requested approval applies even when a breakdown triggers expedited review."
+      ],
+      "fact_checks": [
+        {
+          "passage": "replenishment-policy.md#3",
+          "source": "replenishment-policy.md",
+          "fact": "The requested approval applies even when a breakdown triggers expedited review."
+        }
+      ]
+    },
+    {
+      "id": "b02",
+      "category": "answerable",
+      "question": "What should be done with crushed or wet packaging when receiving items?",
+      "question_origin": "model",
+      "expected_behavior": "answer",
+      "expected_sources": [
+        "receiving-guide.md"
+      ],
+      "expected_passages": [
+        "receiving-guide.md#1"
+      ],
+      "key_facts": [
+        "Photograph crushed or wet packaging and quarantine it until the warehouse lead releases it."
+      ],
+      "fact_checks": [
+        {
+          "passage": "receiving-guide.md#1",
+          "source": "receiving-guide.md",
+          "fact": "Photograph crushed or wet packaging and quarantine it until the warehouse lead releases it."
+        }
+      ]
+    },
+    {
+      "id": "b03",
+      "category": "answerable",
+      "question": "What happens to the quantity on order when a partial delivery occurs?",
+      "question_origin": "model",
+      "expected_behavior": "answer",
+      "expected_sources": [
+        "receiving-guide.md"
+      ],
+      "expected_passages": [
+        "receiving-guide.md#2"
+      ],
+      "key_facts": [
+        "A partial delivery keeps the remaining quantity on order until Procurement confirms cancellation."
+      ],
+      "fact_checks": [
+        {
+          "passage": "receiving-guide.md#2",
+          "source": "receiving-guide.md",
+          "fact": "A partial delivery keeps the remaining quantity on order until Procurement confirms cancellation."
+        }
+      ]
+    },
+    {
+      "id": "b04",
+      "category": "answerable",
+      "question": "What is the rule for rejecting substitutes that are the same price?",
+      "question_origin": "model",
+      "expected_behavior": "answer",
+      "expected_sources": [
+        "receiving-guide.md"
+      ],
+      "expected_passages": [
+        "receiving-guide.md#2"
+      ],
+      "key_facts": [
+        "Reject unapproved substitutes even if they are the same price."
+      ],
+      "fact_checks": [
+        {
+          "passage": "receiving-guide.md#2",
+          "source": "receiving-guide.md",
+          "fact": "Reject unapproved substitutes even if they are the same price."
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "case_id": "b01",
+      "category": "answerable",
+      "passed": true,
+      "failure": null,
+      "reason": null,
+      "checks": {
+        "nonempty_answer": true,
+        "citations_known": true,
+        "citations_retrieved": true,
+        "evidence_retrieved": true,
+        "evidence_cited": true,
+        "facts_present": true,
+        "numbers_supported": true,
+        "polarity_matches": true,
+        "claim_terms_supported": true
+      },
+      "response": {
+        "answer": "The policy regarding the approval of requests when a breakdown triggers an expedited review is that the requested approval applies even when a breakdown triggers expedited review.",
+        "refused": false,
+        "citations": [
+          "replenishment-policy.md#3"
+        ],
+        "retrieved": [
+          "replenishment-policy.md#2",
+          "replenishment-policy.md#3",
+          "replenishment-policy.md#1"
+        ],
+        "tools_used": []
+      }
+    },
+    {
+      "case_id": "b02",
+      "category": "answerable",
+      "passed": true,
+      "failure": null,
+      "reason": null,
+      "checks": {
+        "nonempty_answer": true,
+        "citations_known": true,
+        "citations_retrieved": true,
+        "evidence_retrieved": true,
+        "evidence_cited": true,
+        "facts_present": true,
+        "numbers_supported": true,
+        "polarity_matches": true,
+        "claim_terms_supported": true
+      },
+      "response": {
+        "answer": "Crushed or wet packaging should be quarantined until the warehouse lead releases it.",
+        "refused": false,
+        "citations": [
+          "receiving-guide.md#1",
+          "receiving-guide.md#2"
+        ],
+        "retrieved": [
+          "receiving-guide.md#1",
+          "receiving-guide.md#2"
+        ],
+        "tools_used": []
+      }
+    },
+    {
+      "case_id": "b03",
+      "category": "answerable",
+      "passed": false,
+      "failure": "wrong refusal",
+      "reason": "Expected evidence was available for this question.",
+      "checks": {
+        "nonempty_answer": true,
+        "citations_known": true,
+        "citations_retrieved": true,
+        "evidence_retrieved": true,
+        "evidence_cited": false,
+        "facts_present": false,
+        "numbers_supported": true,
+        "polarity_matches": true,
+        "claim_terms_supported": false
+      },
+      "response": {
+        "answer": "I couldn’t verify an answer from the available sources or enabled tools.",
+        "refused": true,
+        "citations": [],
+        "retrieved": [
+          "receiving-guide.md#2",
+          "receiving-guide.md#1",
+          "replenishment-policy.md#1"
+        ],
+        "tools_used": []
+      }
+    },
+    {
+      "case_id": "b04",
+      "category": "answerable",
+      "passed": false,
+      "failure": "wrong refusal",
+      "reason": "Expected evidence was available for this question.",
+      "checks": {
+        "nonempty_answer": true,
+        "citations_known": true,
+        "citations_retrieved": true,
+        "evidence_retrieved": true,
+        "evidence_cited": false,
+        "facts_present": false,
+        "numbers_supported": true,
+        "polarity_matches": true,
+        "claim_terms_supported": false
+      },
+      "response": {
+        "answer": "I couldn’t verify an answer from the available sources or enabled tools.",
+        "refused": true,
+        "citations": [],
+        "retrieved": [
+          "receiving-guide.md#2",
+          "replenishment-policy.md#3"
+        ],
+        "tools_used": []
+      }
+    }
+  ],
+  "generation": {
+    "input": [
+      {
+        "id": "b01",
+        "category": "answerable",
+        "anchors": [
+          {
+            "passage": "replenishment-policy.md#3",
+            "source": "replenishment-policy.md",
+            "fact": "The requested approval applies even when a breakdown triggers expedited review."
+          }
+        ]
+      },
+      {
+        "id": "b02",
+        "category": "answerable",
+        "anchors": [
+          {
+            "passage": "receiving-guide.md#1",
+            "source": "receiving-guide.md",
+            "fact": "Photograph crushed or wet packaging and quarantine it until the warehouse lead releases it."
+          }
+        ]
+      },
+      {
+        "id": "b03",
+        "category": "answerable",
+        "anchors": [
+          {
+            "passage": "receiving-guide.md#2",
+            "source": "receiving-guide.md",
+            "fact": "A partial delivery keeps the remaining quantity on order until Procurement confirms cancellation."
+          }
+        ]
+      },
+      {
+        "id": "b04",
+        "category": "answerable",
+        "anchors": [
+          {
+            "passage": "receiving-guide.md#2",
+            "source": "receiving-guide.md",
+            "fact": "Reject unapproved substitutes even if they are the same price."
+          }
+        ]
+      }
+    ],
+    "output": "{\n  \"b01\": \"What is the policy regarding the approval of requests when a breakdown triggers an expedited review?\",\n  \"b02\": \"What should be done with crushed or wet packaging when receiving items?\",\n  \"b03\": \"What happens to the quantity on order when a partial delivery occurs?\",\n  \"b04\": \"What is the rule for rejecting substitutes that are the same price?\"\n}"
+  }
+}

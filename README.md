@@ -2,6 +2,17 @@
 
 Give the factory an agent brief and a document folder. It interviews the requester, checks which capabilities the sources support, writes a portable agent definition, generates tests, runs them and applies bounded repairs. The web workbench shows the resulting agent, scorecard and source passages. Every build also works unattended from the command line.
 
+## Demonstration results
+
+| Agent | Baseline | Prompt repair | Numbered evidence repair | Blind check |
+| --- | --- | --- | --- | --- |
+| Campus equipment loans | 7/20 | 6/20 | 10/20 | 2/4 |
+| Workshop spare parts | 8/20 | 8/20 | 11/20 | 2/4 |
+
+The same 20 questions were used at every iteration within each demo. After a prompt-only repair, the next change asked the model to select numbered excerpts. The runner mapped its selections back to source IDs and checked the answer. Both final releases selected this version. The blind check used evidence excluded from the development questions. Prior release snapshots are retained alongside the final artifacts.
+
+For an interview walkthrough, open the workshop example and ask **How many BR-6204 are on hand?** The saved catalogue says 20. Click the inventory citation to inspect the row. In case q08 the baseline refused a supported price question. The final release returned the correct $21 per pack and included extra catalogue citations. The remaining weaknesses include unnecessary citations, unsupported refusals and incomplete answers across documents. Review the [parts report](demos/parts/run/report.md) and [equipment report](demos/equipment/run/report.md) for the case-level outcomes.
+
 ## Run locally
 
 Requires Python 3.9 or newer and a small instruction model served through a chat-completions API. Install the PDF reader with `python3 -m pip install -r requirements.txt` in a virtual environment. The CLI can read text-based PDFs, Markdown, text and CSV. The browser accepts Markdown, text and CSV.

@@ -1,0 +1,114 @@
+{
+  "selected_iteration": 2,
+  "iterations": [
+    {
+      "iteration": 0,
+      "passed": 8,
+      "total": 20,
+      "pass_rate": 0.4,
+      "categories": {
+        "answerable": {
+          "passed": 4,
+          "total": 8
+        },
+        "must_refuse": {
+          "passed": 4,
+          "total": 4
+        },
+        "ambiguous": {
+          "passed": 0,
+          "total": 4
+        },
+        "multi_doc": {
+          "passed": 0,
+          "total": 4
+        }
+      },
+      "failure_counts": {
+        "retrieval miss": 0,
+        "prompt defect": 3,
+        "hallucination": 0,
+        "wrong refusal": 9
+      },
+      "regressions": [],
+      "fixed": [],
+      "previous_passed": null
+    },
+    {
+      "iteration": 1,
+      "passed": 8,
+      "total": 20,
+      "pass_rate": 0.4,
+      "categories": {
+        "answerable": {
+          "passed": 4,
+          "total": 8
+        },
+        "must_refuse": {
+          "passed": 4,
+          "total": 4
+        },
+        "ambiguous": {
+          "passed": 0,
+          "total": 4
+        },
+        "multi_doc": {
+          "passed": 0,
+          "total": 4
+        }
+      },
+      "failure_counts": {
+        "retrieval miss": 0,
+        "prompt defect": 7,
+        "hallucination": 0,
+        "wrong refusal": 5
+      },
+      "regressions": [
+        "q04",
+        "q07"
+      ],
+      "fixed": [
+        "q01",
+        "q08"
+      ],
+      "previous_passed": 8
+    },
+    {
+      "iteration": 2,
+      "passed": 11,
+      "total": 20,
+      "pass_rate": 0.55,
+      "categories": {
+        "answerable": {
+          "passed": 7,
+          "total": 8
+        },
+        "must_refuse": {
+          "passed": 4,
+          "total": 4
+        },
+        "ambiguous": {
+          "passed": 0,
+          "total": 4
+        },
+        "multi_doc": {
+          "passed": 0,
+          "total": 4
+        }
+      },
+      "failure_counts": {
+        "retrieval miss": 0,
+        "prompt defect": 5,
+        "hallucination": 0,
+        "wrong refusal": 4
+      },
+      "regressions": [],
+      "fixed": [
+        "q04",
+        "q05",
+        "q07"
+      ],
+      "previous_passed": 8
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+[
+  {
+    "id": "inventory.csv#row2",
+    "source": "inventory.csv",
+    "kind": "csv",
+    "text": "sku: BR-6204; description: Sealed bearing; category: standard; on_hand: 20; allocated: 8; inbound_confirmed: 0; reorder_point: 15; target_stock: 42; pack_size: 10; vendor: Kestral Supply"
+  },
+  {
+    "id": "inventory.csv#row3",
+    "source": "inventory.csv",
+    "kind": "csv",
+    "text": "sku: BLT-M08; description: Stainless bolt M8; category: standard; on_hand: 60; allocated: 15; inbound_confirmed: 30; reorder_point: 40; target_stock: 100; pack_size: 25; vendor: Kestral Supply"
+  },
+  {
+    "id": "inventory.csv#row4",
+    "source": "inventory.csv",
+    "kind": "csv",
+    "text": "sku: FLT-212; description: Cabinet air filter; category: standard; on_hand: 9; allocated: 7; inbound_confirmed: 12; reorder_point: 10; target_stock: 24; pack_size: 6; vendor: Rivet Industrial"
+  },
+  {
+    "id": "inventory.csv#row5",
+    "source": "inventory.csv",
+    "kind": "csv",
+    "text": "sku: GSK-40; description: Food-line gasket; category: food-contact; on_hand: 26; allocated: 12; inbound_confirmed: 0; reorder_point: 16; target_stock: 38; pack_size: 8; vendor: Millpath Components"
+  },
+  {
+    "id": "inventory.csv#row6",
+    "source": "inventory.csv",
+    "kind": "csv",
+    "text": "sku: FUS-30; description: 30 A cabinet fuse; category: electrical; on_hand: 6; allocated: 5; inbound_confirmed: 0; reorder_point: 4; target_stock: 12; pack_size: 5; vendor: Rivet Industrial"
+  },
+  {
+    "id": "inventory.csv#row7",
+    "source": "inventory.csv",
+    "kind": "csv",
+    "text": "sku: LUB-22; description: Food-grade lubricant; category: food-contact; on_hand: 4; allocated: 1; inbound_confirmed: 0; reorder_point: 3; target_stock: 12; pack_size: 4; vendor: Millpath Components"
+  },
+  {
+    "id": "inventory.csv#row8",
+    "source": "inventory.csv",
+    "kind": "csv",
+    "text": "sku: SEN-15; description: Guard position sensor; category: safety-critical; on_hand: 2; allocated: 1; inbound_confirmed: 0; reorder_point: 2; target_stock: 5; pack_size: 1; vendor: Rivet Industrial"
+  },
+  {
+    "id": "inventory.csv#row9",
+    "source": "inventory.csv",
+    "kind": "csv",
+    "text": "sku: PPE-G; description: Grip gloves; category: standard; on_hand: 120; allocated: 24; inbound_confirmed: 0; reorder_point: 50; target_stock: 120; pack_size: 12; vendor: Kestral Supply"
+  },
+  {
+    "id": "receiving-guide.md#1",
+    "source": "receiving-guide.md",
+    "text": "# Receiving and exceptions guide\nEffective 2026-09-01.\n\n## Receiving checks\nWarehouse staff verify SKU, lot and pack count against the purchase order. Photograph crushed or wet packaging and quarantine it until the warehouse lead releases it. Quarantined quantities do not count as available stock. For food-contact items, verify the lot and declaration before releasing the item to production. For safety-critical items, attach the supplier inspection certificate and hold the item for the safety engineer. Inbound marked as unconfirmed must not enter the replenishment calculation."
+  },
+  {
+    "id": "receiving-guide.md#2",
+    "source": "receiving-guide.md",
+    "text": "item for the safety engineer. Inbound marked as unconfirmed must not enter the replenishment calculation.\n\n## Discrepancies\nReport shortages and wrong SKUs to receiving@calder.example and record the purchase order number. A partial delivery keeps the remaining quantity on order until Procurement confirms cancellation. Reject unapproved substitutes even if they are the same price. Only Procurement can approve a credit or cancel a purchase order.\n\n## Service routing\nFor an urgent physical stock shortfall, contact the shift lead at ext. 203. Use procurement@calder.example for supplier changes and courier authorization. Any suspected false certificate is escalated to Procurement and the quality lead, and the stock stays quarantined."
+  },
+  {
+    "id": "replenishment-policy.md#1",
+    "source": "replenishment-policy.md",
+    "text": "# Calder Workshop replenishment policy\nEffective 2026-09-01. Inventory is a recorded snapshot and must be verified before purchasing.\n\n## Stock and quantities\nAvailable stock is on-hand less allocated. Projected stock adds confirmed inbound units to available stock. Trigger replenishment when projected stock is at or below the reorder point. Order enough full packs to raise projected stock to at least target stock. A deficit in physically available units for an urgent job goes to the shift lead, even if inbound stock keeps projected stock above the reorder point. A date cannot be promised from a typical vendor lead time."
+  },
+  {
+    "id": "replenishment-policy.md#2",
+    "source": "replenishment-policy.md",
+    "text": "keeps projected stock above the reorder point. A date cannot be promised from a typical vendor lead time.\n\n## Purchase value and approvals\nApproval is based on the combined pack-line subtotal, before freight and tax. Orders under $500 require a shift lead, orders from $500 through $1,999.99 require the maintenance manager, and orders at $2,000 or more require Procurement. Never split orders to stay below a threshold. Electrical parts also require electrical lead sign-off regardless of value. Safety-critical parts also require safety engineer sign-off. The requested approval applies even when a breakdown triggers expedited review."
+  },
+  {
+    "id": "replenishment-policy.md#3",
+    "source": "replenishment-policy.md",
+    "text": "safety engineer sign-off. The requested approval applies even when a breakdown triggers expedited review.\n\n## Supplier and substitute exceptions\nBuy catalog SKUs from their listed vendor. An off-catalog substitution needs Procurement review and engineering sign-off. Food-contact parts also require quality lead sign-off and a current food-contact declaration on file before purchase. The workshop may use emergency courier service only when the shift lead records a line-down incident and Procurement authorizes the additional freight. Standard lead times are catalog estimates in business days beginning after approval."
+  },
+  {
+    "id": "vendor-catalog.csv#row2",
+    "source": "vendor-catalog.csv",
+    "kind": "csv",
+    "text": "sku: BR-6204; vendor: Kestral Supply; usd_per_pack: 58; standard_business_days: 3; stock_code: KS-B6204"
+  },
+  {
+    "id": "vendor-catalog.csv#row3",
+    "source": "vendor-catalog.csv",
+    "kind": "csv",
+    "text": "sku: BLT-M08; vendor: Kestral Supply; usd_per_pack: 21; standard_business_days: 3; stock_code: KS-M8"
+  },
+  {
+    "id": "vendor-catalog.csv#row4",
+    "source": "vendor-catalog.csv",
+    "kind": "csv",
+    "text": "sku: FLT-212; vendor: Rivet Industrial; usd_per_pack: 72; standard_business_days: 5; stock_code: RI-212"
+  },
+  {
+    "id": "vendor-catalog.csv#row5",
+    "source": "vendor-catalog.csv",
+    "kind": "csv",
+    "text": "sku: GSK-40; vendor: Millpath Components; usd_per_pack: 116; standard_business_days: 7; stock_code: MC-40"
+  },
+  {
+    "id": "vendor-catalog.csv#row6",
+    "source": "vendor-catalog.csv",
+    "kind": "csv",
+    "text": "sku: FUS-30; vendor: Rivet Industrial; usd_per_pack: 63; standard_business_days: 5; stock_code: RI-F30"
+  },
+  {
+    "id": "vendor-catalog.csv#row7",
+    "source": "vendor-catalog.csv",
+    "kind": "csv",
+    "text": "sku: LUB-22; vendor: Millpath Components; usd_per_pack: 140; standard_business_days: 7; stock_code: MC-L22"
+  },
+  {
+    "id": "vendor-catalog.csv#row8",
+    "source": "vendor-catalog.csv",
+    "kind": "csv",
+    "text": "sku: SEN-15; vendor: Rivet Industrial; usd_per_pack: 365; standard_business_days: 5; stock_code: RI-15"
+  },
+  {
+    "id": "vendor-catalog.csv#row9",
+    "source": "vendor-catalog.csv",
+    "kind": "csv",
+    "text": "sku: PPE-G; vendor: Kestral Supply; usd_per_pack: 42; standard_business_days: 3; stock_code: KS-G12"
+  }
+]

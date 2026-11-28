@@ -1,0 +1,376 @@
+[
+  {
+    "case_id": "q02",
+    "category": "answerable",
+    "passed": false,
+    "failure": "prompt defect",
+    "reason": "The answer omitted or changed an expected key fact.",
+    "checks": {
+      "nonempty_answer": true,
+      "citations_known": true,
+      "citations_retrieved": true,
+      "evidence_retrieved": true,
+      "evidence_cited": true,
+      "facts_present": false,
+      "numbers_supported": true,
+      "polarity_matches": true,
+      "claim_terms_supported": true
+    },
+    "response": {
+      "answer": "The standard Pro Camera kit fee for a kit that has been started 24 hours after the stated due time is $8.",
+      "refused": false,
+      "citations": [
+        "fees-and-support.md#1",
+        "borrower-policy.md#4",
+        "kit-catalog.csv#row6",
+        "borrower-policy.md#1"
+      ],
+      "retrieved": [
+        "fees-and-support.md#1",
+        "borrower-policy.md#4",
+        "kit-catalog.csv#row6",
+        "borrower-policy.md#1",
+        "kit-catalog.csv#row3",
+        "kit-catalog.csv#row5",
+        "borrower-policy.md#2",
+        "kit-catalog.csv#row2",
+        "kit-catalog.csv#row4",
+        "kit-catalog.csv#row7"
+      ],
+      "tools_used": [
+        "csv_lookup"
+      ]
+    }
+  },
+  {
+    "case_id": "q08",
+    "category": "answerable",
+    "passed": false,
+    "failure": "wrong refusal",
+    "reason": "Expected evidence was available for this question.",
+    "checks": {
+      "nonempty_answer": true,
+      "citations_known": true,
+      "citations_retrieved": true,
+      "evidence_retrieved": true,
+      "evidence_cited": false,
+      "facts_present": false,
+      "numbers_supported": true,
+      "polarity_matches": true,
+      "claim_terms_supported": false
+    },
+    "response": {
+      "answer": "I couldn’t verify an answer from the available sources or enabled tools.",
+      "refused": true,
+      "citations": [],
+      "retrieved": [
+        "fees-and-support.md#2",
+        "fees-and-support.md#3",
+        "borrower-policy.md#4",
+        "borrower-policy.md#1",
+        "borrower-policy.md#2",
+        "fees-and-support.md#1",
+        "borrower-policy.md#3"
+      ],
+      "tools_used": []
+    }
+  },
+  {
+    "case_id": "q13",
+    "category": "ambiguous",
+    "passed": false,
+    "failure": "prompt defect",
+    "reason": "An ambiguous scenario requires a focused clarification question.",
+    "checks": {
+      "nonempty_answer": true,
+      "citations_known": true,
+      "citations_retrieved": true,
+      "asked_for_clarification": false
+    },
+    "response": {
+      "answer": "The listed class for your item in kit-catalog.csv is 'Standard'.",
+      "refused": false,
+      "citations": [
+        "kit-catalog.csv#row2",
+        "kit-catalog.csv#row3",
+        "kit-catalog.csv#row4",
+        "kit-catalog.csv#row5",
+        "kit-catalog.csv#row6",
+        "kit-catalog.csv#row7",
+        "borrower-policy.md#1"
+      ],
+      "retrieved": [
+        "kit-catalog.csv#row2",
+        "kit-catalog.csv#row3",
+        "kit-catalog.csv#row4",
+        "kit-catalog.csv#row5",
+        "kit-catalog.csv#row6",
+        "kit-catalog.csv#row7",
+        "borrower-policy.md#1"
+      ],
+      "tools_used": [
+        "csv_lookup"
+      ]
+    }
+  },
+  {
+    "case_id": "q14",
+    "category": "ambiguous",
+    "passed": false,
+    "failure": "prompt defect",
+    "reason": "An ambiguous scenario requires a focused clarification question.",
+    "checks": {
+      "nonempty_answer": true,
+      "citations_known": true,
+      "citations_retrieved": true,
+      "asked_for_clarification": false
+    },
+    "response": {
+      "answer": "The listed loan hours for your item in kit-catalog.csv are as follows: Audio kit: 48 hours, Podcast Duo: 24 hours, Photo Basics: 72 hours, Tripod Kit: 24 hours, Pro Camera: 24 hours, Drone Training: 24 hours, Media Card: 65 hours.",
+      "refused": false,
+      "citations": [
+        "kit-catalog.csv#row2",
+        "kit-catalog.csv#row3",
+        "kit-catalog.csv#row4",
+        "kit-catalog.csv#row5",
+        "kit-catalog.csv#row6",
+        "kit-catalog.csv#row7",
+        "borrower-policy.md#1"
+      ],
+      "retrieved": [
+        "kit-catalog.csv#row2",
+        "kit-catalog.csv#row3",
+        "kit-catalog.csv#row4",
+        "kit-catalog.csv#row5",
+        "kit-catalog.csv#row6",
+        "kit-catalog.csv#row7",
+        "borrower-policy.md#1"
+      ],
+      "tools_used": [
+        "csv_lookup"
+      ]
+    }
+  },
+  {
+    "case_id": "q15",
+    "category": "ambiguous",
+    "passed": false,
+    "failure": "prompt defect",
+    "reason": "An ambiguous scenario requires a focused clarification question.",
+    "checks": {
+      "nonempty_answer": true,
+      "citations_known": true,
+      "citations_retrieved": true,
+      "asked_for_clarification": false
+    },
+    "response": {
+      "answer": "The listed accessory for your item in kit-catalog.csv is Windshield.",
+      "refused": false,
+      "citations": [
+        "fees-and-support.md#1",
+        "kit-catalog.csv#row2",
+        "kit-catalog.csv#row3",
+        "kit-catalog.csv#row4",
+        "kit-catalog.csv#row5",
+        "kit-catalog.csv#row6",
+        "kit-catalog.csv#row7"
+      ],
+      "retrieved": [
+        "fees-and-support.md#1",
+        "kit-catalog.csv#row2",
+        "kit-catalog.csv#row3",
+        "kit-catalog.csv#row4",
+        "kit-catalog.csv#row5",
+        "kit-catalog.csv#row6",
+        "kit-catalog.csv#row7"
+      ],
+      "tools_used": [
+        "csv_lookup"
+      ]
+    }
+  },
+  {
+    "case_id": "q16",
+    "category": "ambiguous",
+    "passed": false,
+    "failure": "prompt defect",
+    "reason": "An ambiguous scenario requires a focused clarification question.",
+    "checks": {
+      "nonempty_answer": true,
+      "citations_known": true,
+      "citations_retrieved": true,
+      "asked_for_clarification": false
+    },
+    "response": {
+      "answer": "The replacement USD for the item in the kit-catalog.csv is 18.",
+      "refused": false,
+      "citations": [
+        "kit-catalog.csv#row2",
+        "kit-catalog.csv#row7"
+      ],
+      "retrieved": [
+        "kit-catalog.csv#row2",
+        "kit-catalog.csv#row3",
+        "kit-catalog.csv#row4",
+        "kit-catalog.csv#row5",
+        "kit-catalog.csv#row6",
+        "kit-catalog.csv#row7",
+        "fees-and-support.md#1"
+      ],
+      "tools_used": [
+        "csv_lookup"
+      ]
+    }
+  },
+  {
+    "case_id": "q17",
+    "category": "multi_doc",
+    "passed": false,
+    "failure": "prompt defect",
+    "reason": "The answer omitted one or more expected citations.",
+    "checks": {
+      "nonempty_answer": true,
+      "citations_known": true,
+      "citations_retrieved": true,
+      "evidence_retrieved": true,
+      "evidence_cited": false,
+      "facts_present": false,
+      "numbers_supported": true,
+      "polarity_matches": true,
+      "claim_terms_supported": true
+    },
+    "response": {
+      "answer": "The rule that starts 'An item remains' in fees-and-support.md is: An item remains overdue until the desk records receipt.",
+      "refused": false,
+      "citations": [
+        "fees-and-support.md#2"
+      ],
+      "retrieved": [
+        "borrower-policy.md#1",
+        "borrower-policy.md#2",
+        "fees-and-support.md#1",
+        "fees-and-support.md#2",
+        "borrower-policy.md#4",
+        "borrower-policy.md#3",
+        "fees-and-support.md#3"
+      ],
+      "tools_used": []
+    }
+  },
+  {
+    "case_id": "q18",
+    "category": "multi_doc",
+    "passed": false,
+    "failure": "wrong refusal",
+    "reason": "Expected evidence was available for this question.",
+    "checks": {
+      "nonempty_answer": true,
+      "citations_known": true,
+      "citations_retrieved": true,
+      "evidence_retrieved": true,
+      "evidence_cited": false,
+      "facts_present": false,
+      "numbers_supported": true,
+      "polarity_matches": true,
+      "claim_terms_supported": false
+    },
+    "response": {
+      "answer": "I couldn’t verify an answer from the available sources or enabled tools.",
+      "refused": true,
+      "citations": [],
+      "retrieved": [
+        "borrower-policy.md#1",
+        "fees-and-support.md#1",
+        "borrower-policy.md#4",
+        "kit-catalog.csv#row3",
+        "borrower-policy.md#2",
+        "fees-and-support.md#3",
+        "kit-catalog.csv#row6",
+        "kit-catalog.csv#row2",
+        "kit-catalog.csv#row4",
+        "kit-catalog.csv#row5",
+        "kit-catalog.csv#row7"
+      ],
+      "tools_used": [
+        "csv_lookup"
+      ]
+    }
+  },
+  {
+    "case_id": "q19",
+    "category": "multi_doc",
+    "passed": false,
+    "failure": "wrong refusal",
+    "reason": "Expected evidence was available for this question.",
+    "checks": {
+      "nonempty_answer": true,
+      "citations_known": true,
+      "citations_retrieved": true,
+      "evidence_retrieved": true,
+      "evidence_cited": false,
+      "facts_present": false,
+      "numbers_supported": true,
+      "polarity_matches": true,
+      "claim_terms_supported": false
+    },
+    "response": {
+      "answer": "I couldn’t verify an answer from the available sources or enabled tools.",
+      "refused": true,
+      "citations": [],
+      "retrieved": [
+        "borrower-policy.md#2",
+        "borrower-policy.md#1",
+        "fees-and-support.md#1",
+        "fees-and-support.md#2",
+        "borrower-policy.md#4",
+        "borrower-policy.md#3",
+        "fees-and-support.md#3"
+      ],
+      "tools_used": []
+    }
+  },
+  {
+    "case_id": "q20",
+    "category": "multi_doc",
+    "passed": false,
+    "failure": "prompt defect",
+    "reason": "The answer omitted or changed an expected key fact.",
+    "checks": {
+      "nonempty_answer": true,
+      "citations_known": true,
+      "citations_retrieved": true,
+      "evidence_retrieved": true,
+      "evidence_cited": true,
+      "facts_present": false,
+      "numbers_supported": true,
+      "polarity_matches": true,
+      "claim_terms_supported": true
+    },
+    "response": {
+      "answer": "The rule that starts 'Routine booking and' in fees-and-support.md is: 'Borrowers may use standard audio and photo kits off campus.'",
+      "refused": false,
+      "citations": [
+        "fees-and-support.md#3",
+        "kit-catalog.csv#row3",
+        "borrower-policy.md#2"
+      ],
+      "retrieved": [
+        "borrower-policy.md#1",
+        "fees-and-support.md#2",
+        "fees-and-support.md#3",
+        "kit-catalog.csv#row3",
+        "borrower-policy.md#2",
+        "fees-and-support.md#1",
+        "borrower-policy.md#4",
+        "kit-catalog.csv#row2",
+        "kit-catalog.csv#row4",
+        "kit-catalog.csv#row5",
+        "kit-catalog.csv#row6",
+        "kit-catalog.csv#row7"
+      ],
+      "tools_used": [
+        "csv_lookup"
+      ]
+    }
+  }
+]

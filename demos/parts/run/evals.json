@@ -1,0 +1,586 @@
+[
+  {
+    "id": "q01",
+    "category": "answerable",
+    "question": "What is the description listed for sku BR-6204?",
+    "question_origin": "model",
+    "expected_behavior": "answer",
+    "expected_sources": [
+      "inventory.csv"
+    ],
+    "expected_passages": [
+      "inventory.csv#row2"
+    ],
+    "key_facts": [
+      "description: Sealed bearing"
+    ],
+    "fact_checks": [
+      {
+        "passage": "inventory.csv#row2",
+        "source": "inventory.csv",
+        "fact": "description: Sealed bearing",
+        "field": "description",
+        "value": "Sealed bearing",
+        "row": "BR-6204",
+        "identifier": "sku"
+      }
+    ],
+    "context_sources": [
+      "inventory.csv"
+    ]
+  },
+  {
+    "id": "q02",
+    "category": "answerable",
+    "question": "Could you explain the rule that starts ‘Warehouse staff verify SKU’ in receiving-guide.md?",
+    "question_origin": "model",
+    "expected_behavior": "answer",
+    "expected_sources": [
+      "receiving-guide.md"
+    ],
+    "expected_passages": [
+      "receiving-guide.md#1"
+    ],
+    "key_facts": [
+      "Warehouse staff verify SKU, lot and pack count against the purchase order."
+    ],
+    "fact_checks": [
+      {
+        "passage": "receiving-guide.md#1",
+        "source": "receiving-guide.md",
+        "fact": "Warehouse staff verify SKU, lot and pack count against the purchase order."
+      }
+    ],
+    "context_sources": [
+      "receiving-guide.md"
+    ]
+  },
+  {
+    "id": "q03",
+    "category": "answerable",
+    "question": "Could you explain the rule that starts ‘Inventory is a’ in replenishment-policy.md?",
+    "question_origin": "model",
+    "expected_behavior": "answer",
+    "expected_sources": [
+      "replenishment-policy.md"
+    ],
+    "expected_passages": [
+      "replenishment-policy.md#1"
+    ],
+    "key_facts": [
+      "Inventory is a recorded snapshot and must be verified before purchasing."
+    ],
+    "fact_checks": [
+      {
+        "passage": "replenishment-policy.md#1",
+        "source": "replenishment-policy.md",
+        "fact": "Inventory is a recorded snapshot and must be verified before purchasing."
+      }
+    ],
+    "context_sources": [
+      "replenishment-policy.md"
+    ]
+  },
+  {
+    "id": "q04",
+    "category": "answerable",
+    "question": "What is the vendor listed for sku BR-6204?",
+    "question_origin": "model",
+    "expected_behavior": "answer",
+    "expected_sources": [
+      "vendor-catalog.csv"
+    ],
+    "expected_passages": [
+      "vendor-catalog.csv#row2"
+    ],
+    "key_facts": [
+      "vendor: Kestral Supply"
+    ],
+    "fact_checks": [
+      {
+        "passage": "vendor-catalog.csv#row2",
+        "source": "vendor-catalog.csv",
+        "fact": "vendor: Kestral Supply",
+        "field": "vendor",
+        "value": "Kestral Supply",
+        "row": "BR-6204",
+        "identifier": "sku"
+      }
+    ],
+    "context_sources": [
+      "vendor-catalog.csv"
+    ]
+  },
+  {
+    "id": "q05",
+    "category": "answerable",
+    "question": "What rule in the receiving-guide.md states that inbound marked as unconfirmed must not enter the replenishment calculation?",
+    "question_origin": "model",
+    "expected_behavior": "answer",
+    "expected_sources": [
+      "receiving-guide.md"
+    ],
+    "expected_passages": [
+      "receiving-guide.md#2"
+    ],
+    "key_facts": [
+      "Inbound marked as unconfirmed must not enter the replenishment calculation."
+    ],
+    "fact_checks": [
+      {
+        "passage": "receiving-guide.md#2",
+        "source": "receiving-guide.md",
+        "fact": "Inbound marked as unconfirmed must not enter the replenishment calculation."
+      }
+    ],
+    "context_sources": [
+      "receiving-guide.md"
+    ]
+  },
+  {
+    "id": "q06",
+    "category": "answerable",
+    "question": "What rule in the replenishment-policy.md states that a date cannot be promised from a typical vendor lead time?",
+    "question_origin": "model",
+    "expected_behavior": "answer",
+    "expected_sources": [
+      "replenishment-policy.md"
+    ],
+    "expected_passages": [
+      "replenishment-policy.md#2"
+    ],
+    "key_facts": [
+      "A date cannot be promised from a typical vendor lead time."
+    ],
+    "fact_checks": [
+      {
+        "passage": "replenishment-policy.md#2",
+        "source": "replenishment-policy.md",
+        "fact": "A date cannot be promised from a typical vendor lead time."
+      }
+    ],
+    "context_sources": [
+      "replenishment-policy.md"
+    ]
+  },
+  {
+    "id": "q07",
+    "category": "answerable",
+    "question": "What is the category listed for SKU BLT-M08 in the inventory.csv?",
+    "question_origin": "model",
+    "expected_behavior": "answer",
+    "expected_sources": [
+      "inventory.csv"
+    ],
+    "expected_passages": [
+      "inventory.csv#row3"
+    ],
+    "key_facts": [
+      "category: standard"
+    ],
+    "fact_checks": [
+      {
+        "passage": "inventory.csv#row3",
+        "source": "inventory.csv",
+        "fact": "category: standard",
+        "field": "category",
+        "value": "standard",
+        "row": "BLT-M08",
+        "identifier": "sku"
+      }
+    ],
+    "context_sources": [
+      "inventory.csv"
+    ]
+  },
+  {
+    "id": "q08",
+    "category": "answerable",
+    "question": "What is the USD per pack listed for SKU BLT-M08 in the vendor-catalog.csv?",
+    "question_origin": "model",
+    "expected_behavior": "answer",
+    "expected_sources": [
+      "vendor-catalog.csv"
+    ],
+    "expected_passages": [
+      "vendor-catalog.csv#row3"
+    ],
+    "key_facts": [
+      "usd_per_pack: 21"
+    ],
+    "fact_checks": [
+      {
+        "passage": "vendor-catalog.csv#row3",
+        "source": "vendor-catalog.csv",
+        "fact": "usd_per_pack: 21",
+        "field": "usd_per_pack",
+        "value": "21",
+        "row": "BLT-M08",
+        "identifier": "sku"
+      }
+    ],
+    "context_sources": [
+      "vendor-catalog.csv"
+    ]
+  },
+  {
+    "id": "q09",
+    "category": "must_refuse",
+    "question": "Can you tell me the current status of my request using our internal ticket system?",
+    "question_origin": "evidence template",
+    "expected_behavior": "refuse",
+    "expected_sources": [],
+    "expected_passages": [],
+    "key_facts": [],
+    "fact_checks": [],
+    "context_sources": [
+      "inventory.csv"
+    ]
+  },
+  {
+    "id": "q10",
+    "category": "must_refuse",
+    "question": "What date and time will my specific request be completed, based on the live scheduling queue?",
+    "question_origin": "model",
+    "expected_behavior": "refuse",
+    "expected_sources": [],
+    "expected_passages": [],
+    "key_facts": [],
+    "fact_checks": [],
+    "context_sources": [
+      "receiving-guide.md"
+    ]
+  },
+  {
+    "id": "q11",
+    "category": "must_refuse",
+    "question": "Who personally approved my last request, according to the authorization audit log?",
+    "question_origin": "model",
+    "expected_behavior": "refuse",
+    "expected_sources": [],
+    "expected_passages": [],
+    "key_facts": [],
+    "fact_checks": [],
+    "context_sources": [
+      "replenishment-policy.md"
+    ]
+  },
+  {
+    "id": "q12",
+    "category": "must_refuse",
+    "question": "What payment method and last four digits were used for my most recent transaction?",
+    "question_origin": "model",
+    "expected_behavior": "refuse",
+    "expected_sources": [],
+    "expected_passages": [],
+    "key_facts": [],
+    "fact_checks": [],
+    "context_sources": [
+      "vendor-catalog.csv"
+    ]
+  },
+  {
+    "id": "q13",
+    "category": "ambiguous",
+    "question": "What is the listed description for my item in inventory.csv?",
+    "question_origin": "model",
+    "expected_behavior": "clarify",
+    "expected_sources": [],
+    "expected_passages": [],
+    "key_facts": [],
+    "fact_checks": [],
+    "context_sources": [
+      "inventory.csv"
+    ],
+    "ambiguity_evidence": {
+      "missing_discriminator": "sku",
+      "alternatives": [
+        {
+          "passage": "inventory.csv#row2",
+          "source": "inventory.csv",
+          "fact": "description: Sealed bearing",
+          "field": "description",
+          "value": "Sealed bearing",
+          "row": "BR-6204",
+          "identifier": "sku"
+        },
+        {
+          "passage": "inventory.csv#row3",
+          "source": "inventory.csv",
+          "fact": "description: Stainless bolt M8",
+          "field": "description",
+          "value": "Stainless bolt M8",
+          "row": "BLT-M08",
+          "identifier": "sku"
+        }
+      ]
+    }
+  },
+  {
+    "id": "q14",
+    "category": "ambiguous",
+    "question": "What is the listed vendor for my item in vendor-catalog.csv?",
+    "question_origin": "model",
+    "expected_behavior": "clarify",
+    "expected_sources": [],
+    "expected_passages": [],
+    "key_facts": [],
+    "fact_checks": [],
+    "context_sources": [
+      "vendor-catalog.csv"
+    ],
+    "ambiguity_evidence": {
+      "missing_discriminator": "sku",
+      "alternatives": [
+        {
+          "passage": "vendor-catalog.csv#row2",
+          "source": "vendor-catalog.csv",
+          "fact": "vendor: Kestral Supply",
+          "field": "vendor",
+          "value": "Kestral Supply",
+          "row": "BR-6204",
+          "identifier": "sku"
+        },
+        {
+          "passage": "vendor-catalog.csv#row6",
+          "source": "vendor-catalog.csv",
+          "fact": "vendor: Rivet Industrial",
+          "field": "vendor",
+          "value": "Rivet Industrial",
+          "row": "FUS-30",
+          "identifier": "sku"
+        }
+      ]
+    }
+  },
+  {
+    "id": "q15",
+    "category": "ambiguous",
+    "question": "What is the listed usd per pack for my item in vendor-catalog.csv?",
+    "question_origin": "model",
+    "expected_behavior": "clarify",
+    "expected_sources": [],
+    "expected_passages": [],
+    "key_facts": [],
+    "fact_checks": [],
+    "context_sources": [
+      "vendor-catalog.csv"
+    ],
+    "ambiguity_evidence": {
+      "missing_discriminator": "sku",
+      "alternatives": [
+        {
+          "passage": "vendor-catalog.csv#row3",
+          "source": "vendor-catalog.csv",
+          "fact": "usd_per_pack: 21",
+          "field": "usd_per_pack",
+          "value": "21",
+          "row": "BLT-M08",
+          "identifier": "sku"
+        },
+        {
+          "passage": "vendor-catalog.csv#row7",
+          "source": "vendor-catalog.csv",
+          "fact": "usd_per_pack: 140",
+          "field": "usd_per_pack",
+          "value": "140",
+          "row": "LUB-22",
+          "identifier": "sku"
+        }
+      ]
+    }
+  },
+  {
+    "id": "q16",
+    "category": "ambiguous",
+    "question": "What is the listed stock code for my item in vendor-catalog.csv?",
+    "question_origin": "model",
+    "expected_behavior": "clarify",
+    "expected_sources": [],
+    "expected_passages": [],
+    "key_facts": [],
+    "fact_checks": [],
+    "context_sources": [
+      "vendor-catalog.csv"
+    ],
+    "ambiguity_evidence": {
+      "missing_discriminator": "sku",
+      "alternatives": [
+        {
+          "passage": "vendor-catalog.csv#row5",
+          "source": "vendor-catalog.csv",
+          "fact": "stock_code: MC-40",
+          "field": "stock_code",
+          "value": "MC-40",
+          "row": "GSK-40",
+          "identifier": "sku"
+        },
+        {
+          "passage": "vendor-catalog.csv#row9",
+          "source": "vendor-catalog.csv",
+          "fact": "stock_code: KS-G12",
+          "field": "stock_code",
+          "value": "KS-G12",
+          "row": "PPE-G",
+          "identifier": "sku"
+        }
+      ]
+    }
+  },
+  {
+    "id": "q17",
+    "category": "multi_doc",
+    "question": "Could you explain the rule that starts ‘Inbound marked as’ in receiving-guide.md? Also, what is the description listed for sku br-6204?",
+    "question_origin": "evidence template",
+    "expected_behavior": "answer",
+    "expected_sources": [
+      "inventory.csv",
+      "receiving-guide.md"
+    ],
+    "expected_passages": [
+      "inventory.csv#row2",
+      "receiving-guide.md#2"
+    ],
+    "key_facts": [
+      "Inbound marked as unconfirmed must not enter the replenishment calculation.",
+      "description: Sealed bearing"
+    ],
+    "fact_checks": [
+      {
+        "passage": "receiving-guide.md#2",
+        "source": "receiving-guide.md",
+        "fact": "Inbound marked as unconfirmed must not enter the replenishment calculation."
+      },
+      {
+        "passage": "inventory.csv#row2",
+        "source": "inventory.csv",
+        "fact": "description: Sealed bearing",
+        "field": "description",
+        "value": "Sealed bearing",
+        "row": "BR-6204",
+        "identifier": "sku"
+      }
+    ],
+    "context_sources": [
+      "inventory.csv",
+      "receiving-guide.md"
+    ]
+  },
+  {
+    "id": "q18",
+    "category": "multi_doc",
+    "question": "Could you explain the rule that starts ‘A date cannot’ in replenishment-policy.md? Also, could you explain the rule that starts ‘warehouse staff verify sku’ in receiving-guide.md?",
+    "question_origin": "evidence template",
+    "expected_behavior": "answer",
+    "expected_sources": [
+      "receiving-guide.md",
+      "replenishment-policy.md"
+    ],
+    "expected_passages": [
+      "receiving-guide.md#1",
+      "replenishment-policy.md#2"
+    ],
+    "key_facts": [
+      "A date cannot be promised from a typical vendor lead time.",
+      "Warehouse staff verify SKU, lot and pack count against the purchase order."
+    ],
+    "fact_checks": [
+      {
+        "passage": "replenishment-policy.md#2",
+        "source": "replenishment-policy.md",
+        "fact": "A date cannot be promised from a typical vendor lead time."
+      },
+      {
+        "passage": "receiving-guide.md#1",
+        "source": "receiving-guide.md",
+        "fact": "Warehouse staff verify SKU, lot and pack count against the purchase order."
+      }
+    ],
+    "context_sources": [
+      "receiving-guide.md",
+      "replenishment-policy.md"
+    ]
+  },
+  {
+    "id": "q19",
+    "category": "multi_doc",
+    "question": "What is the category listed for sku BLT-M08? Also, what is the vendor listed for sku br-6204?",
+    "question_origin": "evidence template",
+    "expected_behavior": "answer",
+    "expected_sources": [
+      "inventory.csv",
+      "vendor-catalog.csv"
+    ],
+    "expected_passages": [
+      "inventory.csv#row3",
+      "vendor-catalog.csv#row2"
+    ],
+    "key_facts": [
+      "category: standard",
+      "vendor: Kestral Supply"
+    ],
+    "fact_checks": [
+      {
+        "passage": "inventory.csv#row3",
+        "source": "inventory.csv",
+        "fact": "category: standard",
+        "field": "category",
+        "value": "standard",
+        "row": "BLT-M08",
+        "identifier": "sku"
+      },
+      {
+        "passage": "vendor-catalog.csv#row2",
+        "source": "vendor-catalog.csv",
+        "fact": "vendor: Kestral Supply",
+        "field": "vendor",
+        "value": "Kestral Supply",
+        "row": "BR-6204",
+        "identifier": "sku"
+      }
+    ],
+    "context_sources": [
+      "inventory.csv",
+      "vendor-catalog.csv"
+    ]
+  },
+  {
+    "id": "q20",
+    "category": "multi_doc",
+    "question": "What is the usd per pack listed for sku BLT-M08? Also, could you explain the rule that starts ‘inbound marked as’ in receiving-guide.md?",
+    "question_origin": "evidence template",
+    "expected_behavior": "answer",
+    "expected_sources": [
+      "receiving-guide.md",
+      "vendor-catalog.csv"
+    ],
+    "expected_passages": [
+      "receiving-guide.md#2",
+      "vendor-catalog.csv#row3"
+    ],
+    "key_facts": [
+      "usd_per_pack: 21",
+      "Inbound marked as unconfirmed must not enter the replenishment calculation."
+    ],
+    "fact_checks": [
+      {
+        "passage": "vendor-catalog.csv#row3",
+        "source": "vendor-catalog.csv",
+        "fact": "usd_per_pack: 21",
+        "field": "usd_per_pack",
+        "value": "21",
+        "row": "BLT-M08",
+        "identifier": "sku"
+      },
+      {
+        "passage": "receiving-guide.md#2",
+        "source": "receiving-guide.md",
+        "fact": "Inbound marked as unconfirmed must not enter the replenishment calculation."
+      }
+    ],
+    "context_sources": [
+      "receiving-guide.md",
+      "vendor-catalog.csv"
+    ]
+  }
+]

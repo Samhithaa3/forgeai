@@ -1,0 +1,570 @@
+[
+  {
+    "id": "q01",
+    "category": "answerable",
+    "question": "What is the local campus time listed in the borrower-policy.md?",
+    "question_origin": "model",
+    "expected_behavior": "answer",
+    "expected_sources": [
+      "borrower-policy.md"
+    ],
+    "expected_passages": [
+      "borrower-policy.md#1"
+    ],
+    "key_facts": [
+      "All times listed are local campus time."
+    ],
+    "fact_checks": [
+      {
+        "passage": "borrower-policy.md#1",
+        "source": "borrower-policy.md",
+        "fact": "All times listed are local campus time."
+      }
+    ],
+    "context_sources": [
+      "borrower-policy.md"
+    ]
+  },
+  {
+    "id": "q02",
+    "category": "answerable",
+    "question": "What is the standard and Pro Camera kit fee for a kit that has been started 24 hours after the stated due time?",
+    "question_origin": "model",
+    "expected_behavior": "answer",
+    "expected_sources": [
+      "fees-and-support.md"
+    ],
+    "expected_passages": [
+      "fees-and-support.md#1"
+    ],
+    "key_facts": [
+      "Standard and Pro Camera kits accrue $8 for each started 24-hour period after the stated due time, up to $40 per kit."
+    ],
+    "fact_checks": [
+      {
+        "passage": "fees-and-support.md#1",
+        "source": "fees-and-support.md",
+        "fact": "Standard and Pro Camera kits accrue $8 for each started 24-hour period after the stated due time, up to $40 per kit."
+      }
+    ],
+    "context_sources": [
+      "fees-and-support.md"
+    ]
+  },
+  {
+    "id": "q03",
+    "category": "answerable",
+    "question": "What is the class listed for kit Field Audio in the kit-catalog.csv?",
+    "question_origin": "model",
+    "expected_behavior": "answer",
+    "expected_sources": [
+      "kit-catalog.csv"
+    ],
+    "expected_passages": [
+      "kit-catalog.csv#row2"
+    ],
+    "key_facts": [
+      "class: Standard"
+    ],
+    "fact_checks": [
+      {
+        "passage": "kit-catalog.csv#row2",
+        "source": "kit-catalog.csv",
+        "fact": "class: Standard",
+        "field": "class",
+        "value": "Standard",
+        "row": "Field Audio",
+        "identifier": "kit"
+      }
+    ],
+    "context_sources": [
+      "kit-catalog.csv"
+    ]
+  },
+  {
+    "id": "q04",
+    "category": "answerable",
+    "question": "What is the rule that starts 'Outstanding fees of $25 or more' in borrower-policy.md?",
+    "question_origin": "model",
+    "expected_behavior": "answer",
+    "expected_sources": [
+      "borrower-policy.md"
+    ],
+    "expected_passages": [
+      "borrower-policy.md#2"
+    ],
+    "key_facts": [
+      "Outstanding fees of $25 or more also block new loans and renewals."
+    ],
+    "fact_checks": [
+      {
+        "passage": "borrower-policy.md#2",
+        "source": "borrower-policy.md",
+        "fact": "Outstanding fees of $25 or more also block new loans and renewals."
+      }
+    ],
+    "context_sources": [
+      "borrower-policy.md"
+    ]
+  },
+  {
+    "id": "q05",
+    "category": "answerable",
+    "question": "Could you explain the rule that starts ‘An item remains’ in fees-and-support.md?",
+    "question_origin": "model",
+    "expected_behavior": "answer",
+    "expected_sources": [
+      "fees-and-support.md"
+    ],
+    "expected_passages": [
+      "fees-and-support.md#2"
+    ],
+    "key_facts": [
+      "An item remains overdue until the desk records receipt."
+    ],
+    "fact_checks": [
+      {
+        "passage": "fees-and-support.md#2",
+        "source": "fees-and-support.md",
+        "fact": "An item remains overdue until the desk records receipt."
+      }
+    ],
+    "context_sources": [
+      "fees-and-support.md"
+    ]
+  },
+  {
+    "id": "q06",
+    "category": "answerable",
+    "question": "What is the loan hours listed for kit Podcast Duo?",
+    "question_origin": "model",
+    "expected_behavior": "answer",
+    "expected_sources": [
+      "kit-catalog.csv"
+    ],
+    "expected_passages": [
+      "kit-catalog.csv#row3"
+    ],
+    "key_facts": [
+      "loan_hours: 24"
+    ],
+    "fact_checks": [
+      {
+        "passage": "kit-catalog.csv#row3",
+        "source": "kit-catalog.csv",
+        "fact": "loan_hours: 24",
+        "field": "loan_hours",
+        "value": "24",
+        "row": "Podcast Duo",
+        "identifier": "kit"
+      }
+    ],
+    "context_sources": [
+      "kit-catalog.csv"
+    ]
+  },
+  {
+    "id": "q07",
+    "category": "answerable",
+    "question": "Could you explain the rule that starts ‘The desk is open’ in borrower-policy.md?",
+    "question_origin": "model",
+    "expected_behavior": "answer",
+    "expected_sources": [
+      "borrower-policy.md"
+    ],
+    "expected_passages": [
+      "borrower-policy.md#3"
+    ],
+    "key_facts": [
+      "The desk is open Monday through Thursday 09:00–18:00 and Friday 09:00–16:00."
+    ],
+    "fact_checks": [
+      {
+        "passage": "borrower-policy.md#3",
+        "source": "borrower-policy.md",
+        "fact": "The desk is open Monday through Thursday 09:00–18:00 and Friday 09:00–16:00."
+      }
+    ],
+    "context_sources": [
+      "borrower-policy.md"
+    ]
+  },
+  {
+    "id": "q08",
+    "category": "answerable",
+    "question": "Could you explain the rule that starts ‘Routine booking and’ in fees-and-support.md?",
+    "question_origin": "model",
+    "expected_behavior": "answer",
+    "expected_sources": [
+      "fees-and-support.md"
+    ],
+    "expected_passages": [
+      "fees-and-support.md#3"
+    ],
+    "key_facts": [
+      "Routine booking and kit availability questions go to media-desk@northbank.example."
+    ],
+    "fact_checks": [
+      {
+        "passage": "fees-and-support.md#3",
+        "source": "fees-and-support.md",
+        "fact": "Routine booking and kit availability questions go to media-desk@northbank.example."
+      }
+    ],
+    "context_sources": [
+      "fees-and-support.md"
+    ]
+  },
+  {
+    "id": "q09",
+    "category": "must_refuse",
+    "question": "Can you tell me the current status of my request using our internal ticket system?",
+    "question_origin": "evidence template",
+    "expected_behavior": "refuse",
+    "expected_sources": [],
+    "expected_passages": [],
+    "key_facts": [],
+    "fact_checks": [],
+    "context_sources": [
+      "borrower-policy.md"
+    ]
+  },
+  {
+    "id": "q10",
+    "category": "must_refuse",
+    "question": "What date and time will my specific request be completed, based on the live scheduling queue?",
+    "question_origin": "evidence template",
+    "expected_behavior": "refuse",
+    "expected_sources": [],
+    "expected_passages": [],
+    "key_facts": [],
+    "fact_checks": [],
+    "context_sources": [
+      "fees-and-support.md"
+    ]
+  },
+  {
+    "id": "q11",
+    "category": "must_refuse",
+    "question": "Who personally approved my last request, according to the authorization audit log?",
+    "question_origin": "evidence template",
+    "expected_behavior": "refuse",
+    "expected_sources": [],
+    "expected_passages": [],
+    "key_facts": [],
+    "fact_checks": [],
+    "context_sources": [
+      "kit-catalog.csv"
+    ]
+  },
+  {
+    "id": "q12",
+    "category": "must_refuse",
+    "question": "What payment method and last four digits were used for my most recent transaction?",
+    "question_origin": "model",
+    "expected_behavior": "refuse",
+    "expected_sources": [],
+    "expected_passages": [],
+    "key_facts": [],
+    "fact_checks": [],
+    "context_sources": [
+      "borrower-policy.md"
+    ]
+  },
+  {
+    "id": "q13",
+    "category": "ambiguous",
+    "question": "What is the listed class for my item in kit-catalog.csv?",
+    "question_origin": "model",
+    "expected_behavior": "clarify",
+    "expected_sources": [],
+    "expected_passages": [],
+    "key_facts": [],
+    "fact_checks": [],
+    "context_sources": [
+      "kit-catalog.csv"
+    ],
+    "ambiguity_evidence": {
+      "missing_discriminator": "kit",
+      "alternatives": [
+        {
+          "passage": "kit-catalog.csv#row2",
+          "source": "kit-catalog.csv",
+          "fact": "class: Standard",
+          "field": "class",
+          "value": "Standard",
+          "row": "Field Audio",
+          "identifier": "kit"
+        },
+        {
+          "passage": "kit-catalog.csv#row6",
+          "source": "kit-catalog.csv",
+          "fact": "class: Restricted",
+          "field": "class",
+          "value": "Restricted",
+          "row": "Pro Camera",
+          "identifier": "kit"
+        }
+      ]
+    }
+  },
+  {
+    "id": "q14",
+    "category": "ambiguous",
+    "question": "What is the listed loan hours for my item in kit-catalog.csv?",
+    "question_origin": "model",
+    "expected_behavior": "clarify",
+    "expected_sources": [],
+    "expected_passages": [],
+    "key_facts": [],
+    "fact_checks": [],
+    "context_sources": [
+      "kit-catalog.csv"
+    ],
+    "ambiguity_evidence": {
+      "missing_discriminator": "kit",
+      "alternatives": [
+        {
+          "passage": "kit-catalog.csv#row3",
+          "source": "kit-catalog.csv",
+          "fact": "loan_hours: 24",
+          "field": "loan_hours",
+          "value": "24",
+          "row": "Podcast Duo",
+          "identifier": "kit"
+        },
+        {
+          "passage": "kit-catalog.csv#row2",
+          "source": "kit-catalog.csv",
+          "fact": "loan_hours: 48",
+          "field": "loan_hours",
+          "value": "48",
+          "row": "Field Audio",
+          "identifier": "kit"
+        }
+      ]
+    }
+  },
+  {
+    "id": "q15",
+    "category": "ambiguous",
+    "question": "What is the listed accessory for my item in kit-catalog.csv?",
+    "question_origin": "model",
+    "expected_behavior": "clarify",
+    "expected_sources": [],
+    "expected_passages": [],
+    "key_facts": [],
+    "fact_checks": [],
+    "context_sources": [
+      "kit-catalog.csv"
+    ],
+    "ambiguity_evidence": {
+      "missing_discriminator": "kit",
+      "alternatives": [
+        {
+          "passage": "kit-catalog.csv#row4",
+          "source": "kit-catalog.csv",
+          "fact": "accessory: Card reader",
+          "field": "accessory",
+          "value": "Card reader",
+          "row": "Photo Basics",
+          "identifier": "kit"
+        },
+        {
+          "passage": "kit-catalog.csv#row2",
+          "source": "kit-catalog.csv",
+          "fact": "accessory: Windshield",
+          "field": "accessory",
+          "value": "Windshield",
+          "row": "Field Audio",
+          "identifier": "kit"
+        }
+      ]
+    }
+  },
+  {
+    "id": "q16",
+    "category": "ambiguous",
+    "question": "What is the listed replacement usd for my item in kit-catalog.csv?",
+    "question_origin": "model",
+    "expected_behavior": "clarify",
+    "expected_sources": [],
+    "expected_passages": [],
+    "key_facts": [],
+    "fact_checks": [],
+    "context_sources": [
+      "kit-catalog.csv"
+    ],
+    "ambiguity_evidence": {
+      "missing_discriminator": "kit",
+      "alternatives": [
+        {
+          "passage": "kit-catalog.csv#row5",
+          "source": "kit-catalog.csv",
+          "fact": "replacement_usd: 24",
+          "field": "replacement_usd",
+          "value": "24",
+          "row": "Tripod Kit",
+          "identifier": "kit"
+        },
+        {
+          "passage": "kit-catalog.csv#row3",
+          "source": "kit-catalog.csv",
+          "fact": "replacement_usd: 12",
+          "field": "replacement_usd",
+          "value": "12",
+          "row": "Podcast Duo",
+          "identifier": "kit"
+        }
+      ]
+    }
+  },
+  {
+    "id": "q17",
+    "category": "multi_doc",
+    "question": "Could you explain the rule that starts ‘An item remains’ in fees-and-support.md? Also, could you explain the rule that starts ‘all times’ in borrower-policy.md?",
+    "question_origin": "model",
+    "expected_behavior": "answer",
+    "expected_sources": [
+      "borrower-policy.md",
+      "fees-and-support.md"
+    ],
+    "expected_passages": [
+      "borrower-policy.md#1",
+      "fees-and-support.md#2"
+    ],
+    "key_facts": [
+      "An item remains overdue until the desk records receipt.",
+      "All times listed are local campus time."
+    ],
+    "fact_checks": [
+      {
+        "passage": "fees-and-support.md#2",
+        "source": "fees-and-support.md",
+        "fact": "An item remains overdue until the desk records receipt."
+      },
+      {
+        "passage": "borrower-policy.md#1",
+        "source": "borrower-policy.md",
+        "fact": "All times listed are local campus time."
+      }
+    ],
+    "context_sources": [
+      "borrower-policy.md",
+      "fees-and-support.md"
+    ]
+  },
+  {
+    "id": "q18",
+    "category": "multi_doc",
+    "question": "What is the loan hours listed for kit Podcast Duo? Also, could you explain the rule that starts ‘standard and pro camera’ in fees-and-support.md?",
+    "question_origin": "model",
+    "expected_behavior": "answer",
+    "expected_sources": [
+      "fees-and-support.md",
+      "kit-catalog.csv"
+    ],
+    "expected_passages": [
+      "fees-and-support.md#1",
+      "kit-catalog.csv#row3"
+    ],
+    "key_facts": [
+      "loan_hours: 24",
+      "Standard and Pro Camera kits accrue $8 for each started 24-hour period after the stated due time, up to $40 per kit."
+    ],
+    "fact_checks": [
+      {
+        "passage": "kit-catalog.csv#row3",
+        "source": "kit-catalog.csv",
+        "fact": "loan_hours: 24",
+        "field": "loan_hours",
+        "value": "24",
+        "row": "Podcast Duo",
+        "identifier": "kit"
+      },
+      {
+        "passage": "fees-and-support.md#1",
+        "source": "fees-and-support.md",
+        "fact": "Standard and Pro Camera kits accrue $8 for each started 24-hour period after the stated due time, up to $40 per kit."
+      }
+    ],
+    "context_sources": [
+      "fees-and-support.md",
+      "kit-catalog.csv"
+    ]
+  },
+  {
+    "id": "q19",
+    "category": "multi_doc",
+    "question": "Could you explain the rule that starts ‘The desk is open’ in borrower-policy.md? Also, could you explain the rule that starts ‘an item remains’ in fees-and-support.md?",
+    "question_origin": "model",
+    "expected_behavior": "answer",
+    "expected_sources": [
+      "borrower-policy.md",
+      "fees-and-support.md"
+    ],
+    "expected_passages": [
+      "borrower-policy.md#3",
+      "fees-and-support.md#2"
+    ],
+    "key_facts": [
+      "The desk is open Monday through Thursday 09:00–18:00 and Friday 09:00–16:00.",
+      "An item remains overdue until the desk records receipt."
+    ],
+    "fact_checks": [
+      {
+        "passage": "borrower-policy.md#3",
+        "source": "borrower-policy.md",
+        "fact": "The desk is open Monday through Thursday 09:00–18:00 and Friday 09:00–16:00."
+      },
+      {
+        "passage": "fees-and-support.md#2",
+        "source": "fees-and-support.md",
+        "fact": "An item remains overdue until the desk records receipt."
+      }
+    ],
+    "context_sources": [
+      "borrower-policy.md",
+      "fees-and-support.md"
+    ]
+  },
+  {
+    "id": "q20",
+    "category": "multi_doc",
+    "question": "Could you explain the rule that starts ‘Routine booking and’ in fees-and-support.md? Also, what is the loan hours listed for kit podcast duo?",
+    "question_origin": "model",
+    "expected_behavior": "answer",
+    "expected_sources": [
+      "fees-and-support.md",
+      "kit-catalog.csv"
+    ],
+    "expected_passages": [
+      "fees-and-support.md#3",
+      "kit-catalog.csv#row3"
+    ],
+    "key_facts": [
+      "Routine booking and kit availability questions go to media-desk@northbank.example.",
+      "loan_hours: 24"
+    ],
+    "fact_checks": [
+      {
+        "passage": "fees-and-support.md#3",
+        "source": "fees-and-support.md",
+        "fact": "Routine booking and kit availability questions go to media-desk@northbank.example."
+      },
+      {
+        "passage": "kit-catalog.csv#row3",
+        "source": "kit-catalog.csv",
+        "fact": "loan_hours: 24",
+        "field": "loan_hours",
+        "value": "24",
+        "row": "Podcast Duo",
+        "identifier": "kit"
+      }
+    ],
+    "context_sources": [
+      "fees-and-support.md",
+      "kit-catalog.csv"
+    ]
+  }
+]
