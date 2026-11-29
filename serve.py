@@ -44,6 +44,20 @@ def snapshot(folder):
     return state
 
 
+def recover_interrupted_runs(root):
+    for folder in (root / "runs").glob("*/output"):
+        if not re.fullmatch("[a-f0-9]{32}", folder.parent.name):
+            continue
+        path = folder / "status.json"
+        try:
+            status = json.loads(path.read_text()).get("status")
+        except (OSError, ValueError, AttributeError):
+            status = None
+        if status not in {"complete", "failed"}:
+            write_json(path, {"status": "failed", "stage": "Interrupted",
+                              "error": "The local server restarted before this build finished. Start a new build."})
+
+
 class Handler(SimpleHTTPRequestHandler):
     def __init__(self,*args,**kwargs):
         super().__init__(*args,directory=str(ROOT / "dist"),**kwargs)
@@ -136,5 +150,7 @@ if __name__=="__main__":
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--port",type=int,default=8974)
     port=cli.parse_args().port
-    print(f"http://127.0.0.1:{port}/factory.html",flush=True)
-    ThreadingHTTPServer(("127.0.0.1",port),Handler).serve_forever()
+    with ThreadingHTTPServer(("127.0.0.1",port),Handler) as server:
+        recover_interrupted_runs(ROOT)
+        print(f"http://127.0.0.1:{port}/factory.html",flush=True)
+        server.serve_forever()

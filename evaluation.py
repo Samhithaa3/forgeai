@@ -6,6 +6,8 @@ import json
 from pathlib import Path
 import re
 
+from grounding import numbers_match_context
+
 
 PROMPTS = Path(__file__).parent / "prompts"
 MAX_ITERATIONS = 3
@@ -275,7 +277,7 @@ def grade(case, response, passages):
             negation_conflicts.append(overlap >= 0.5 and negated)
             found_facts.append(overlap >= 0.5 and not negated and numbers(fact) <= numbers(aligned))
         checks["facts_present"] = all(found_facts)
-        checks["numbers_supported"] = numbers(claim) <= numbers(evidence)
+        checks["numbers_supported"] = numbers_match_context(claim, [known[pid]["text"] for pid in cited])
         checks["polarity_matches"] = not any(negation_conflicts)
         checks["claim_terms_supported"] = all(
             len(terms(line) & evidence_terms) / len(terms(line)) >= 0.4 for line in claims
@@ -285,7 +287,7 @@ def grade(case, response, passages):
         elif refused:
             failure, reason = "wrong refusal", "Expected evidence was available for this question."
         elif cited and not checks["numbers_supported"]:
-            failure, reason = "hallucination", "The answer contains a value absent from cited evidence."
+            failure, reason = "hallucination", "The cited evidence does not support a number in its stated context."
         elif not checks["polarity_matches"]:
             failure, reason = "hallucination", "The answer reverses the polarity of an expected fact."
         elif cited and not checks["claim_terms_supported"]:

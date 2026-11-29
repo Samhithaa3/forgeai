@@ -9,6 +9,8 @@ Give the factory an agent brief and a document folder. It interviews the request
 | Campus equipment loans | 7/20 | 6/20 | 10/20 | 2/4 |
 | Workshop spare parts | 8/20 | 8/20 | 11/20 | 2/4 |
 
+These tables and the saved reports record the original demo executions. The current code adds a check that ties numeric claims to their source labels, plus recovery for builds interrupted by a server restart and support for plain-language arithmetic prompts. A fresh build uses the current checks and can score differently.
+
 The same 20 questions were used at every iteration within each demo. After a prompt-only repair, the next change asked the model to select numbered excerpts. The runner mapped its selections back to source IDs and checked the answer. Both final releases selected this version. The blind check used evidence excluded from the development questions. Prior release snapshots are retained alongside the final artifacts.
 
 For an interview walkthrough, open the workshop example and ask **How many BR-6204 are on hand?** The saved catalogue says 20. Click the inventory citation to inspect the row. In case q08 the baseline refused a supported price question. The final release returned the correct $21 per pack and included extra catalogue citations. The remaining weaknesses include unnecessary citations, unsupported refusals and incomplete answers across documents. Review the [parts report](demos/parts/run/report.md) and [equipment report](demos/equipment/run/report.md) for the case-level outcomes.
@@ -23,7 +25,7 @@ On an Intel Mac, run `./start-model.sh` in one terminal. It downloads and verifi
 llama-server -m /path/to/qwen2.5-1.5b-instruct-q4_k_m.gguf --alias forge-qwen --host 127.0.0.1 --port 8973 -c 16384
 ```
 
-In a second terminal, from this directory, run `python3 serve.py` and open [Agent Factory](http://127.0.0.1:8974/factory.html). Select an example and choose **View completed run** to inspect its saved report immediately. Choose **Load inputs** and **Build agent** to generate a new agent. Building and asking fresh questions require model inference. The separate Field Desk page retains the earlier browser-only extractive model.
+Run one workbench server per checkout. In a second terminal, from this directory, run `python3 serve.py` and open [Agent Factory](http://127.0.0.1:8974/factory.html). The workshop spare-parts agent opens ready to chat, with its saved report beside it. The campus equipment-loan brief and source files are preloaded in **Build an agent**. Choose **Build agent** to run the factory on them. Building and asking fresh questions require model inference. The separate Field Desk page retains the earlier browser-only extractive model.
 
 A different OpenAI-compatible model service can be configured with `FORGE_MODEL_URL` (base URL ending in /v1), `FORGE_MODEL` and optional `FORGE_API_KEY`. It must support JSON-object completions. A remote endpoint receives the prompts and source excerpts. The default configuration uses only the local model. The optional weather tool sends coordinates to Open-Meteo when selected and invoked.
 

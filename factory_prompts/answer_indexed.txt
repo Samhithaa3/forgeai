@@ -4,3 +4,4 @@ Return one compact JSON object with:
 - action: "answer", "clarify", or "refuse".
 - answer: the concise response text.
 - evidence: an array of integer excerpt numbers. Numbered excerpts must explicitly support every fact, including numbers. Use an empty array for clarification or refusal. Do not copy source IDs or quotes.
+When reporting amounts for different subjects or fields, state each subject and its amount together in a separate clause. Select evidence that keeps the label and value together.

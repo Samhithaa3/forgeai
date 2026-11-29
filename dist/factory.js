@@ -157,6 +157,9 @@ function resetRun() {
   $('conversation').replaceChildren();
   $('chat-hint').hidden = false;
   $('chat-controls').disabled = true;
+  $('view-demo').hidden = false;
+  $('test-title').textContent = 'Test the generated agent';
+  $('chat-hint').textContent = 'Available when the agent is ready.';
 }
 
 function updateRun(run) {
@@ -178,12 +181,19 @@ function updateRun(run) {
 async function inspectRun(id) {
   $('run-id').textContent = id;
   let finished = false;
+  let run;
   while (!finished) {
-    const run = await request(`/api/runs/${encodeURIComponent(id)}`);
+    run = await request(`/api/runs/${encodeURIComponent(id)}`);
     finished = updateRun(run);
     if (!finished) await new Promise((resolve) => setTimeout(resolve, 850));
   }
   activeRun = id;
+  const workshop = id === 'demo-parts';
+  $('test-title').textContent = workshop ? 'Workshop spare parts' :
+    (run.artifacts?.definition?.name || 'Test the generated agent');
+  $('view-demo').hidden = workshop;
+  $('question').value = workshop ? 'What is the total cost of 3 packs at $21 each?' : '';
+  if (workshop) $('run-message').textContent = 'Prebuilt workshop agent ready to use.';
   $('chat-hint').hidden = true;
   $('chat-controls').disabled = false;
 }
@@ -191,6 +201,7 @@ async function inspectRun(id) {
 async function withBuildControls(action, buildingMessage, reset = false) {
   $('build-controls').disabled = true;
   error();
+  $('view-demo').disabled = true;
   if (reset) resetRun();
   const previousStatus = $('status').textContent;
   $('status').textContent = buildingMessage;
@@ -203,6 +214,7 @@ async function withBuildControls(action, buildingMessage, reset = false) {
     error(problem.message);
   } finally {
     $('build-controls').disabled = false;
+    $('view-demo').disabled = false;
   }
 }
 
@@ -217,20 +229,27 @@ $('files').addEventListener('change', (event) => {
   }, 'Reading source documents');
 });
 
+async function loadEquipment() {
+  const inputs = await request('/api/demos/equipment');
+  $('brief').value = inputs.brief;
+  documents.clear();
+  for (const file of inputs.documents) documents.set(file.name, file.text);
+  renderSources();
+}
+
 $('load-demo').addEventListener('click', () => {
-  void withBuildControls(async () => {
-    const inputs = await request(`/api/demos/${encodeURIComponent($('demo').value)}`);
-    $('brief').value = inputs.brief;
-    documents.clear();
-    for (const file of inputs.documents) documents.set(file.name, file.text);
-    renderSources();
-  }, 'Loading example inputs');
+  void withBuildControls(loadEquipment, 'Loading equipment inputs');
 });
 
 $('view-demo').addEventListener('click', () => {
-  const id = `demo-${$('demo').value}`;
-  void withBuildControls(() => inspectRun(id), 'Loading completed example', true);
+  void withBuildControls(() => inspectRun('demo-parts'), 'Opening workshop agent', true);
 });
+
+void withBuildControls(async () => {
+  const results = await Promise.allSettled([inspectRun('demo-parts'), loadEquipment()]);
+  const failed = results.find((result) => result.status === 'rejected');
+  if (failed) error(failed.reason.message);
+}, 'Opening workshop agent', true);
 
 $('build').addEventListener('submit', (event) => {
   event.preventDefault();

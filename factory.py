@@ -12,6 +12,8 @@ from pathlib import Path
 from urllib.parse import urlencode
 from urllib.request import urlopen
 
+from grounding import NUMBER, numbers_match_context
+
 
 PROMPTS = Path(__file__).with_name("factory_prompts")
 CHUNKING = {"max_chars": 850, "overlap_chars": 110, "csv": "one row per passage", "pdf": "page-local"}
@@ -393,7 +395,31 @@ def _weather(lat, lon):
             f"wind speed {current['wind_speed_10m']} {units['wind_speed_10m']}.")
 
 
-def _tool_results(enabled, passages, question, settings):
+def _calculator_expression(question, ask):
+    expression = re.search(r"(?<![\w.+-])[+-]? *[\d.(][\d.() ]*[+*/-] *[-+\d.(][\d.()+*/ -]*", question)
+    if expression and not re.search(r"\d{4}-\d{2}-\d{2}", expression[0]):
+        try:
+            return expression[0].strip(), _calculate(expression[0])
+        except (ValueError, ArithmeticError, SyntaxError):
+            pass
+    if ask is None or len(NUMBER.findall(question)) < 2:
+        return None
+    if not re.search(TOOL_TRIGGERS["calculator"] + r"|\b(?:cost|price|difference|divide|times|plus|minus|per)\b", question, re.I):
+        return None
+    proposal = _json(ask, "calculate", {"question": question}).get("expression")
+    if not isinstance(proposal, str):
+        return None
+    operands = Counter(re.findall(r"\d+(?:\.\d+)?", proposal))
+    supplied = Counter(value.lstrip("-").replace(",", "") for value in NUMBER.findall(question))
+    if sum(operands.values()) < 2 or operands - supplied:
+        return None
+    try:
+        return proposal.strip(), _calculate(proposal)
+    except (ValueError, ArithmeticError, SyntaxError):
+        return None
+
+
+def _tool_results(enabled, passages, question, settings, ask):
     results = []
     used = []
     if "csv_lookup" in enabled:
@@ -402,14 +428,11 @@ def _tool_results(enabled, passages, question, settings):
             results.extend(rows)
             used.append("csv_lookup")
     if "calculator" in enabled:
-        expression = re.search(r"(?<![\w.+-])[+-]? *[\d.(][\d.() ]*[+*/-] *[-+\d.(][\d.()+*/ -]*", question)
-        if expression and not re.search(r"\d{4}-\d{2}-\d{2}", expression[0]):
-            try:
-                calculation = f"{expression[0].strip()} = {_calculate(expression[0])}"
-                results.append({"id": "tool:calculator", "text": calculation})
-                used.append("calculator")
-            except (ValueError, ArithmeticError, SyntaxError):
-                pass
+        calculation = _calculator_expression(question, ask)
+        if calculation is not None:
+            expression, result = calculation
+            results.append({"id": "tool:calculator", "text": f"{expression} = {result}"})
+            used.append("calculator")
     if "current_date" in enabled and re.search(TOOL_TRIGGERS["current_date"], question, re.I):
         results.append({"id": "tool:current_date",
                         "text": f"The current UTC date is {datetime.now(timezone.utc).date().isoformat()}."})
@@ -477,7 +500,7 @@ def answer(definition, passages, question, ask):
     settings = definition.get("retrieval", RETRIEVAL)
     enabled = [tool for tool in definition.get("tools", []) if tool in TOOLS]
     matches = retrieve(passages, question, settings)
-    tool_matches, used = _tool_results(enabled, passages, question, settings)
+    tool_matches, used = _tool_results(enabled, passages, question, settings, ask)
     candidates = list({item["id"]: item for item in matches + tool_matches}.values())
     answer_result = {"answer": REFUSAL, "refused": True, "citations": [],
                      "retrieved": [item["id"] for item in candidates if "source" in item],
@@ -503,7 +526,6 @@ def answer(definition, passages, question, ask):
     evidence = _validated_evidence(row.get("evidence"), visible)
     if row.get("clarification") is True and text.endswith("?") and not evidence:
         return {**answer_result, "answer": text}
-    numeric = r"(?<!\w)-?\d+(?:[.,]\d+)*(?!\w)"
     quote_text = " ".join(item["quote"] for item in evidence)
     quote_words = _words(quote_text)
     citation_ids = {item["id"] for item in evidence}
@@ -513,7 +535,7 @@ def answer(definition, passages, question, ask):
     cited_records = set(re.findall(record_pattern, cited_text.casefold()))
     claim_words = [_words(line) for line in re.split(r"(?<=[.!?])\s+|\n+", text)]
     if (row.get("refused") is not False or not text or not evidence or
-            set(re.findall(numeric, text)) - set(re.findall(numeric, quote_text)) or
+            not numbers_match_context(text, [item["quote"] for item in evidence]) or
             requested_records - cited_records or
             any(words and len(words & quote_words) / len(words) < 0.30 for words in claim_words)):
         return answer_result
